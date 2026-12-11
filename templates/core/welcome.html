@@ -1,0 +1,53 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vision Guard | Welcome</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial;background:#0e2038;color:white;min-height:100vh}
+nav{height:85px;display:flex;align-items:center;justify-content:space-between;padding:0 8%;border-bottom:1px solid #ffffff18}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}
+.logo{background:linear-gradient(135deg,#66e5c5,#1599a4);color:#10243e;padding:12px;border-radius:13px}
+nav a{color:white;text-decoration:none;margin-left:25px;font-size:13px}
+.hero{min-height:calc(100vh - 85px);display:flex;align-items:center;justify-content:space-between;padding:65px 10%;gap:35px}
+.content{max-width:600px}
+.tag{color:#69e5c7;font-size:12px;font-weight:700;letter-spacing:2px;margin-bottom:22px}
+h1{font-size:clamp(38px,5vw,64px);line-height:1.13;margin-bottom:22px}
+h1 span{color:#68dfc2}
+p{color:#bdcbd9;line-height:1.9;font-size:15px}
+.actions{margin-top:32px;display:flex;gap:15px;flex-wrap:wrap}
+.btn{padding:15px 28px;border-radius:9px;text-decoration:none;font-weight:700;font-size:13px}
+.primary{background:#65e2c2;color:#10243e}
+.secondary{border:1px solid #71869c;color:white}
+.art{width:330px;height:330px;border:1px solid #ffffff25;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#1d6070,#10243e 68%);box-shadow:0 0 90px #2bd2b533}
+.art strong{font-size:100px;color:#70e4c8}
+@media(max-width:750px){.hero{padding:55px 7%;flex-direction:column;align-items:flex-start}.art{width:220px;height:220px;align-self:center}.art strong{font-size:70px}nav{padding:0 5%}nav a{margin-left:12px}}
+</style>
+</head>
+<body>
+<nav>
+<div class="brand"><div class="logo">VG</div>VISION GUARD</div>
+<div>
+<a href="{% url 'login' %}">Login</a>
+<a href="{% url 'signup' %}">Sign Up</a>
+</div>
+</nav>
+<section class="hero">
+<div class="content">
+<div class="tag">AI-POWERED ASSISTIVE TECHNOLOGY</div>
+<h1>See the world <span>through intelligence.</span></h1>
+<p>Vision Guard is designed to support visually impaired people with intelligent image understanding, voice assistance and text recognition.</p>
+<div class="actions">
+<a class="btn primary" href="{% url 'signup' %}">Get Started →</a>
+<a class="btn secondary" href="{% url 'login' %}">I Already Have an Account</a>
+</div>
+</div>
+<div class="art"><strong>VG</strong></div>
+</section>
+</body>
+</html>

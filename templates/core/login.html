@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vision Guard | Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#10243e;font-family:Inter,Arial;display:grid;place-items:center;padding:20px}
+.card{background:white;width:100%;max-width:420px;padding:38px;border-radius:18px}
+.logo{background:#dff8f0;color:#087e72;width:55px;height:55px;border-radius:15px;display:grid;place-items:center;font-weight:800;font-size:21px}
+h1{color:#152b44;margin:24px 0 8px;font-size:27px}
+.subtitle{color:#8995a5;font-size:13px;margin-bottom:25px}
+label{display:block;font-size:12px;font-weight:700;color:#34465b;margin:17px 0 8px}
+input{width:100%;padding:14px;border:1px solid #dce3eb;border-radius:8px;font-size:13px}
+input:focus{outline:2px solid #8be5d1;border-color:#159b8a}
+button{width:100%;padding:15px;border:0;border-radius:8px;background:#116c78;color:white;font-weight:700;margin-top:23px;cursor:pointer}
+.error{background:#fff0f0;color:#bd3030;padding:10px;border-radius:7px;font-size:12px;margin:8px 0}
+.bottom{text-align:center;color:#7c8999;font-size:12px;margin-top:22px}
+a{color:#087f83;text-decoration:none;font-weight:700}
+.back{display:block;margin-top:20px;text-align:center;font-size:12px}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="logo">VG</div>
+<h1>Welcome Back!</h1>
+<p class="subtitle">Sign in to continue to your Vision Guard account.</p>
+
+{% for message in messages %}
+<div class="error">{{ message }}</div>
+{% endfor %}
+<form method="POST">
+    {% csrf_token %}
+<label>Email Address</label>
+<input type="email" name="email" placeholder="Enter your email" autocomplete="email" required>
+
+<label>Password</label>
+<input type="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+
+<button type="submit">Sign In →</button>
+</form>
+
+<div class="bottom">Don't have an account? <a href="{% url 'signup' %}">Create Account</a></div>
+<a class="back" href="{% url 'welcome' %}">← Back to Home</a>
+</div>
+</body>
+</html>

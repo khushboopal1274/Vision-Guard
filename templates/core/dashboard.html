@@ -1,0 +1,586 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vision Guard | Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 10px;
+            background: #ffffff;
+            color: #10243e;
+            padding: 12px 18px;
+            z-index: 1000;
+            border: 2px solid #116c78;
+            border-radius: 8px;
+            font-weight: 700;
+        }
+
+        .skip-link:focus {
+            top: 10px;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #159b8a;
+            outline-offset: 4px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fb;
+            color: #17243b;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 255px;
+            background: #10243e;
+            color: white;
+            padding: 27px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 8px 35px;
+        }
+
+        .logo {
+            width: 43px;
+            height: 43px;
+            background: linear-gradient(135deg, #56dfc0, #1596a5);
+            color: #10243e;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 19px;
+        }
+
+        .brand h2 {
+            font-size: 19px;
+        }
+
+        .brand small {
+            color: #a9bbcf;
+            font-size: 11px;
+        }
+
+        .menu-title {
+            color: #8499b2;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            padding: 12px 12px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: #c6d3e1;
+            padding: 13px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #203b5b;
+            color: #64e3c5;
+        }
+
+        .nav-icon {
+            width: 21px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            border-top: 1px solid #30455f;
+            padding-top: 18px;
+        }
+
+        /* MAIN */
+        .main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topbar {
+            height: 76px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+            border-bottom: 1px solid #e9edf3;
+        }
+
+        .topbar h1 {
+            font-size: 17px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 39px;
+            height: 39px;
+            border-radius: 50%;
+            background: #d8f5ed;
+            color: #087d72;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+        }
+
+        .profile small {
+            display: block;
+            color: #8794a6;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        .content {
+            padding: 32px 35px;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        .welcome {
+            background: linear-gradient(115deg, #153957, #116d78);
+            border-radius: 18px;
+            color: white;
+            padding: 34px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            overflow: hidden;
+        }
+
+        .welcome .tag {
+            color: #75e7cf;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 13px;
+        }
+
+        .welcome h1 {
+            font-size: clamp(23px, 3vw, 31px);
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #d5e9ec;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 540px;
+        }
+
+        .welcome-mark {
+            font-size: 85px;
+            opacity: .85;
+            padding: 0 25px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            margin: 34px 0 18px;
+        }
+
+        .section-heading h2 {
+            font-size: 19px;
+        }
+
+        .section-heading p {
+            color: #8995a5;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .feature {
+            background: white;
+            padding: 24px;
+            border: 1px solid #e9eef4;
+            border-radius: 15px;
+            transition: .2s;
+        }
+
+        .feature:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px #18334d12;
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .mint {
+            background: #e1f8f0;
+        }
+
+        .blue {
+            background: #e6efff;
+        }
+
+        .purple {
+            background: #f0eaff;
+        }
+
+        .orange {
+            background: #fff0df;
+        }
+
+        .feature h3 {
+            font-size: 16px;
+            margin-bottom: 9px;
+        }
+
+        .feature p {
+            color: #7b8797;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 17px;
+            padding: 6px 10px;
+            background: #fff5df;
+            color: #94630c;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .info-card {
+            background: white;
+            border: 1px solid #e9eef4;
+            border-radius: 15px;
+            padding: 23px;
+        }
+
+        .info-card h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .info-card p {
+            color: #7b8797;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .safety {
+            background: #fff8e9;
+            border: 1px solid #f5e4bc;
+            color: #805c1c;
+            padding: 15px;
+            border-radius: 11px;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            color: #98a2b0;
+            font-size: 11px;
+            padding: 28px 10px;
+        }
+
+        .logout {
+            color: #ffb4b4;
+        }
+
+        @media(max-width: 800px) {
+            .sidebar {
+                width: 220px;
+                padding: 20px 14px;
+            }
+
+            .brand {
+                justify-content: center;
+                padding: 0 0 30px;
+            }
+
+            .brand-text,
+            .menu-title,
+            .nav-text {
+                display: block;
+            }
+
+            .nav-link {
+                justify-content: center;
+                padding: 14px 5px;
+            }
+
+            .nav-icon {
+                font-size: 20px;
+            }
+
+            .topbar {
+                padding: 0 16px;
+            }
+
+            .content {
+                padding: 22px 16px;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .welcome-mark {
+                display: none;
+            }
+        }
+
+        @media(max-width: 560px) {
+
+            .feature-grid,
+            .bottom-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-info {
+                display: none;
+            }
+
+            .topbar h3 {
+                font-size: 14px;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <div class="layout">
+
+        <nav class="sidebar" aria-label="Main navigation">
+            <div class="brand">
+                <div class="logo">VG</div>
+                <div class="brand-text">
+                    <h2>Vision Guard</h2>
+                    <small>Assistive Technology</small>
+                </div>
+            </div>
+
+            <div class="menu-title">MAIN MENU</div>
+
+            <a href="{% url 'dashboard' %}" class="nav-link active" aria-label="Dashboard">
+                <span class="nav-icon" aria-hidden="true">⌂</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+
+            <a href="#image" class="nav-link" aria-label="Image Understanding">
+                <span class="nav-icon" aria-hidden="true">▧</span>
+                <span class="nav-text">Image Understanding</span>
+            </a>
+
+            <a href="#camera" class="nav-link" aria-label="Camera Assistance">
+                <span class="nav-icon" aria-hidden="true">◉</span>
+                <span class="nav-text">Camera Assistance</span>
+            </a>
+
+            <a href="#voice" class="nav-link" aria-label="Voice Assistance">
+                <span class="nav-icon" aria-hidden="true">♫</span>
+                <span class="nav-text">Voice Assistance</span>
+            </a>
+
+            <a href="#ocr" class="nav-link" aria-label="Text Recognition">
+                <span class="nav-icon" aria-hidden="true">▤</span>
+                <span class="nav-text">Text Recognition</span>
+            </a>
+
+            <a href="{% url 'logout' %}" class="nav-link logout" aria-label="Logout">
+                <a href="{% url 'logout' %}" class="nav-link logout">
+                    <span class="nav-icon" aria-hidden="true">↪</span>
+                    <span class="nav-text">Logout</span>
+                </a>
+
+    </div>
+    </nav>
+
+    <main class="main" id="main-content" tabindex="-1"></main>
+
+    <header class="topbar">
+        <h1 class="page-title">Overview / Dashboard</h1>
+
+        <div class="profile">
+            <div class="avatar">
+                {{ request.user.email|first|upper }}
+            </div>
+            <div class="profile-info">
+                <strong>{{ request.user.email }}</strong>
+                <small>Vision Guard Member</small>
+            </div>
+        </div>
+    </header>
+
+    <div class="content">
+
+        <section class="welcome">
+            <div>
+                <div class="tag">YOUR PERSONAL AI ASSISTANT</div>
+                <h1>Welcome back, {{ request.user.email }}!</h1>
+                <p>
+                    Explore your surroundings with intelligent
+                    assistive technology. Vision Guard is here
+                    to support your everyday independence.
+                </p>
+            </div>
+            <div class="welcome-mark">✦</div>
+        </section>
+
+        <section>
+            <section aria-labelledby="features-heading">
+                <div class="section-heading">
+                    <div>
+                        <h2 id="features-heading">Assistive Features</h2>
+                        <p>Choose a feature to explore Vision Guard.</p>
+                    </div>
+                </div>
+
+                <div class="feature-grid">
+
+                    <article class="feature" id="image">
+                        <div class="feature-icon mint" aria-hidden="true">▧</div>
+                        <h3>Image Understanding</h3>
+                        <p>
+                            Upload an image and get an AI-powered
+                            description of its contents.
+                        </p>
+                        <span class="status">Coming Soon</span>
+                    </article>
+
+                    <article class="feature" id="camera">
+                        <div class="feature-icon blue" aria-hidden="true">◉</div>
+                        <h3>Camera Assistance</h3>
+                        <p>
+                            Explore a future live camera experience
+                            for understanding nearby surroundings.
+                        </p>
+                        <span class="status">Coming Soon</span>
+                    </article>
+
+                    <article class="feature" id="voice">
+                        <div class="feature-icon purple" aria-hidden="true">♫</div>
+                        <h3>Voice Assistance</h3>
+                        <p>
+                            Interact with the application using
+                            voice-based assistance and audio feedback.
+                        </p>
+                        <span class="status">Coming Soon</span>
+                    </article>
+
+                    <article class="feature" id="ocr">
+                        <div class="feature-icon orange" aria-hidden="true">▤</div>
+                        <h3>Text Recognition (OCR)</h3>
+                        <p>
+                            Extract readable text from uploaded
+                            images and scanned documents.
+                        </p>
+                        <span class="status">Coming Soon</span>
+                    </article>
+
+                </div>
+            </section>
+
+            <div class="bottom-grid">
+                <section class="info-card">
+                    <h3>About Vision Guard</h3>
+                    <p>
+                        Vision Guard is an AI-powered assistive
+                        technology project designed to help people
+                        understand visual information through
+                        image understanding, voice support and
+                        text recognition.
+                    </p>
+                </section>
+
+                <section class="info-card">
+                    <h3>Safety Notice</h3>
+                    <div class="safety">
+                        Vision Guard is an experimental project.
+                        It is not a replacement for a white cane,
+                        guide dog or established mobility practices.
+                        Always use established safety methods.
+                    </div>
+                </section>
+            </div>
+
+            <footer>
+                © 2026 Vision Guard | College Project
+                <br><br>
+                Designed for accessibility and independence.
+            </footer>
+
+    </div>
+    </main>
+    </div>
+</body>
+
+</html>
