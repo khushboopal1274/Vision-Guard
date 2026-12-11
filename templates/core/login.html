@@ -1,0 +1,738 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vision Guard | Sign In</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #263b52;
+    --blue: #416b91;
+    --teal: #159e9a;
+    --teal-dark: #108582;
+    --bg: #eaf0f6;
+    --text: #26364a;
+    --muted: #7b8b9d;
+    --border: #dce5ed;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 35px 20px;
+    display: grid;
+    place-items: center;
+    font-family: 'Inter', sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, #d5e9ef, transparent 35%),
+        linear-gradient(135deg, #eaf0f6, #dce8f0);
+    color: var(--text);
+}
+
+.main-card {
+    width: 100%;
+    max-width: 1000px;
+    min-height: 590px;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    background: #fff;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 22px 65px rgba(38, 59, 82, .15);
+    animation: appear .5s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* BRAND PANEL */
+
+.brand-panel {
+    padding: 48px 42px;
+    background: linear-gradient(145deg, #304d6b, #416b91 65%, #258f91);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.brand-panel::before,
+.brand-panel::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,.07);
+}
+
+.brand-panel::before {
+    width: 260px;
+    height: 260px;
+    right: -100px;
+    top: -90px;
+}
+
+.brand-panel::after {
+    width: 210px;
+    height: 210px;
+    left: -100px;
+    bottom: -90px;
+}
+
+.brand-content,
+.brand-footer {
+    position: relative;
+    z-index: 1;
+}
+
+.brand-logo {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    background: white;
+    color: var(--teal-dark);
+    font-size: 22px;
+    font-weight: 800;
+    box-shadow: 0 8px 22px rgba(0,0,0,.12);
+}
+
+.brand-name {
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.5px;
+}
+
+.brand-heading {
+    margin-top: 72px;
+    font-size: 34px;
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.brand-description {
+    color: #e1edf4;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 310px;
+    margin-top: 15px;
+}
+
+.brand-features {
+    display: grid;
+    gap: 13px;
+    margin-top: 35px;
+}
+
+.brand-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: #f1f7fb;
+}
+
+.feature-icon {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(255,255,255,.15);
+    font-size: 16px;
+}
+
+.brand-footer {
+    color: #dce9f1;
+    font-size: 11px;
+    margin-top: 45px;
+}
+
+/* LOGIN PANEL */
+
+.login-panel {
+    padding: 52px 58px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.secure-label {
+    color: var(--teal-dark);
+    background: #e8f7f5;
+    border: 1px solid #ccebe7;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .4px;
+}
+
+h1 {
+    color: var(--navy);
+    font-size: 29px;
+    margin: 0 0 9px;
+    letter-spacing: -.8px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0 0 25px;
+}
+
+label {
+    display: block;
+    color: #344b61;
+    font-size: 12px;
+    font-weight: 700;
+    margin: 18px 0 8px;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+input[type="email"],
+input[type="password"],
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    background: #f9fbfd;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--text);
+    transition: .2s;
+}
+
+input:focus {
+    border-color: var(--teal);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(21,158,154,.10);
+}
+
+input::placeholder {
+    color: #a2afbb;
+}
+
+.password-wrap input {
+    padding-right: 70px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: var(--teal-dark);
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.form-options {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 13px;
+}
+
+.forgot-link {
+    font-size: 11px;
+    color: var(--teal-dark);
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+/* CAPTCHA */
+
+.captcha-box {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px dashed #8bcac5;
+    border-radius: 11px;
+    background: #eff9f8;
+}
+
+.captcha-title {
+    color: var(--teal-dark);
+    font-size: 10px;
+    font-weight: 800;
+    margin-bottom: 9px;
+}
+
+.captcha-question {
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+/* BUTTON */
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(100deg, #159e9a, #278caa);
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+    box-shadow: 0 7px 17px rgba(21,158,154,.17);
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 23px rgba(21,158,154,.25);
+}
+
+.bottom {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 24px;
+}
+
+a {
+    color: var(--teal-dark);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #74869a;
+    font-size: 11px;
+}
+
+/* MESSAGES */
+
+.toast {
+    padding: 11px 13px;
+    border-radius: 9px;
+    font-size: 11px;
+    margin: 9px 0;
+}
+
+.toast.success {
+    color: #087443;
+    background: #e8f9ef;
+    border: 1px solid #b9ebca;
+}
+
+.toast.error {
+    color: #bd3030;
+    background: #fff0f0;
+    border: 1px solid #ffd0d0;
+}
+
+.toast.info {
+    color: #155b83;
+    background: #edf7ff;
+    border: 1px solid #cce8ff;
+}
+
+/* FORGOT PASSWORD PANEL */
+
+.forgot-panel {
+    display: none;
+    margin-top: 20px;
+    padding: 18px;
+    border: 1px solid #d5e8e8;
+    border-radius: 12px;
+    background: #f2f8fa;
+}
+
+.forgot-panel.active {
+    display: block;
+    animation: appear .25s ease;
+}
+
+.forgot-panel h3 {
+    color: var(--navy);
+    font-size: 15px;
+    margin: 0 0 7px;
+}
+
+.forgot-panel p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 0 0 12px;
+}
+
+.forgot-panel button {
+    margin-top: 12px;
+    padding: 11px;
+    width: 100%;
+    border: 0;
+    border-radius: 8px;
+    background: var(--navy);
+    color: white;
+    font-weight: 700;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.forgot-note {
+    display: none;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    background: #fff5df;
+    color: #805b16;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.forgot-note.active {
+    display: block;
+}
+
+@media(max-width:760px) {
+    body {
+        padding: 18px 12px;
+    }
+
+    .main-card {
+        max-width: 470px;
+        grid-template-columns: 1fr;
+    }
+
+    .brand-panel {
+        padding: 28px;
+    }
+
+    .brand-heading {
+        margin-top: 28px;
+        font-size: 27px;
+    }
+
+    .brand-description {
+        margin-bottom: 0;
+    }
+
+    .brand-features {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 22px;
+    }
+
+    .brand-footer {
+        margin-top: 25px;
+    }
+
+    .login-panel {
+        padding: 35px 28px;
+    }
+}
+
+@media(max-width:390px) {
+    .login-panel {
+        padding: 30px 20px;
+    }
+
+    .brand-panel {
+        padding: 25px 22px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="main-card">
+
+    <!-- LEFT BRAND SECTION -->
+    <section class="brand-panel">
+
+        <div class="brand-content">
+
+            <div class="brand-logo">VG</div>
+
+            <div class="brand-name">VISION GUARD</div>
+
+            <div class="brand-heading">
+                See More.<br>
+                Experience More.
+            </div>
+
+            <p class="brand-description">
+                Smart visual assistance designed to make everyday tasks simpler and more accessible.
+            </p>
+
+            <div class="brand-features">
+
+                <div class="brand-feature">
+                    <span class="feature-icon">◉</span>
+                    <span>Smart Image Understanding</span>
+                </div>
+
+                <div class="brand-feature">
+                    <span class="feature-icon">▣</span>
+                    <span>Camera Assistance</span>
+                </div>
+
+                <div class="brand-feature">
+                    <span class="feature-icon">Aa</span>
+                    <span>Text Recognition</span>
+                </div>
+
+                <div class="brand-feature">
+                    <span class="feature-icon">♫</span>
+                    <span>Voice Assistance</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="brand-footer">
+            © 2026 Vision Guard. All rights reserved.
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT LOGIN SECTION -->
+    <section class="login-panel">
+
+        <div class="form-top">
+            <span class="secure-label">SECURE SIGN IN</span>
+        </div>
+
+        <h1>Welcome Back!</h1>
+
+        <p class="subtitle">
+            Sign in to access your Vision Guard account.
+        </p>
+
+        {% for message in messages %}
+            <div class="toast {{ message.tags|default:'info' }}">
+                {% if 'success' in message.tags %}
+                    ✓ {{ message }}
+                {% elif 'error' in message.tags %}
+                    ⚠ {{ message }}
+                {% else %}
+                    {{ message }}
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="email">Email Address</label>
+
+            <input
+                type="email"
+                name="email"
+                id="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                value="{{ entered_email|default:'' }}"
+                required
+            >
+
+            <label for="password">Password</label>
+
+            <div class="input-wrap password-wrap">
+
+                <input
+                    type="password"
+                    name="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button
+                    type="button"
+                    class="toggle-password"
+                    onclick="togglePassword()"
+                >SHOW</button>
+
+            </div>
+
+            {% if show_captcha %}
+            <div class="captcha-box">
+
+                <div class="captcha-title">
+                    SECURITY VERIFICATION
+                </div>
+
+                <div class="captcha-question">
+                    {{ captcha_question }}
+                </div>
+
+                <label for="captcha_answer">Enter your answer</label>
+
+                <input
+                    type="number"
+                    id="captcha_answer"
+                    name="captcha_answer"
+                    placeholder="Solve the question"
+                    required
+                >
+
+            </div>
+            {% endif %}
+
+            <div class="form-options">
+                <a
+                    href="#forgot-password"
+                    class="forgot-link"
+                    onclick="toggleForgot(event)"
+                >Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Sign In &nbsp; →
+            </button>
+
+        </form>
+
+
+        <!-- FRONTEND FORGOT PASSWORD PANEL -->
+        <div class="forgot-panel" id="forgot-password">
+
+            <h3>Reset Your Password</h3>
+
+            <p>
+                Enter your registered email address to begin the password recovery process.
+            </p>
+
+            <label for="resetEmail">Registered Email</label>
+
+            <input
+                type="email"
+                id="resetEmail"
+                placeholder="Enter your email address"
+            >
+
+            <button type="button" onclick="showResetNotice()">
+                Continue
+            </button>
+
+            <div class="forgot-note" id="forgotNote">
+                The password reset email service is not connected yet.
+                This screen is the frontend preview.
+            </div>
+
+        </div>
+
+
+        <div class="bottom">
+            Don't have an account?
+            <a href="{% url 'signup' %}">Create Account</a>
+        </div>
+
+        <a class="back" href="{% url 'welcome' %}">
+            ← Back to Home
+        </a>
+
+    </section>
+
+</div>
+
+
+<script>
+function togglePassword() {
+    const password = document.getElementById("password");
+    const button = document.querySelector(".toggle-password");
+
+    if (password.type === "password") {
+        password.type = "text";
+        button.textContent = "HIDE";
+    } else {
+        password.type = "password";
+        button.textContent = "SHOW";
+    }
+}
+
+function toggleForgot(event) {
+    event.preventDefault();
+
+    const panel = document.getElementById("forgot-password");
+    panel.classList.toggle("active");
+
+    if (panel.classList.contains("active")) {
+        const email = document.getElementById("email").value;
+        document.getElementById("resetEmail").value = email;
+        panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+}
+
+function showResetNotice() {
+    const email = document.getElementById("resetEmail");
+
+    if (!email.value || !email.checkValidity()) {
+        email.reportValidity();
+        return;
+    }
+
+    document.getElementById("forgotNote").classList.add("active");
+}
+
+setTimeout(function() {
+    document.querySelectorAll(".toast").forEach(function(toast) {
+        toast.style.transition = "opacity .5s";
+        toast.style.opacity = "0";
+
+        setTimeout(function() {
+            toast.remove();
+        }, 500);
+    });
+}, 4000);
+</script>
+
+</body>
+</html>

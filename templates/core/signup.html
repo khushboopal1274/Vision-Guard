@@ -1,0 +1,629 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vision Guard | Create Account</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #263b52;
+    --blue: #416b91;
+    --teal: #159e9a;
+    --teal-dark: #108582;
+    --bg: #eaf0f6;
+    --text: #26364a;
+    --muted: #7b8b9d;
+    --border: #dce5ed;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 30px 18px;
+    display: grid;
+    place-items: center;
+    font-family: Inter, Arial, sans-serif;
+    background:
+        radial-gradient(circle at 10% 10%, #d5e9ef, transparent 35%),
+        linear-gradient(135deg, #eaf0f6, #dce8f0);
+    color: var(--text);
+}
+
+.main-card {
+    width: 100%;
+    max-width: 1000px;
+    min-height: 650px;
+    display: grid;
+    grid-template-columns: .95fr 1.05fr;
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 22px 65px rgba(38,59,82,.15);
+    animation: appear .5s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* BRAND PANEL */
+
+.brand-panel {
+    padding: 48px 42px;
+    background: linear-gradient(145deg, #304d6b, #416b91 65%, #258f91);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.brand-panel::before,
+.brand-panel::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,.07);
+}
+
+.brand-panel::before {
+    width: 260px;
+    height: 260px;
+    right: -100px;
+    top: -90px;
+}
+
+.brand-panel::after {
+    width: 210px;
+    height: 210px;
+    left: -100px;
+    bottom: -90px;
+}
+
+.brand-content,
+.brand-footer {
+    position: relative;
+    z-index: 1;
+}
+
+.brand-logo {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    background: white;
+    color: var(--teal-dark);
+    font-size: 22px;
+    font-weight: 800;
+    box-shadow: 0 8px 22px rgba(0,0,0,.12);
+}
+
+.brand-name {
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.brand-heading {
+    margin-top: 65px;
+    font-size: 34px;
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.brand-description {
+    color: #e1edf4;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 310px;
+    margin-top: 15px;
+}
+
+.brand-features {
+    display: grid;
+    gap: 13px;
+    margin-top: 35px;
+}
+
+.brand-feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: #f1f7fb;
+}
+
+.feature-icon {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: rgba(255,255,255,.15);
+    font-size: 15px;
+}
+
+.brand-footer {
+    color: #dce9f1;
+    font-size: 11px;
+    margin-top: 35px;
+}
+
+/* FORM PANEL */
+
+.form-panel {
+    padding: 43px 58px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-top {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 24px;
+}
+
+.secure-label {
+    color: var(--teal-dark);
+    background: #e8f7f5;
+    border: 1px solid #ccebe7;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+h1 {
+    color: var(--navy);
+    font-size: 29px;
+    margin: 0 0 9px;
+    letter-spacing: -.8px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0 0 19px;
+}
+
+label {
+    display: block;
+    margin: 16px 0 8px;
+    color: #344b61;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    background: #f9fbfd;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--text);
+    transition: .2s;
+}
+
+input:focus {
+    border-color: var(--teal);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(21,158,154,.10);
+}
+
+input::placeholder {
+    color: #a2afbb;
+}
+
+.password-wrap {
+    position: relative;
+}
+
+.password-wrap input {
+    padding-right: 70px;
+}
+
+.toggle {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: var(--teal-dark);
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.6;
+    margin: 7px 0 0;
+}
+
+.strength-track {
+    width: 100%;
+    height: 5px;
+    background: #e8edf2;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 11px;
+}
+
+.strength-fill {
+    width: 0;
+    height: 100%;
+    border-radius: 10px;
+    transition: .25s;
+}
+
+.strength-label {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+#matchMessage {
+    min-height: 15px;
+    font-size: 10px;
+    margin: 7px 0 0;
+}
+
+.error {
+    padding: 11px 13px;
+    margin: 9px 0;
+    border-radius: 8px;
+    color: #b42318;
+    background: #fff0ee;
+    border: 1px solid #ffd5ce;
+    font-size: 11px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 21px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(100deg, #159e9a, #278caa);
+    color: white;
+    font-size: 13px;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+    box-shadow: 0 7px 17px rgba(21,158,154,.17);
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 23px rgba(21,158,154,.25);
+}
+
+.bottom {
+    margin-top: 22px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+a {
+    color: var(--teal-dark);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.back {
+    display: block;
+    margin-top: 18px;
+    text-align: center;
+    color: #74869a;
+    font-size: 11px;
+}
+
+@media(max-width:760px) {
+    body { padding: 15px 12px; }
+
+    .main-card {
+        max-width: 470px;
+        grid-template-columns: 1fr;
+    }
+
+    .brand-panel { padding: 28px; }
+
+    .brand-heading {
+        margin-top: 28px;
+        font-size: 27px;
+    }
+
+    .brand-features {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 22px;
+    }
+
+    .brand-footer { margin-top: 25px; }
+
+    .form-panel { padding: 35px 28px; }
+}
+
+@media(max-width:390px) {
+    .form-panel { padding: 30px 20px; }
+    .brand-panel { padding: 25px 22px; }
+    h1 { font-size: 25px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="main-card">
+
+    <!-- BRAND SECTION -->
+    <section class="brand-panel">
+
+        <div class="brand-content">
+
+            <div class="brand-logo">VG</div>
+            <div class="brand-name">VISION GUARD</div>
+
+            <div class="brand-heading">
+                Your Journey<br>
+                Starts Here.
+            </div>
+
+            <p class="brand-description">
+                Create your account and explore smart visual assistance for everyday life.
+            </p>
+
+            <div class="brand-features">
+
+                <div class="brand-feature">
+                    <span class="feature-icon">◉</span>
+                    <span>Image Understanding</span>
+                </div>
+
+                <div class="brand-feature">
+                    <span class="feature-icon">▣</span>
+                    <span>Camera Assistance</span>
+                </div>
+
+                <div class="brand-feature">
+                    <span class="feature-icon">Aa</span>
+                    <span>Text Recognition</span>
+                </div>
+
+                <div class="brand-feature">
+                    <span class="feature-icon">♫</span>
+                    <span>Voice Assistance</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="brand-footer">
+            © 2026 Vision Guard. All rights reserved.
+        </div>
+
+    </section>
+
+
+    <!-- SIGNUP FORM -->
+    <section class="form-panel">
+
+        <div class="form-top">
+            <span class="secure-label">CREATE YOUR ACCOUNT</span>
+        </div>
+
+        <h1>Get Started</h1>
+
+        <p class="subtitle">
+            Join Vision Guard and make everyday tasks easier.
+        </p>
+
+        {% for message in messages %}
+            <div class="error">{{ message }}</div>
+        {% endfor %}
+
+        <form method="POST" id="signupForm">
+            {% csrf_token %}
+
+            <label for="email">Email Address</label>
+
+            <input
+                type="email"
+                name="email"
+                id="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+            >
+
+            <label for="password">Create Password</label>
+
+            <div class="password-wrap">
+
+                <input
+                    type="password"
+                    name="password"
+                    id="password"
+                    placeholder="Create a strong password"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button type="button" class="toggle" data-target="password">
+                    SHOW
+                </button>
+
+            </div>
+
+            <p class="hint">
+                Use 8+ characters with uppercase, lowercase, number and special character.
+            </p>
+
+            <div class="strength-track">
+                <div class="strength-fill" id="strengthFill"></div>
+            </div>
+
+            <div class="strength-label" id="strengthLabel">
+                Password strength: Not entered
+            </div>
+
+            <label for="confirmPassword">Confirm Password</label>
+
+            <div class="password-wrap">
+
+                <input
+                    type="password"
+                    name="confirm_password"
+                    id="confirmPassword"
+                    placeholder="Re-enter your password"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button type="button" class="toggle" data-target="confirmPassword">
+                    SHOW
+                </button>
+
+            </div>
+
+            <p id="matchMessage" aria-live="polite"></p>
+
+            <button type="submit" class="submit-btn">
+                Create Account &nbsp; →
+            </button>
+
+        </form>
+
+        <div class="bottom">
+            Already have an account?
+            <a href="{% url 'login' %}">Sign In</a>
+        </div>
+
+        <a class="back" href="{% url 'welcome' %}">
+            ← Back to Home
+        </a>
+
+    </section>
+
+</div>
+
+
+<script>
+const signupForm = document.getElementById("signupForm");
+const password = document.getElementById("password");
+const confirmPassword = document.getElementById("confirmPassword");
+const matchMessage = document.getElementById("matchMessage");
+
+const strengthFill = document.getElementById("strengthFill");
+const strengthLabel = document.getElementById("strengthLabel");
+
+function checkPasswords() {
+    if (!confirmPassword.value) {
+        matchMessage.textContent = "";
+        return;
+    }
+
+    if (password.value === confirmPassword.value) {
+        matchMessage.textContent = "✓ Passwords match";
+        matchMessage.style.color = "#07834b";
+    } else {
+        matchMessage.textContent = "Passwords do not match";
+        matchMessage.style.color = "#c62828";
+    }
+}
+
+function checkStrength() {
+    const value = password.value;
+    let score = 0;
+
+    if (value.length >= 8) score++;
+    if (/[A-Z]/.test(value)) score++;
+    if (/[a-z]/.test(value)) score++;
+    if (/[0-9]/.test(value)) score++;
+    if (/[^A-Za-z0-9]/.test(value)) score++;
+
+    const labels = [
+        "Not entered",
+        "Very weak",
+        "Weak",
+        "Fair",
+        "Good",
+        "Strong"
+    ];
+
+    const widths = ["0%", "20%", "40%", "60%", "80%", "100%"];
+
+    const colors = [
+        "#e8edf2",
+        "#dc5b5b",
+        "#e69b42",
+        "#d9b63d",
+        "#4b9d83",
+        "#159e9a"
+    ];
+
+    strengthFill.style.width = widths[score];
+    strengthFill.style.background = colors[score];
+    strengthLabel.textContent = "Password strength: " + labels[score];
+
+    checkPasswords();
+}
+
+password.addEventListener("input", checkStrength);
+confirmPassword.addEventListener("input", checkPasswords);
+
+document.querySelectorAll(".toggle").forEach(function(button) {
+    button.addEventListener("click", function() {
+        const field = document.getElementById(button.dataset.target);
+        const isPassword = field.type === "password";
+
+        field.type = isPassword ? "text" : "password";
+        button.textContent = isPassword ? "HIDE" : "SHOW";
+    });
+});
+
+signupForm.addEventListener("submit", function(event) {
+    const strongPassword =
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/;
+
+    if (!strongPassword.test(password.value)) {
+        event.preventDefault();
+        alert("Password must contain at least 8 characters, uppercase, lowercase, number and special character.");
+        password.focus();
+        return;
+    }
+
+    if (password.value !== confirmPassword.value) {
+        event.preventDefault();
+        alert("Passwords do not match.");
+        confirmPassword.focus();
+    }
+});
+</script>
+
+</body>
+</html>

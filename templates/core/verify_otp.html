@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verify OTP | Vision Guard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    font-family: Inter, Arial, sans-serif;
+    background: linear-gradient(135deg, #071a2e, #103b55, #087e83);
+}
+
+.otp-container {
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    text-align: center;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.25);
+}
+
+.logo {
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 22px;
+    border-radius: 17px;
+    background: #dff8f4;
+    color: #087e83;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.icon {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #e5f8f7;
+    color: #087e83;
+    font-size: 27px;
+}
+
+h1 {
+    color: #102c45;
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #7b8b9b;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.message {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 9px;
+    background: #fff0ee;
+    color: #b42318;
+    font-size: 12px;
+    text-align: left;
+}
+
+.message.success {
+    background: #e9f8ef;
+    color: #087443;
+}
+
+.otp-input {
+    width: 100%;
+    padding: 17px 10px;
+    border: 1px solid #d8e3eb;
+    border-radius: 11px;
+    background: #f8fbfd;
+    color: #102c45;
+    outline: none;
+    text-align: center;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 12px;
+    margin-bottom: 18px;
+}
+
+.otp-input:focus {
+    border-color: #10a8b5;
+    box-shadow: 0 0 0 3px rgba(16,168,181,.13);
+}
+
+.verify-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #087e83, #10a8b5);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.verify-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(8,126,131,.22);
+}
+
+.resend {
+    margin-top: 25px;
+    color: #8293a2;
+    font-size: 12px;
+}
+
+.resend button {
+    display: block;
+    margin: 10px auto 0;
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 7px;
+    background: #e5f8f7;
+    color: #087e83;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.resend button:hover {
+    background: #c9f0ec;
+}
+
+@media(max-width:480px) {
+    .otp-container {
+        padding: 28px 22px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .otp-input {
+        letter-spacing: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="otp-container">
+
+    <div class="logo">V/G</div>
+
+    <div class="icon">✉</div>
+
+    <h1>Verify Your Email</h1>
+
+    <p class="description">
+        We've sent a 6-digit verification code to your registered
+        email address. Enter the code below to continue to Vision Guard.
+    </p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message {% if message.tags == 'success' %}success{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input
+            class="otp-input"
+            type="text"
+            name="otp"
+            id="otp"
+            placeholder="000000"
+            maxlength="6"
+            minlength="6"
+            pattern="[0-9]{6}"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            aria-label="Six digit verification code"
+            required
+            autofocus
+        >
+
+        <button class="verify-btn" type="submit">
+            Verify OTP →
+        </button>
+    </form>
+
+    <div class="resend">
+        Didn't receive the code?
+
+        <form method="POST" action="{% url 'resend_otp' %}">
+            {% csrf_token %}
+            <button type="submit">Resend OTP</button>
+        </form>
+    </div>
+
+</div>
+
+<script>
+const otpInput = document.getElementById("otp");
+
+otpInput.addEventListener("input", function() {
+    this.value = this.value.replace(/[^0-9]/g, "").slice(0, 6);
+});
+</script>
+
+</body>
+</html>
