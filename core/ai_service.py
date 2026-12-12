@@ -1,134 +1,140 @@
 
 from pathlib import Path
-from ultralytics import YOLO
+import logging
 
-# YOLO model
-MODEL_PATH = "yolov8n.pt"
+from django.conf import settings
+
+logger = logging.getLogger(__name__)
+
+# YOLO model file project root में रखी होनी चाहिए:
+# Vision-Guard/yolov8n.pt
+MODEL_PATH = Path(settings.BASE_DIR) / "yolov8n.pt"
+
 _model = None
 
 
-def get_model():
+def load_model():
+    """Load YOLO model only once."""
     global _model
 
-    if _model is None:
-        _model = YOLO(MODEL_PATH)
+    if _model is not None:
+        return _model
 
-    return _model
+    try:
+        from ultralytics import YOLO
 
+        if not MODEL_PATH.exists():
+            raise FileNotFoundError(
+                f"YOLO model not found: {MODEL_PATH}"
+            )
 
-def get_object_position(x_center, image_width):
-    """Find whether an object is on the left, center or right."""
+        _model = YOLO(str(MODEL_PATH))
+        logger.info("YOLO model loaded successfully.")
+        return _model
 
-    relative_position = x_center / image_width
-
-    if relative_position < 0.35:
-        return "left"
-
-    elif relative_position > 0.65:
-        return "right"
-
-    return "center"
-
-
-def get_apparent_size(box_area, image_area):
-    """
-    Describe how much of the image an object occupies.
-    This is NOT a real-world distance measurement.
-    """
-
-    ratio = box_area / image_area
-
-    if ratio > 0.25:
-        return "large in the camera view"
-
-    elif ratio > 0.08:
-        return "medium in the camera view"
-
-    return "small in the camera view"
+    except Exception:
+        logger.exception("Could not load YOLO model.")
+        raise
 
 
 def analyze_image(image_path):
+    """Detect objects and generate a simple scene description."""
 
-    image_path = Path(image_path)
-
-    if not image_path.exists():
-        raise FileNotFoundError("Image file not found.")
-
-    model = get_model()
-
+    model = load_model()
     results = model.predict(
         source=str(image_path),
         conf=0.25,
         verbose=False
     )
 
-    detected_objects = []
+    objects = []
 
     for result in results:
+        boxes = result.boxes
 
-        image_height, image_width = result.orig_shape
-        image_area = image_width * image_height
+        if boxes is None:
+            continue
 
-        for box in result.boxes:
+        image_width = (
+            result.orig_shape[1]
+            if result.orig_shape
+            else 0
+        )
 
-            class_id = int(box.cls[0])
-            label = result.names[class_id]
-            confidence = float(box.conf[0])
+        for box in boxes:
+            class_id = int(box.cls[0].item())
+            confidence = float(box.conf[0].item())
+            label = model.names.get(class_id, str(class_id))
 
             x1, y1, x2, y2 = [
-                float(value) for value in box.xyxy[0].tolist()
+                float(value)
+                for value in box.xyxy[0].tolist()
             ]
 
-            x_center = (x1 + x2) / 2
-            box_area = max(0, x2 - x1) * max(0, y2 - y1)
+            center_x = (x1 + x2) / 2
 
-            position = get_object_position(
-                x_center,
-                image_width
+            if image_width and center_x < image_width / 3:
+                position = "left"
+            elif image_width and center_x > (image_width * 2 / 3):
+                position = "right"
+            else:
+                position = "center"
+
+            box_width = max(0, x2 - x1)
+            box_height = max(0, y2 - y1)
+            box_area = box_width * box_height
+            image_area = (
+                image_width * result.orig_shape[0]
+                if image_width and result.orig_shape
+                else 0
             )
 
-            apparent_size = get_apparent_size(
-                box_area,
-                image_area
+            area_ratio = (
+                box_area / image_area
+                if image_area
+                else 0
             )
 
-            detected_objects.append({
+            if area_ratio >= 0.25:
+                apparent_size = "large"
+            elif area_ratio >= 0.08:
+                apparent_size = "medium"
+            else:
+                apparent_size = "small"
+
+            objects.append({
                 "label": label,
                 "confidence": round(confidence, 3),
                 "position": position,
                 "apparent_size": apparent_size,
                 "bbox": {
-                    "x1": round(x1, 1),
-                    "y1": round(y1, 1),
-                    "x2": round(x2, 1),
-                    "y2": round(y2, 1)
-                }
+                    "x1": round(x1, 2),
+                    "y1": round(y1, 2),
+                    "x2": round(x2, 2),
+                    "y2": round(y2, 2),
+                },
             })
 
-    if detected_objects:
-
-        descriptions = []
-
-        for item in detected_objects:
-
-            sentence = (
-                f"{item['label']} detected "
-                f"on the {item['position']}"
+    if objects:
+        counts = {}
+        for item in objects:
+            counts[item["label"]] = (
+                counts.get(item["label"], 0) + 1
             )
 
-            descriptions.append(sentence)
-
-        description = ". ".join(descriptions) + "."
-
-    else:
+        description_parts = [
+            f"{count} {label}{'s' if count > 1 else ''}"
+            for label, count in counts.items()
+        ]
 
         description = (
-            "No recognizable objects were detected. "
-            "Please try another image."
+            "I can see " + ", ".join(description_parts) + "."
         )
+    else:
+        description = "No objects were detected in this image."
 
     return {
         "description": description,
-        "objects": detected_objects,
-        "total_objects": len(detected_objects)
+        "objects": objects,
+        "total_objects": len(objects),
     }

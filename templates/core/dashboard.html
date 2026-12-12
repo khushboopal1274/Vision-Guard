@@ -1,4 +1,3 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -9,328 +8,134 @@
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
 :root {
-    --navy:#101b35;
-    --navy2:#1b2a4b;
-    --teal:#16b8a6;
-    --teal-dark:#0d9488;
-    --bg:#f4f7fb;
-    --text:#17233d;
-    --muted:#78849a;
-    --border:#e7edf4;
-    --white:#fff;
+    --navy:#101b35; --navy2:#1b2a4b; --teal:#16b8a6;
+    --teal-dark:#0d9488; --bg:#f4f7fb; --text:#17233d;
+    --muted:#78849a; --border:#e7edf4; --white:#fff;
     --shadow:0 12px 35px rgba(20,40,75,.07);
 }
-* { box-sizing:border-box; margin:0; padding:0; }
-body { font-family:Inter,sans-serif; background:var(--bg); color:var(--text); }
-button,input,select { font:inherit; }
-button { cursor:pointer; }
-a { text-decoration:none; color:inherit; }
-.app { min-height:100vh; display:flex; }
-
-/* SIDEBAR */
-.sidebar {
-    width:255px; background:var(--navy); color:white;
-    padding:25px 18px; position:fixed; inset:0 auto 0 0;
-    display:flex; flex-direction:column; z-index:20;
-    overflow-y:auto; transition:.25s;
-}
-.brand { display:flex; align-items:center; gap:12px; padding:0 10px 28px; }
-.brand-logo {
-    width:44px; height:44px; border-radius:13px;
-    background:linear-gradient(135deg,#19c8b2,#087e88);
-    display:grid; place-items:center; font-weight:800; font-size:19px;
-}
-.brand-name { font-size:18px; font-weight:800; }
-.brand-sub { font-size:10px; color:#9eacc5; margin-top:4px; letter-spacing:1.5px; }
-.nav-label {
-    color:#8391ad; font-size:10px; font-weight:700;
-    letter-spacing:1.5px; padding:15px 12px 10px;
-}
-.nav-link {
-    display:flex; align-items:center; gap:13px; padding:12px 13px;
-    border-radius:10px; color:#c4cee0; font-size:13px;
-    margin-bottom:5px; transition:.2s;
-}
-.nav-link:hover,.nav-link.active { background:rgba(22,184,166,.17); color:#5ce3d2; }
-.nav-icon { width:21px; text-align:center; font-size:17px; }
-.sidebar-bottom { margin-top:auto; border-top:1px solid rgba(255,255,255,.1); padding-top:20px; }
-.profile { display:flex; align-items:center; gap:10px; padding:12px 8px; }
-.avatar {
-    width:38px; height:38px; border-radius:50%; background:#1db8a6;
-    display:grid; place-items:center; font-weight:800;
-}
-.profile-email { font-size:11px; color:#b5c1d5; max-width:150px; overflow-wrap:anywhere; }
-
-/* MAIN */
-.main { margin-left:255px; width:calc(100% - 255px); padding:27px 34px 45px; }
-.topbar { display:flex; align-items:center; justify-content:space-between; gap:15px; margin-bottom:27px; }
-.topbar-left { display:flex; align-items:center; gap:12px; }
-.page-title { font-size:22px; font-weight:800; }
-.page-subtitle { color:var(--muted); font-size:12px; margin-top:6px; }
-.status-pill {
-    display:flex; align-items:center; gap:7px; background:white;
-    padding:10px 13px; border:1px solid var(--border);
-    border-radius:30px; font-size:11px; color:#526078;
-}
-.status-dot { width:7px; height:7px; border-radius:50%; background:#18b99d; }
-
-/* WELCOME */
-.welcome {
-    background:linear-gradient(115deg,#142442,#1b4560 65%,#087f83);
-    color:white; border-radius:18px; padding:30px 32px;
-    display:flex; align-items:center; justify-content:space-between;
-    gap:20px; overflow:hidden; position:relative;
-    margin-bottom:25px; box-shadow:var(--shadow);
-}
-.welcome::after {
-    content:"VG"; position:absolute; right:35px; top:-35px;
-    font-size:160px; font-weight:800; color:rgba(255,255,255,.045);
-}
-.welcome-content { position:relative; z-index:1; }
-.welcome-tag { display:inline-block; font-size:10px; letter-spacing:1.5px; color:#7de7d9; font-weight:700; margin-bottom:13px; }
-.welcome h2 { font-size:25px; line-height:1.35; margin-bottom:9px; }
-.welcome p { color:#d0dce9; font-size:12px; line-height:1.7; max-width:520px; }
-.welcome-mark {
-    position:relative; z-index:1; width:100px; height:100px; flex-shrink:0;
-    border:1px solid rgba(255,255,255,.25); border-radius:25px;
-    display:grid; place-items:center; font-size:35px; font-weight:800;
-    color:#8af0e1; background:rgba(255,255,255,.08);
-}
-
-/* SECTIONS */
-.section-heading {
-    display:flex; justify-content:space-between; align-items:end;
-    margin:27px 0 15px; gap:12px;
-}
-.section-heading h3 { font-size:16px; font-weight:800; }
-.section-heading p { color:var(--muted); font-size:11px; margin-top:5px; }
-.section-tag {
-    font-size:10px; color:var(--teal-dark); background:#e3f8f5;
-    padding:7px 10px; border-radius:20px; font-weight:700;
-}
-
-/* FEATURE CARDS */
-.feature-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
-.feature-card {
-    background:white; border:1px solid var(--border); border-radius:15px;
-    padding:19px; min-height:165px; box-shadow:0 5px 18px rgba(20,40,75,.025);
-    transition:.2s;
-}
-.feature-card:hover { transform:translateY(-3px); box-shadow:var(--shadow); border-color:#b8e9e3; }
-.feature-icon {
-    width:43px; height:43px; display:grid; place-items:center;
-    border-radius:12px; background:#e8f8f6; font-size:21px; margin-bottom:15px;
-}
-.feature-card h4 { font-size:13px; margin-bottom:7px; }
-.feature-card p { color:var(--muted); font-size:10px; line-height:1.6; }
-.card-link {
-    display:inline-block; color:var(--teal-dark); font-size:10px;
-    font-weight:700; margin-top:13px; border:0; background:none;
-}
-.coming {
-    display:inline-block; color:#8a6b20; background:#fff5d9;
-    border-radius:20px; padding:5px 8px; font-size:9px;
-    font-weight:700; margin-top:12px;
-}
-
-/* WORKSPACES */
-.workspace {
-    display:none; background:white; border:1px solid var(--border);
-    border-radius:16px; padding:22px; margin-top:20px;
-    box-shadow:var(--shadow); scroll-margin-top:20px;
-}
-.workspace.active { display:block; }
-.workspace h3 { font-size:17px; margin-bottom:7px; }
-.workspace-desc { color:var(--muted); font-size:11px; margin-bottom:18px; line-height:1.6; }
-.primary-btn {
-    background:var(--teal-dark); color:white; border:0; border-radius:9px;
-    padding:11px 16px; font-size:11px; font-weight:700; transition:.2s;
-}
-.primary-btn:hover { background:#087c74; }
-.secondary-btn {
-    background:#edf3f7; color:#34435b; border:0;
-    border-radius:9px; padding:11px 15px; font-size:11px; font-weight:700;
-}
-button:disabled { opacity:.55; cursor:not-allowed; }
-.button-row { display:flex; flex-wrap:wrap; gap:9px; margin-top:14px; }
-.result-box {
-    background:#f5f8fb; border:1px solid var(--border); border-radius:11px;
-    padding:14px; margin-top:15px; font-size:12px; line-height:1.8;
-    overflow-wrap:anywhere; white-space:pre-line;
-}
-.result-box:empty { display:none; }
-.upload-area {
-    border:1.5px dashed #b9c8d9; background:#f8fafc;
-    border-radius:12px; padding:25px; text-align:center;
-}
-.upload-area p { color:var(--muted); font-size:11px; margin:8px 0 13px; }
-.preview-image { max-width:100%; max-height:240px; border-radius:10px; margin-top:13px; display:none; }
-.status-text { font-size:11px; color:var(--muted); margin-top:12px; }
-.field-label { display:block; font-size:11px; font-weight:700; margin:13px 0 7px; }
-.tool-input {
-    display:block; width:100%; max-width:420px; padding:11px;
-    border:1px solid var(--border); border-radius:9px; background:#fff;
-    color:var(--text); font-size:12px;
-}
-.tool-note {
-    margin-top:14px; padding:12px; border-radius:10px;
-    background:#fff8e8; color:#80601f; font-size:10px; line-height:1.7;
-}
-
-/* CAMERA AND STREET */
-.camera-workspace,.street-workspace {
-    background:linear-gradient(135deg,#f7fbfc,#eef8f7);
-    border:1px solid #dcefeb; border-radius:15px; padding:20px; margin-top:18px;
-}
-.camera-intro,.street-intro { display:flex; align-items:center; gap:14px; margin-bottom:18px; }
-.camera-main-icon,.street-main-icon {
-    width:52px; height:52px; flex-shrink:0; display:grid; place-items:center;
-    border-radius:15px; background:#d9f5ef; color:#087c74; font-size:25px;
-}
-.camera-intro h4,.street-intro h4 { font-size:14px; color:var(--navy); margin-bottom:5px; }
-.camera-intro p,.street-intro p { font-size:11px; line-height:1.6; color:var(--muted); }
-.camera-preview-label { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:18px 0 10px; }
-.camera-preview-label strong { color:var(--navy); font-size:12px; }
-.camera-preview-label span { font-size:10px; color:var(--teal-dark); background:#e3f8f5; padding:6px 9px; border-radius:20px; font-weight:700; }
-.camera-area {
-    background:#101b35; border:1px solid #263653; border-radius:14px;
-    min-height:300px; display:grid; place-items:center; overflow:hidden;
-    position:relative; color:white;
-}
-.camera-area video,.camera-area img { width:100%; max-height:440px; object-fit:contain; display:none; }
-.camera-placeholder { text-align:center; padding:30px; color:#c6d2e3; }
-.camera-placeholder div {
-    width:65px; height:65px; margin:0 auto 13px;
-    border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.07);
-    border-radius:20px; display:grid; place-items:center; font-size:29px;
-}
-.camera-placeholder strong { display:block; font-size:13px; margin-bottom:7px; color:white; }
-.camera-placeholder p { font-size:10px; color:#aebbd0; line-height:1.6; }
-.camera-controls,.street-actions,.camera-result-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:15px; }
-.camera-status-card,.street-status-card {
-    display:flex; align-items:flex-start; gap:10px; margin-top:16px;
-    padding:13px 15px; border:1px solid var(--border);
-    border-radius:11px; background:white; color:#526078; font-size:11px; line-height:1.6;
-}
-.camera-status-icon {
-    width:25px; height:25px; flex-shrink:0; display:grid; place-items:center;
-    background:#e3f8f5; color:var(--teal-dark); border-radius:8px;
-}
-.camera-result-heading,.street-result-heading { font-size:12px; font-weight:800; color:var(--navy); margin-top:19px; }
-.camera-help-note,.street-safety-note {
-    margin-top:15px; padding:12px; background:#fff8e8;
-    color:#80601f; border-radius:10px; font-size:10px; line-height:1.6;
-}
-.street-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:18px; }
-.street-step { background:white; border:1px solid var(--border); border-radius:11px; padding:14px; }
-.street-step span { display:block; color:var(--teal-dark); font-size:10px; font-weight:800; margin-bottom:7px; }
-.street-step strong { display:block; font-size:11px; color:var(--navy); margin-bottom:5px; }
-.street-step p { color:var(--muted); font-size:10px; line-height:1.5; }
-
-/* ADDITIONAL TOOLS */
-.tool-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
-.tool-card {
-    background:#fff; border:1px solid var(--border); border-radius:14px;
-    padding:17px; min-height:145px; transition:.2s;
-}
-.tool-card:hover { border-color:#9bded5; transform:translateY(-2px); }
-.tool-card .feature-icon { margin-bottom:11px; }
-.tool-card h4 { font-size:12px; margin-bottom:6px; }
-.tool-card p { color:var(--muted); font-size:10px; line-height:1.6; }
-.tool-card button { margin-top:12px; }
-.color-preview {
-    width:75px; height:45px; border-radius:9px;
-    border:1px solid var(--border); margin-top:12px;
-}
-.history-item {
-    padding:12px; border:1px solid var(--border); border-radius:9px;
-    margin:8px 0; font-size:11px; background:#fafcfe;
-}
-.empty-state { color:var(--muted); font-size:11px; padding:15px; }
-.footer { text-align:center; color:#98a3b4; font-size:10px; margin-top:35px; padding:15px; }
-.menu-btn { display:none; border:0; background:white; padding:9px 11px; border-radius:9px; font-size:18px; }
-
-@media(max-width:1050px) {
-    .feature-grid,.tool-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-}
-@media(max-width:760px) {
-    .sidebar { transform:translateX(-100%); }
-    .sidebar.open { transform:translateX(0); }
-    .main { margin-left:0; width:100%; padding:18px; }
-    .menu-btn { display:block; }
-    .topbar { align-items:flex-start; }
-    .page-title { font-size:18px; }
-    .status-pill { display:none; }
-    .welcome { padding:24px 20px; }
-    .welcome h2 { font-size:20px; }
-    .welcome-mark { width:70px; height:70px; font-size:25px; }
-}
-@media(max-width:600px) {
-    .street-steps { grid-template-columns:1fr; }
-    .camera-area { min-height:220px; }
-    .camera-workspace,.street-workspace { padding:14px; }
-    .camera-controls button { flex:1 1 140px; }
-}
-@media(max-width:480px) {
-    .feature-grid,.tool-grid { grid-template-columns:1fr; }
-    .welcome-mark { display:none; }
-    .section-heading { align-items:flex-start; }
-    .workspace { padding:15px; }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select{font:inherit}button{cursor:pointer}a{text-decoration:none;color:inherit}
+.app{min-height:100vh;display:flex}
+.sidebar{width:255px;background:var(--navy);color:white;padding:25px 18px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:20;overflow-y:auto;transition:.25s}
+.brand{display:flex;align-items:center;gap:12px;padding:0 10px 28px}
+.brand-logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#19c8b2,#087e88);display:grid;place-items:center;font-weight:800;font-size:19px}
+.brand-name{font-size:18px;font-weight:800}.brand-sub{font-size:10px;color:#9eacc5;margin-top:4px;letter-spacing:1.5px}
+.nav-label{color:#8391ad;font-size:10px;font-weight:700;letter-spacing:1.5px;padding:15px 12px 10px}
+.nav-link{display:flex;align-items:center;gap:13px;padding:12px 13px;border-radius:10px;color:#c4cee0;font-size:13px;margin-bottom:5px;transition:.2s}
+.nav-link:hover,.nav-link.active{background:rgba(22,184,166,.17);color:#5ce3d2}
+.nav-icon{width:21px;text-align:center;font-size:17px}
+.sidebar-bottom{margin-top:auto;border-top:1px solid rgba(255,255,255,.1);padding-top:20px}
+.profile{display:flex;align-items:center;gap:10px;padding:12px 8px}
+.avatar{width:38px;height:38px;border-radius:50%;background:#1db8a6;display:grid;place-items:center;font-weight:800}
+.profile-email{font-size:11px;color:#b5c1d5;max-width:150px;overflow-wrap:anywhere}
+.main{margin-left:255px;width:calc(100% - 255px);padding:27px 34px 45px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:27px}
+.topbar-left{display:flex;align-items:center;gap:12px}
+.page-title{font-size:22px;font-weight:800}.page-subtitle{color:var(--muted);font-size:12px;margin-top:6px}
+.status-pill{display:flex;align-items:center;gap:7px;background:white;padding:10px 13px;border:1px solid var(--border);border-radius:30px;font-size:11px;color:#526078}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#18b99d}
+.welcome{background:linear-gradient(115deg,#142442,#1b4560 65%,#087f83);color:white;border-radius:18px;padding:30px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden;position:relative;margin-bottom:25px;box-shadow:var(--shadow)}
+.welcome::after{content:"VG";position:absolute;right:35px;top:-35px;font-size:160px;font-weight:800;color:rgba(255,255,255,.045)}
+.welcome-content{position:relative;z-index:1}
+.welcome-tag{display:inline-block;font-size:10px;letter-spacing:1.5px;color:#7de7d9;font-weight:700;margin-bottom:13px}
+.welcome h2{font-size:25px;line-height:1.35;margin-bottom:9px}
+.welcome p{color:#d0dce9;font-size:12px;line-height:1.7;max-width:520px}
+.welcome-mark{position:relative;z-index:1;width:100px;height:100px;flex-shrink:0;border:1px solid rgba(255,255,255,.25);border-radius:25px;display:grid;place-items:center;font-size:35px;font-weight:800;color:#8af0e1;background:rgba(255,255,255,.08)}
+.section-heading{display:flex;justify-content:space-between;align-items:end;margin:27px 0 15px;gap:12px}
+.section-heading h3{font-size:16px;font-weight:800}.section-heading p{color:var(--muted);font-size:11px;margin-top:5px}
+.section-tag{font-size:10px;color:var(--teal-dark);background:#e3f8f5;padding:7px 10px;border-radius:20px;font-weight:700}
+.feature-grid,.tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.feature-card{background:white;border:1px solid var(--border);border-radius:15px;padding:19px;min-height:165px;box-shadow:0 5px 18px rgba(20,40,75,.025);transition:.2s}
+.feature-card:hover,.tool-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#b8e9e3}
+.feature-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:#e8f8f6;font-size:21px;margin-bottom:15px}
+.feature-card h4{font-size:13px;margin-bottom:7px}.feature-card p,.tool-card p{color:var(--muted);font-size:10px;line-height:1.6}
+.card-link{display:inline-block;color:var(--teal-dark);font-size:10px;font-weight:700;margin-top:13px;border:0;background:none}
+.workspace{display:none;background:white;border:1px solid var(--border);border-radius:16px;padding:22px;margin-top:20px;box-shadow:var(--shadow);scroll-margin-top:20px}
+.workspace.active{display:block}.workspace h3{font-size:17px;margin-bottom:7px}
+.workspace-desc{color:var(--muted);font-size:11px;margin-bottom:18px;line-height:1.6}
+.primary-btn{background:var(--teal-dark);color:white;border:0;border-radius:9px;padding:11px 16px;font-size:11px;font-weight:700;transition:.2s}
+.primary-btn:hover{background:#087c74}
+.secondary-btn{background:#edf3f7;color:#34435b;border:0;border-radius:9px;padding:11px 15px;font-size:11px;font-weight:700}
+button:disabled{opacity:.55;cursor:not-allowed}
+.button-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.result-box{background:#f5f8fb;border:1px solid var(--border);border-radius:11px;padding:14px;margin-top:15px;font-size:12px;line-height:1.8;overflow-wrap:anywhere;white-space:pre-line}
+.result-box:empty{display:none}
+.upload-area{border:1.5px dashed #b9c8d9;background:#f8fafc;border-radius:12px;padding:25px;text-align:center}
+.upload-area p{color:var(--muted);font-size:11px;margin:8px 0 13px}
+.preview-image{max-width:100%;max-height:240px;border-radius:10px;margin-top:13px;display:none}
+.status-text{font-size:11px;color:var(--muted);margin-top:12px}
+.field-label{display:block;font-size:11px;font-weight:700;margin:13px 0 7px}
+.tool-input{display:block;width:100%;max-width:420px;padding:11px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--text);font-size:12px}
+.tool-note{margin-top:14px;padding:12px;border-radius:10px;background:#fff8e8;color:#80601f;font-size:10px;line-height:1.7}
+.camera-workspace,.street-workspace{background:linear-gradient(135deg,#f7fbfc,#eef8f7);border:1px solid #dcefeb;border-radius:15px;padding:20px;margin-top:18px}
+.camera-intro,.street-intro{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.camera-main-icon,.street-main-icon{width:52px;height:52px;flex-shrink:0;display:grid;place-items:center;border-radius:15px;background:#d9f5ef;color:#087c74;font-size:25px}
+.camera-intro h4,.street-intro h4{font-size:14px;color:var(--navy);margin-bottom:5px}
+.camera-intro p,.street-intro p{font-size:11px;line-height:1.6;color:var(--muted)}
+.camera-preview-label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 10px}
+.camera-preview-label strong{color:var(--navy);font-size:12px}
+.camera-preview-label span{font-size:10px;color:var(--teal-dark);background:#e3f8f5;padding:6px 9px;border-radius:20px;font-weight:700}
+.camera-area{background:#101b35;border:1px solid #263653;border-radius:14px;min-height:300px;display:grid;place-items:center;overflow:hidden;position:relative;color:white}
+.camera-area video,.camera-area img{width:100%;max-height:440px;object-fit:contain;display:none}
+.camera-placeholder{text-align:center;padding:30px;color:#c6d2e3}
+.camera-placeholder div{width:65px;height:65px;margin:0 auto 13px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);border-radius:20px;display:grid;place-items:center;font-size:29px}
+.camera-placeholder strong{display:block;font-size:13px;margin-bottom:7px;color:white}
+.camera-placeholder p{font-size:10px;color:#aebbd0;line-height:1.6}
+.camera-controls,.street-actions,.camera-result-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.camera-status-card,.street-status-card{display:flex;align-items:flex-start;gap:10px;margin-top:16px;padding:13px 15px;border:1px solid var(--border);border-radius:11px;background:white;color:#526078;font-size:11px;line-height:1.6}
+.camera-status-icon{width:25px;height:25px;flex-shrink:0;display:grid;place-items:center;background:#e3f8f5;color:var(--teal-dark);border-radius:8px}
+.camera-result-heading,.street-result-heading{font-size:12px;font-weight:800;color:var(--navy);margin-top:19px}
+.camera-help-note,.street-safety-note{margin-top:15px;padding:12px;background:#fff8e8;color:#80601f;border-radius:10px;font-size:10px;line-height:1.6}
+.street-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.street-step{background:white;border:1px solid var(--border);border-radius:11px;padding:14px}
+.street-step span{display:block;color:var(--teal-dark);font-size:10px;font-weight:800;margin-bottom:7px}
+.street-step strong{display:block;font-size:11px;color:var(--navy);margin-bottom:5px}
+.street-step p{color:var(--muted);font-size:10px;line-height:1.5}
+.tool-card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:17px;min-height:145px;transition:.2s}
+.tool-card .feature-icon{margin-bottom:11px}.tool-card h4{font-size:12px;margin-bottom:6px}.tool-card button{margin-top:12px}
+.color-preview{width:75px;height:45px;border-radius:9px;border:1px solid var(--border);margin-top:12px}
+.history-item{padding:12px;border:1px solid var(--border);border-radius:9px;margin:8px 0;font-size:11px;background:#fafcfe}
+.empty-state{color:var(--muted);font-size:11px;padding:15px}
+.footer{text-align:center;color:#98a3b4;font-size:10px;margin-top:35px;padding:15px}
+.menu-btn{display:none;border:0;background:white;padding:9px 11px;border-radius:9px;font-size:18px}
+@media(max-width:1050px){.feature-grid,.tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%;padding:18px}.menu-btn{display:block}.topbar{align-items:flex-start}.page-title{font-size:18px}.status-pill{display:none}.welcome{padding:24px 20px}.welcome h2{font-size:20px}.welcome-mark{width:70px;height:70px;font-size:25px}}
+@media(max-width:600px){.street-steps{grid-template-columns:1fr}.camera-area{min-height:220px}.camera-workspace,.street-workspace{padding:14px}.camera-controls button{flex:1 1 140px}}
+@media(max-width:480px){.feature-grid,.tool-grid{grid-template-columns:1fr}.welcome-mark{display:none}.section-heading{align-items:flex-start}.workspace{padding:15px}}
 </style>
 </head>
-
 <body>
 <div class="app">
 
 <aside class="sidebar" id="sidebar">
     <div class="brand">
         <div class="brand-logo">VG</div>
-        <div>
-            <div class="brand-name">Vision-Guard</div>
-            <div class="brand-sub">SMART ASSISTANCE</div>
-        </div>
+        <div><div class="brand-name">Vision-Guard</div><div class="brand-sub">SMART ASSISTANCE</div></div>
     </div>
-
     <div class="nav-label">MAIN MENU</div>
-    <a href="{% url 'dashboard' %}" class="nav-link active">
-        <span class="nav-icon">⌂</span> Dashboard
-    </a>
+    <a href="{% url 'dashboard' %}" class="nav-link active"><span class="nav-icon">⌂</span> Dashboard</a>
     <a href="#image" class="nav-link" data-target="image"><span class="nav-icon">◈</span> Image Understanding</a>
     <a href="#camera-panel" class="nav-link" data-target="camera-panel"><span class="nav-icon">◎</span> Camera Assistance</a>
     <a href="#streetAssistance" class="nav-link" data-target="streetAssistance"><span class="nav-icon">⌖</span> Street Assistance</a>
     <a href="#ocr-panel" class="nav-link" data-target="ocr-panel"><span class="nav-icon">▤</span> Text Recognition</a>
     <a href="#voice" class="nav-link" data-target="voice"><span class="nav-icon">♫</span> Voice Assistance</a>
-
     <div class="nav-label">MORE FEATURES</div>
-    <a href="#coming-features" class="nav-link" data-target="coming-features">
-        <span class="nav-icon">✧</span> Explore Features
-    </a>
-    <a href="#history-panel" class="nav-link" data-target="history-panel">
-        <span class="nav-icon">◷</span> Activity History
-    </a>
-
+    <a href="#coming-features" class="nav-link" data-target="coming-features"><span class="nav-icon">✧</span> Explore Features</a>
+    <a href="#history-panel" class="nav-link" data-target="history-panel"><span class="nav-icon">◷</span> Activity History</a>
     <div class="sidebar-bottom">
         <div class="nav-label">ACCOUNT</div>
-        <div class="profile">
-            <div class="avatar">{{ request.user.email|first|upper }}</div>
-            <div class="profile-email">{{ request.user.email }}</div>
-        </div>
+        <div class="profile"><div class="avatar">{{ request.user.email|first|upper }}</div><div class="profile-email">{{ request.user.email }}</div></div>
         <a href="{% url 'logout' %}" class="nav-link"><span class="nav-icon">↪</span> Logout</a>
     </div>
 </aside>
 
 <main class="main">
-
 <header class="topbar">
     <div class="topbar-left">
         <button class="menu-btn" id="menuButton" aria-label="Open menu">☰</button>
-        <div>
-            <div class="page-title">Dashboard</div>
-            <div class="page-subtitle">Your personal visual assistance workspace</div>
-        </div>
+        <div><div class="page-title">Dashboard</div><div class="page-subtitle">Your personal visual assistance workspace</div></div>
     </div>
     <div class="status-pill"><span class="status-dot"></span> Vision-Guard Workspace</div>
 </header>
@@ -344,79 +149,30 @@ button:disabled { opacity:.55; cursor:not-allowed; }
     <div class="welcome-mark">VG</div>
 </section>
 
-<div class="section-heading">
-    <div><h3>Quick Access</h3><p>Select a tool to get started.</p></div>
-    <span class="section-tag">ASSISTIVE TOOLS</span>
-</div>
-
+<div class="section-heading"><div><h3>Quick Access</h3><p>Select a tool to get started.</p></div><span class="section-tag">ASSISTIVE TOOLS</span></div>
 <section class="feature-grid">
-    <article class="feature-card">
-        <div class="feature-icon">◈</div><h4>Image Understanding</h4>
-        <p>Upload an image and explore visual analysis results.</p>
-        <a href="#image" class="card-link" data-target="image">Open tool →</a>
-    </article>
-    <article class="feature-card">
-        <div class="feature-icon">◎</div><h4>Camera Assistance</h4>
-        <p>Use your camera to capture a scene for visual assistance.</p>
-        <a href="#camera-panel" class="card-link" data-target="camera-panel">Open camera →</a>
-    </article>
-    <article class="feature-card">
-        <div class="feature-icon">⌖</div><h4>Street Assistance</h4>
-        <p>Capture your surroundings and review scene analysis.</p>
-        <a href="#streetAssistance" class="card-link" data-target="streetAssistance">Explore →</a>
-    </article>
-    <article class="feature-card">
-        <div class="feature-icon">▤</div><h4>Text Recognition</h4>
-        <p>Select an image to extract readable text through OCR.</p>
-        <a href="#ocr-panel" class="card-link" data-target="ocr-panel">Read text →</a>
-    </article>
-    <article class="feature-card">
-        <div class="feature-icon">♫</div><h4>Voice Assistance</h4>
-        <p>Listen to supported text and assistance messages.</p>
-        <a href="#voice" class="card-link" data-target="voice">Open voice tools →</a>
-    </article>
-    <article class="feature-card">
-        <div class="feature-icon">✧</div><h4>More Features</h4>
-        <p>Explore additional tools and their current availability.</p>
-        <a href="#coming-features" class="card-link" data-target="coming-features">Explore features →</a>
-    </article>
+    <article class="feature-card"><div class="feature-icon">◈</div><h4>Image Understanding</h4><p>Upload an image and explore visual analysis results.</p><a href="#image" class="card-link" data-target="image">Open tool →</a></article>
+    <article class="feature-card"><div class="feature-icon">◎</div><h4>Camera Assistance</h4><p>Use your camera to capture a scene for visual assistance.</p><a href="#camera-panel" class="card-link" data-target="camera-panel">Open camera →</a></article>
+    <article class="feature-card"><div class="feature-icon">⌖</div><h4>Street Assistance</h4><p>Capture your surroundings and review scene analysis.</p><a href="#streetAssistance" class="card-link" data-target="streetAssistance">Explore →</a></article>
+    <article class="feature-card"><div class="feature-icon">▤</div><h4>Text Recognition</h4><p>Select an image to extract readable text through OCR.</p><a href="#ocr-panel" class="card-link" data-target="ocr-panel">Read text →</a></article>
+    <article class="feature-card"><div class="feature-icon">♫</div><h4>Voice Assistance</h4><p>Listen to supported text and assistance messages.</p><a href="#voice" class="card-link" data-target="voice">Open voice tools →</a></article>
+    <article class="feature-card"><div class="feature-icon">✧</div><h4>More Features</h4><p>Explore additional tools and their current availability.</p><a href="#coming-features" class="card-link" data-target="coming-features">Explore features →</a></article>
 </section>
 
-<!-- IMAGE UNDERSTANDING -->
 <section class="workspace" id="image">
-    <h3>Image Understanding</h3>
-    <p class="workspace-desc">Choose an image to send it for visual analysis.</p>
-    <div class="upload-area">
-        <div style="font-size:30px">▧</div>
-        <p>Select an image from your device.</p>
-        <input type="file" id="imageInput" accept="image/jpeg,image/png">
-        <div><img id="imagePreview" class="preview-image" alt="Selected image preview"></div>
-        <div class="button-row" style="justify-content:center">
-            <button class="primary-btn" id="imageAnalyzeButton" type="button">Analyze Image</button>
-        </div>
-    </div>
-    <div class="status-text" id="imageStatus" aria-live="polite"></div>
-    <div class="result-box" id="imageResult" aria-live="polite"></div>
+    <h3>Image Understanding</h3><p class="workspace-desc">Choose an image to send it for visual analysis.</p>
+    <div class="upload-area"><div style="font-size:30px">▧</div><p>Select an image from your device.</p><input type="file" id="imageInput" accept="image/jpeg,image/png"><div><img id="imagePreview" class="preview-image" alt="Selected image preview"></div><div class="button-row" style="justify-content:center"><button class="primary-btn" id="imageAnalyzeButton" type="button">Analyze Image</button></div></div>
+    <div class="status-text" id="imageStatus" aria-live="polite"></div><div class="result-box" id="imageResult" aria-live="polite"></div>
 </section>
 
-<!-- CAMERA -->
 <section class="workspace" id="camera-panel">
-    <h3>Camera Assistance</h3>
-    <p class="workspace-desc">Capture your surroundings or select an image from your device for visual analysis.</p>
+    <h3>Camera Assistance</h3><p class="workspace-desc">Capture your surroundings or select an image from your device for visual analysis.</p>
     <div class="camera-workspace">
-        <div class="camera-intro">
-            <div class="camera-main-icon">◎</div>
-            <div><h4>Live Camera & Image Capture</h4><p>Start your camera, capture a clear photo or choose an existing image from your gallery.</p></div>
-        </div>
+        <div class="camera-intro"><div class="camera-main-icon">◎</div><div><h4>Live Camera & Image Capture</h4><p>Start your camera, capture a clear photo or choose an existing image from your gallery.</p></div></div>
         <div class="camera-preview-label"><strong>Camera Preview</strong><span>LIVE VIEW</span></div>
         <div class="camera-area">
-            <div class="camera-placeholder" id="cameraPlaceholder">
-                <div>◎</div><strong>Camera Preview</strong>
-                <p>Your camera preview will appear here.<br>Select Start Camera to begin.</p>
-            </div>
-            <video id="cameraVideo" autoplay playsinline></video>
-            <canvas id="cameraCanvas" hidden></canvas>
-            <img id="capturedImage" alt="Captured image">
+            <div class="camera-placeholder" id="cameraPlaceholder"><div>◎</div><strong>Camera Preview</strong><p>Your camera preview will appear here.<br>Select Start Camera to begin.</p></div>
+            <video id="cameraVideo" autoplay playsinline></video><canvas id="cameraCanvas" hidden></canvas><img id="capturedImage" alt="Captured image">
         </div>
         <div class="camera-controls">
             <button class="primary-btn" id="startCamera" type="button">◎ Start Camera</button>
@@ -425,338 +181,301 @@ button:disabled { opacity:.55; cursor:not-allowed; }
             <button class="secondary-btn" id="stopCamera" type="button">■ Stop Camera</button>
             <input type="file" id="galleryInput" accept="image/jpeg,image/png" hidden>
         </div>
-        <div class="camera-status-card" aria-live="polite">
-            <span class="camera-status-icon">i</span><span id="cameraStatus">Camera is not started. Select Start Camera to begin.</span>
-        </div>
-        <div class="camera-result-heading">Visual Analysis Results</div>
-        <div class="result-box" id="uploadResult" aria-live="polite"></div>
+        <div class="camera-status-card" aria-live="polite"><span class="camera-status-icon">i</span><span id="cameraStatus">Camera is not started. Select Start Camera to begin.</span></div>
+        <div class="camera-result-heading">Visual Analysis Results</div><div class="result-box" id="uploadResult" aria-live="polite"></div>
         <div class="camera-result-actions"><button class="secondary-btn" id="speakStatus" type="button">♫ Read Result Aloud</button></div>
         <div class="camera-help-note"><strong>Camera tip:</strong> Allow camera permission when your browser asks for it. Use the gallery option if camera access is unavailable.</div>
     </div>
 </section>
 
-<!-- STREET ASSISTANCE -->
 <section class="workspace" id="streetAssistance">
-    <h3>Street Assistance</h3>
-    <p class="workspace-desc">Understand your surroundings with camera-based visual assistance.</p>
+    <h3>Street Assistance</h3><p class="workspace-desc">Understand your surroundings with camera-based visual assistance.</p>
     <div class="street-workspace">
-        <div class="street-intro">
-            <div class="street-main-icon">⌖</div>
-            <div><h4>Explore Your Surroundings</h4><p>Capture a scene using Camera Assistance and request an analysis.</p></div>
-        </div>
+        <div class="street-intro"><div class="street-main-icon">⌖</div><div><h4>Explore Your Surroundings</h4><p>Capture a scene using Camera Assistance and request an analysis.</p></div></div>
         <div class="street-steps">
             <div class="street-step"><span>STEP 01</span><strong>Start Camera</strong><p>Open Camera Assistance and start your camera.</p></div>
             <div class="street-step"><span>STEP 02</span><strong>Capture Scene</strong><p>Capture a photo or select an image from your gallery.</p></div>
             <div class="street-step"><span>STEP 03</span><strong>Analyze Scene</strong><p>Return here and scan your captured surroundings.</p></div>
         </div>
-        <div class="street-actions">
-            <button class="primary-btn" id="scanStreet" type="button">⌖ Scan Surroundings</button>
-            <button class="secondary-btn" id="speakStreetResult" type="button">♫ Read Result Aloud</button>
-        </div>
+        <div class="street-actions"><button class="primary-btn" id="scanStreet" type="button">⌖ Scan Surroundings</button><button class="secondary-btn" id="speakStreetResult" type="button">♫ Read Result Aloud</button></div>
         <div class="street-status-card" id="streetStatus" aria-live="polite"><strong>Ready:</strong> Capture a photo using Camera Assistance before starting your street scan.</div>
-        <div class="street-result-heading">Scene Analysis Results</div>
-        <div class="result-box" id="streetResults" aria-live="polite"></div>
+        <div class="street-result-heading">Scene Analysis Results</div><div class="result-box" id="streetResults" aria-live="polite"></div>
         <div class="street-safety-note"><strong>Safety reminder:</strong> Always stay aware of your surroundings. Do not rely only on automated visual analysis while walking or crossing roads.</div>
     </div>
 </section>
 
-<!-- OCR -->
 <section class="workspace" id="ocr-panel">
-    <h3>Text Recognition</h3>
-    <p class="workspace-desc">Upload an image containing text to request text extraction.</p>
-    <div class="upload-area">
-        <div style="font-size:30px">▤</div><p>Choose a clear image containing readable text.</p>
-        <button class="primary-btn" id="ocrChooseButton" type="button">Choose Image</button>
-        <input type="file" id="ocrImageInput" accept="image/jpeg,image/png" hidden>
-        <div><img id="ocrPreviewImage" class="preview-image" alt="OCR image preview"></div>
-    </div>
-    <div class="button-row">
-        <button class="primary-btn" id="ocrUploadButton" type="button">Extract Text</button>
-        <button class="secondary-btn" id="ocrSpeakButton" type="button">Read Extracted Text</button>
-    </div>
-    <div class="status-text" id="ocrStatus" aria-live="polite"></div>
-    <div class="result-box" id="ocrResult" aria-live="polite"></div>
+    <h3>Text Recognition</h3><p class="workspace-desc">Upload an image containing text to request text extraction.</p>
+    <div class="upload-area"><div style="font-size:30px">▤</div><p>Choose a clear image containing readable text.</p><button class="primary-btn" id="ocrChooseButton" type="button">Choose Image</button><input type="file" id="ocrImageInput" accept="image/jpeg,image/png" hidden><div><img id="ocrPreviewImage" class="preview-image" alt="OCR image preview"></div></div>
+    <div class="button-row"><button class="primary-btn" id="ocrUploadButton" type="button">Extract Text</button><button class="secondary-btn" id="ocrSpeakButton" type="button">Read Extracted Text</button></div>
+    <div class="status-text" id="ocrStatus" aria-live="polite"></div><div class="result-box" id="ocrResult" aria-live="polite"></div>
 </section>
 
-<!-- VOICE ASSISTANCE -->
 <section class="workspace" id="voice">
-    <h3>Voice Assistance</h3>
-    <p class="workspace-desc">Use speech output to listen to text and assistance results.</p>
+    <h3>Voice Assistance</h3><p class="workspace-desc">Use speech output to listen to text and assistance results.</p>
     <div class="result-box" id="featureSpeak">Welcome to Vision-Guard. Select an assistance tool to get started.</div>
-    <div class="button-row">
-        <button class="primary-btn" id="readWelcome" type="button">Play Voice</button>
-        <button class="secondary-btn" id="stopVoice" type="button">Stop Voice</button>
-    </div>
+    <div class="button-row"><button class="primary-btn" id="readWelcome" type="button">Play Voice</button><button class="secondary-btn" id="stopVoice" type="button">Stop Voice</button></div>
 </section>
 
-<!-- EXPLORE FEATURES -->
 <section class="workspace" id="coming-features">
-    <h3>Explore More Features</h3>
-    <p class="workspace-desc">Open a feature to view its interface and available browser-based functions.</p>
+    <h3>Explore More Features</h3><p class="workspace-desc">Open a feature to view its interface and available browser-based functions.</p>
     <div class="tool-grid">
-        <article class="tool-card">
-            <div class="feature-icon">📄</div><h4>Document Reader</h4>
-            <p>Upload a document image and send it to the existing text recognition tool.</p>
-            <button class="primary-btn" type="button" data-open-tool="document-panel">Open Tool</button>
-        </article>
-        <article class="tool-card">
-            <div class="feature-icon">▦</div><h4>QR Code Scanner</h4>
-            <p>Select a QR image and scan it if your browser supports Barcode Detection.</p>
-            <button class="primary-btn" type="button" data-open-tool="qr-panel">Open Tool</button>
-        </article>
-        <article class="tool-card">
-            <div class="feature-icon">₹</div><h4>Currency Recognition</h4>
-            <p>Currency image selection interface. Note recognition needs model integration.</p>
-            <button class="primary-btn" type="button" data-open-tool="currency-panel">Open Tool</button>
-        </article>
-        <article class="tool-card">
-            <div class="feature-icon">🎙</div><h4>Voice Commands</h4>
-            <p>Try browser speech recognition for a voice command preview.</p>
-            <button class="primary-btn" type="button" data-open-tool="commands-panel">Open Tool</button>
-        </article>
-        <article class="tool-card">
-            <div class="feature-icon">🎨</div><h4>Color Detection</h4>
-            <p>Choose an image and inspect a pixel color using the preview.</p>
-            <button class="primary-btn" type="button" data-open-tool="color-panel">Open Tool</button>
-        </article>
-        <article class="tool-card">
-            <div class="feature-icon">◷</div><h4>Activity History</h4>
-            <p>See recent actions recorded in this browser.</p>
-            <button class="primary-btn" type="button" data-open-tool="history-panel">Open Tool</button>
-        </article>
-        <article class="tool-card">
-            <div class="feature-icon">文</div><h4>Language Support</h4>
-            <p>Choose English, Hindi or Marathi as your preferred language.</p>
-            <button class="primary-btn" type="button" data-open-tool="language-panel">Open Tool</button>
-        </article>
+        <article class="tool-card"><div class="feature-icon">📄</div><h4>Document Reader</h4><p>Upload a document image and send it to the existing text recognition tool.</p><button class="primary-btn" type="button" data-open-tool="document-panel">Open Tool</button></article>
+        <article class="tool-card"><div class="feature-icon">▦</div><h4>QR Code Scanner</h4><p>Select a QR image and scan it using the integrated QR decoder.</p><button class="primary-btn" type="button" data-open-tool="qr-panel">Open Tool</button></article>
+        <article class="tool-card"><div class="feature-icon">₹</div><h4>Currency Recognition</h4><p>Choose an Indian currency note image for preview.</p><button class="primary-btn" type="button" data-open-tool="currency-panel">Open Tool</button></article>
+        <article class="tool-card"><div class="feature-icon">🎙</div><h4>Voice Commands</h4><p>Use speech to navigate supported dashboard tools.</p><button class="primary-btn" type="button" data-open-tool="commands-panel">Open Tool</button></article>
+        <article class="tool-card"><div class="feature-icon">🎨</div><h4>Color Detection</h4><p>Choose an image and inspect a pixel color using the preview.</p><button class="primary-btn" type="button" data-open-tool="color-panel">Open Tool</button></article>
+        <article class="tool-card"><div class="feature-icon">◷</div><h4>Activity History</h4><p>See recent actions recorded in this browser.</p><button class="primary-btn" type="button" data-open-tool="history-panel">Open Tool</button></article>
+        <article class="tool-card"><div class="feature-icon">文</div><h4>Language Support</h4><p>Choose English, Hindi or Marathi as your preferred language.</p><button class="primary-btn" type="button" data-open-tool="language-panel">Open Tool</button></article>
     </div>
 </section>
 
-<!-- DOCUMENT READER -->
 <section class="workspace" id="document-panel">
-    <h3>Document Reader</h3>
-    <p class="workspace-desc">Select an image of a printed document. It will be sent to the existing Text Recognition service.</p>
-    <div class="upload-area">
-        <div style="font-size:30px">📄</div>
-        <p>Choose a JPG or PNG document image.</p>
-        <input class="tool-input" type="file" id="documentInput" accept="image/jpeg,image/png">
-        <img id="documentPreview" class="preview-image" alt="Document preview">
-    </div>
-    <div class="button-row">
-        <button class="primary-btn" id="documentReadButton" type="button">Read Document</button>
-        <button class="secondary-btn" id="documentSpeakButton" type="button">Read Aloud</button>
-    </div>
-    <div class="status-text" id="documentStatus" aria-live="polite"></div>
-    <div class="result-box" id="documentResult" aria-live="polite"></div>
+    <h3>Document Reader</h3><p class="workspace-desc">Select an image of a printed document. It will be sent to the existing Text Recognition service.</p>
+    <div class="upload-area"><div style="font-size:30px">📄</div><p>Choose a JPG or PNG document image.</p><input class="tool-input" type="file" id="documentInput" accept="image/jpeg,image/png"><img id="documentPreview" class="preview-image" alt="Document preview"></div>
+    <div class="button-row"><button class="primary-btn" id="documentReadButton" type="button">Read Document</button><button class="secondary-btn" id="documentSpeakButton" type="button">Read Aloud</button></div>
+    <div class="status-text" id="documentStatus" aria-live="polite"></div><div class="result-box" id="documentResult" aria-live="polite"></div>
 </section>
 
-<!-- QR SCANNER -->
 <section class="workspace" id="qr-panel">
-    <h3>QR Code Scanner</h3>
-    <p class="workspace-desc">Select a QR code image. Scanning is supported only in browsers that provide the Barcode Detection API.</p>
-    <div class="upload-area">
-        <div style="font-size:30px">▦</div>
-        <p>Choose a clear QR code image.</p>
-        <input class="tool-input" type="file" id="qrInput" accept="image/*">
-        <img id="qrPreview" class="preview-image" alt="QR code preview">
-    </div>
+    <h3>QR Code Scanner</h3><p class="workspace-desc">Select a QR code image and scan it using the integrated image decoder.</p>
+    <div class="upload-area"><div style="font-size:30px">▦</div><p>Choose a clear QR code image.</p><input class="tool-input" type="file" id="qrInput" accept="image/*"><img id="qrPreview" class="preview-image" alt="QR code preview"></div>
     <div class="button-row"><button class="primary-btn" id="qrScanButton" type="button">Scan QR Code</button></div>
-    <div class="status-text" id="qrStatus" aria-live="polite"></div>
-    <div class="result-box" id="qrResult" aria-live="polite"></div>
+    <div class="status-text" id="qrStatus" aria-live="polite"></div><div class="result-box" id="qrResult" aria-live="polite"></div>
     <div class="tool-note">Only the QR code image is processed in this browser. Do not open unknown or suspicious links.</div>
 </section>
 
-<!-- CURRENCY -->
 <section class="workspace" id="currency-panel">
-    <h3>Indian Currency Recognition</h3>
-    <p class="workspace-desc">Choose an image of an Indian banknote. This is currently an image selection and preview interface.</p>
-    <div class="upload-area">
-        <div style="font-size:30px">₹</div>
-        <p>Select a clear image of an Indian currency note.</p>
-        <input class="tool-input" type="file" id="currencyInput" accept="image/jpeg,image/png">
-        <img id="currencyPreview" class="preview-image" alt="Currency image preview">
-    </div>
+    <h3>Indian Currency Recognition</h3><p class="workspace-desc">Choose an image of an Indian banknote.</p>
+    <div class="upload-area"><div style="font-size:30px">₹</div><p>Select a clear image of an Indian currency note.</p><input class="tool-input" type="file" id="currencyInput" accept="image/jpeg,image/png"><img id="currencyPreview" class="preview-image" alt="Currency image preview"></div>
     <div class="status-text" id="currencyStatus" aria-live="polite"></div>
-    <div class="tool-note">Automatic denomination recognition requires a trained currency recognition model and backend integration. No denomination is guessed by this preview.</div>
+    <div class="tool-note">Automatic denomination recognition is not yet connected to a trained currency recognition model. This page previews the selected image; it does not guess the denomination.</div>
 </section>
 
-<!-- VOICE COMMANDS -->
 <section class="workspace" id="commands-panel">
-    <h3>Voice Command Assistant</h3>
-    <p class="workspace-desc">Try speaking a command using your browser's speech recognition support.</p>
-    <div class="button-row">
-        <button class="primary-btn" id="startCommandButton" type="button">🎙 Start Listening</button>
-        <button class="secondary-btn" id="stopCommandButton" type="button">Stop Listening</button>
-    </div>
-    <div class="status-text" id="commandStatus" aria-live="polite">Ready to listen.</div>
-    <div class="result-box" id="commandResult" aria-live="polite"></div>
-    <div class="tool-note">Browser speech recognition availability depends on the browser and its permissions. Commands are shown as text; they do not perform account or safety actions.</div>
+    <h3>Voice Command Assistant</h3><p class="workspace-desc">Speak a supported command to open a dashboard tool.</p>
+    <div class="button-row"><button class="primary-btn" id="startCommandButton" type="button">🎙 Start Listening</button><button class="secondary-btn" id="stopCommandButton" type="button">Stop Listening</button></div>
+    <div class="status-text" id="commandStatus" aria-live="polite">Ready to listen.</div><div class="result-box" id="commandResult" aria-live="polite"></div>
+    <div class="tool-note">Supported commands include open camera, open image understanding, open text recognition, open document reader, open QR scanner, open color detection, open language support and open activity history.</div>
 </section>
 
-<!-- COLOR DETECTION -->
 <section class="workspace" id="color-panel">
-    <h3>Color Detection</h3>
-    <p class="workspace-desc">Choose an image, then click on it to inspect the color at that point.</p>
-    <div class="upload-area">
-        <p>Select an image to inspect its colors.</p>
-        <input class="tool-input" type="file" id="colorImageInput" accept="image/*">
-        <img id="colorImagePreview" class="preview-image" alt="Color detection image preview">
-    </div>
-    <canvas id="colorCanvas" hidden></canvas>
-    <div class="color-preview" id="colorSwatch"></div>
+    <h3>Color Detection</h3><p class="workspace-desc">Choose an image, then click on it to inspect the color at that point.</p>
+    <div class="upload-area"><p>Select an image to inspect its colors.</p><input class="tool-input" type="file" id="colorImageInput" accept="image/*"><img id="colorImagePreview" class="preview-image" alt="Color detection image preview"></div>
+    <canvas id="colorCanvas" hidden></canvas><div class="color-preview" id="colorSwatch"></div>
     <div class="result-box" id="colorResult" aria-live="polite">Choose an image and click on it to inspect a color.</div>
 </section>
 
-<!-- ACTIVITY HISTORY -->
 <section class="workspace" id="history-panel">
-    <h3>Activity History</h3>
-    <p class="workspace-desc">Recent actions recorded locally in this browser on this device.</p>
-    <div class="button-row">
-        <button class="secondary-btn" id="refreshHistory" type="button">Refresh History</button>
-        <button class="secondary-btn" id="clearHistory" type="button">Clear Local History</button>
-    </div>
+    <h3>Activity History</h3><p class="workspace-desc">Recent actions recorded locally in this browser on this device.</p>
+    <div class="button-row"><button class="secondary-btn" id="refreshHistory" type="button">Refresh History</button><button class="secondary-btn" id="clearHistory" type="button">Clear Local History</button></div>
     <div id="historyList" class="result-box" aria-live="polite"></div>
     <div class="tool-note">This is browser-local history, not a server account history. Clearing browser data may remove these records.</div>
 </section>
 
-<!-- LANGUAGE SUPPORT -->
 <section class="workspace" id="language-panel">
-    <h3>Language Support</h3>
-    <p class="workspace-desc">Choose your preferred language for supported voice output.</p>
+    <h3>Language Support</h3><p class="workspace-desc">Choose your preferred language for supported voice output and voice commands.</p>
     <label class="field-label" for="languageSelect">Preferred language</label>
     <select class="tool-input" id="languageSelect">
-        <option value="en-IN">English</option>
-        <option value="hi-IN">हिन्दी (Hindi)</option>
-        <option value="mr-IN">मराठी (Marathi)</option>
+        <option value="en-IN">English</option><option value="hi-IN">हिन्दी (Hindi)</option><option value="mr-IN">मराठी (Marathi)</option>
     </select>
     <div class="result-box" id="languageResult">Selected language: English</div>
-    <div class="tool-note">This selection updates browser voice output where the selected voice is available. Full translation of all dashboard text requires additional translation integration.</div>
+    <div class="tool-note">This selection changes the language used for browser speech output and voice recognition where supported. It does not translate all dashboard text.</div>
 </section>
 
 <footer class="footer">© 2026 Vision-Guard · Smart Visual Assistance Platform</footer>
 </main>
 </div>
-
 <form id="csrfForm" hidden>{% csrf_token %}</form>
 
+<!-- QR DECODER LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script>
 /* NAVIGATION */
 const sidebar = document.getElementById("sidebar");
-document.getElementById("menuButton").addEventListener("click", () => sidebar.classList.toggle("open"));
+
+document.getElementById("menuButton").addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+});
 
 function openWorkspace(id) {
     const section = document.getElementById(id);
     if (!section) return;
-    document.querySelectorAll(".workspace").forEach(item => item.classList.remove("active"));
-    section.classList.add("active");
-    section.scrollIntoView({behavior:"smooth",block:"start"});
-    document.querySelectorAll(".nav-link").forEach(link => {
-        link.classList.toggle("active",link.dataset.target === id);
+
+    document.querySelectorAll(".workspace").forEach(item => {
+        item.classList.remove("active");
     });
+
+    section.classList.add("active");
+    section.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    document.querySelectorAll(".nav-link").forEach(link => {
+        link.classList.toggle("active", link.dataset.target === id);
+    });
+
     sidebar.classList.remove("open");
 }
 
 document.querySelectorAll("[data-target]").forEach(link => {
-    link.addEventListener("click",event => {
+    link.addEventListener("click", event => {
         event.preventDefault();
         openWorkspace(link.dataset.target);
     });
 });
+
 document.querySelectorAll("[data-open-tool]").forEach(button => {
-    button.addEventListener("click",() => openWorkspace(button.dataset.openTool));
+    button.addEventListener("click", () => {
+        openWorkspace(button.dataset.openTool);
+    });
 });
 
 /* LOCAL ACTIVITY HISTORY */
 function saveActivity(action) {
     try {
-        const history = JSON.parse(localStorage.getItem("vg_activity_history") || "[]");
-        history.unshift({action:action,date:new Date().toLocaleString()});
-        localStorage.setItem("vg_activity_history",JSON.stringify(history.slice(0,50)));
-    } catch(error) {
-        console.warn("Local history could not be saved.",error);
+        const history = JSON.parse(
+            localStorage.getItem("vg_activity_history") || "[]"
+        );
+
+        history.unshift({
+            action: action,
+            date: new Date().toLocaleString()
+        });
+
+        localStorage.setItem(
+            "vg_activity_history",
+            JSON.stringify(history.slice(0, 50))
+        );
+    } catch (error) {
+        console.warn("Local history could not be saved.", error);
     }
 }
+
 function renderHistory() {
     const container = document.getElementById("historyList");
+
     try {
-        const history = JSON.parse(localStorage.getItem("vg_activity_history") || "[]");
+        const history = JSON.parse(
+            localStorage.getItem("vg_activity_history") || "[]"
+        );
+
         if (!history.length) {
             container.textContent = "No activity recorded yet.";
             return;
         }
+
         container.innerHTML = "";
+
         history.forEach(item => {
             const row = document.createElement("div");
             row.className = "history-item";
+
             const name = document.createElement("strong");
             name.textContent = item.action;
+
             const date = document.createElement("div");
             date.textContent = item.date;
             date.style.color = "#78849a";
             date.style.marginTop = "5px";
-            row.append(name,date);
+
+            row.append(name, date);
             container.appendChild(row);
         });
-    } catch(error) {
+    } catch (error) {
         container.textContent = "Unable to load local activity history.";
     }
 }
-document.getElementById("refreshHistory").addEventListener("click",renderHistory);
-document.getElementById("clearHistory").addEventListener("click",() => {
+
+document.getElementById("refreshHistory").addEventListener(
+    "click", renderHistory
+);
+
+document.getElementById("clearHistory").addEventListener("click", () => {
     localStorage.removeItem("vg_activity_history");
     renderHistory();
 });
+
 renderHistory();
 
-/* VOICE OUTPUT */
+/* LANGUAGE AND VOICE OUTPUT */
 function getSelectedVoiceLanguage() {
-    const select = document.getElementById("languageSelect");
-    return select ? select.value : "en-IN";
+    return document.getElementById("languageSelect").value || "en-IN";
 }
+
 function speakText(text) {
     if (!("speechSynthesis" in window)) {
         alert("Speech output is not supported in this browser.");
         return;
     }
+
     window.speechSynthesis.cancel();
+
     if (!text || !text.trim()) return;
+
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = getSelectedVoiceLanguage();
     utterance.rate = 0.9;
+
     window.speechSynthesis.speak(utterance);
 }
-document.getElementById("readWelcome").addEventListener("click",() => {
+
+document.getElementById("readWelcome").addEventListener("click", () => {
     speakText(document.getElementById("featureSpeak").innerText);
 });
-document.getElementById("stopVoice").addEventListener("click",() => window.speechSynthesis.cancel());
 
-document.getElementById("languageSelect").addEventListener("change",event => {
-    const names = {"en-IN":"English","hi-IN":"हिन्दी","mr-IN":"मराठी"};
-    document.getElementById("languageResult").textContent = "Selected language: " + names[event.target.value];
+document.getElementById("stopVoice").addEventListener("click", () => {
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+});
+
+document.getElementById("languageSelect").addEventListener("change", event => {
+    const names = {
+        "en-IN": "English",
+        "hi-IN": "हिन्दी",
+        "mr-IN": "मराठी"
+    };
+
+    document.getElementById("languageResult").textContent =
+        "Selected language: " + names[event.target.value];
+
     saveActivity("Changed preferred voice language to " + names[event.target.value]);
 });
 
 /* CSRF AND IMAGE REQUEST */
 function getCSRFToken() {
-    const token = document.querySelector('#csrfForm input[name="csrfmiddlewaretoken"]');
+    const token = document.querySelector(
+        '#csrfForm input[name="csrfmiddlewaretoken"]'
+    );
+
     return token ? token.value : "";
 }
-async function postImage(url,blob,filename) {
+
+async function postImage(url, blob, filename) {
     const formData = new FormData();
-    formData.append("image",blob,filename);
-    const response = await fetch(url,{
-        method:"POST",
-        headers:{"X-CSRFToken":getCSRFToken()},
-        body:formData
+    formData.append("image", blob, filename);
+
+    const response = await fetch(url, {
+        method: "POST",
+        headers: { "X-CSRFToken": getCSRFToken() },
+        body: formData
     });
+
     let data;
-    try { data = await response.json(); }
-    catch(error) { throw new Error("The server returned an unreadable response."); }
-    if (!response.ok) throw new Error(data.error || data.message || "Request failed.");
+
+    try {
+        data = await response.json();
+    } catch (error) {
+        throw new Error("The server returned an unreadable response.");
+    }
+
+    if (!response.ok) {
+        throw new Error(data.error || data.message || "Request failed.");
+    }
+
     return data;
 }
 
-/* CAMERA */
+/* CAMERA ASSISTANCE */
 const cameraVideo = document.getElementById("cameraVideo");
 const cameraCanvas = document.getElementById("cameraCanvas");
 const capturedImage = document.getElementById("capturedImage");
@@ -775,84 +494,115 @@ function showCameraImage(url) {
     capturedImage.style.display = "block";
     capturedImage.src = url;
 }
+
 function stopCameraStream() {
     if (cameraStream) {
         cameraStream.getTracks().forEach(track => track.stop());
         cameraStream = null;
     }
+
     cameraVideo.srcObject = null;
 }
+
 function setPreview(blob) {
     currentImageBlob = blob;
-    if (currentPreviewUrl) URL.revokeObjectURL(currentPreviewUrl);
+
+    if (currentPreviewUrl) {
+        URL.revokeObjectURL(currentPreviewUrl);
+    }
+
     currentPreviewUrl = URL.createObjectURL(blob);
     showCameraImage(currentPreviewUrl);
 }
 
-document.getElementById("startCamera").addEventListener("click",async () => {
+document.getElementById("startCamera").addEventListener("click", async () => {
     try {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
             throw new Error("Camera requires localhost or a secure HTTPS connection.");
         }
+
         cameraStatus.textContent = "Requesting camera permission...";
         stopCameraStream();
+
         cameraStream = await navigator.mediaDevices.getUserMedia({
-            video:{facingMode:{ideal:"environment"}},audio:false
+            video: { facingMode: { ideal: "environment" } },
+            audio: false
         });
+
         cameraVideo.srcObject = cameraStream;
         cameraVideo.style.display = "block";
         capturedImage.style.display = "none";
         cameraPlaceholder.style.display = "none";
+
         await cameraVideo.play();
+
         cameraStatus.textContent = "Camera is ready. Capture a photo when ready.";
-    } catch(error) {
+    } catch (error) {
         cameraStatus.textContent = error.message || "Unable to start camera.";
     }
 });
 
-document.getElementById("capturePhoto").addEventListener("click",() => {
+document.getElementById("capturePhoto").addEventListener("click", () => {
     if (!cameraStream || !cameraVideo.videoWidth) {
         cameraStatus.textContent = "Please start the camera first.";
         return;
     }
+
     cameraCanvas.width = cameraVideo.videoWidth;
     cameraCanvas.height = cameraVideo.videoHeight;
-    cameraCanvas.getContext("2d").drawImage(cameraVideo,0,0);
+
+    cameraCanvas.getContext("2d").drawImage(
+        cameraVideo, 0, 0
+    );
+
     cameraCanvas.toBlob(async blob => {
         if (!blob) {
             cameraStatus.textContent = "Unable to capture image.";
             return;
         }
+
         setPreview(blob);
         cameraStatus.textContent = "Photo captured. Uploading for analysis...";
         await uploadCameraImage(blob);
-    },"image/jpeg",0.9);
+    }, "image/jpeg", 0.9);
 });
 
-document.getElementById("galleryButton").addEventListener("click",() => galleryInput.click());
-galleryInput.addEventListener("change",async () => {
+document.getElementById("galleryButton").addEventListener("click", () => {
+    galleryInput.click();
+});
+
+galleryInput.addEventListener("change", async () => {
     const file = galleryInput.files[0];
     if (!file) return;
+
     setPreview(file);
     cameraStatus.textContent = "Gallery image selected. Analyzing...";
     await uploadCameraImage(file);
 });
 
-document.getElementById("stopCamera").addEventListener("click",() => {
+document.getElementById("stopCamera").addEventListener("click", () => {
     stopCameraStream();
+
     cameraVideo.style.display = "none";
     cameraPlaceholder.style.display = "block";
     capturedImage.style.display = "none";
+
     cameraStatus.textContent = "Camera stopped.";
 });
 
 async function uploadCameraImage(blob) {
     cameraStatus.textContent = "Analyzing image...";
     uploadResult.textContent = "";
+
     try {
-        const data = await postImage("{% url 'camera_upload' %}",blob,"vision_guard_image.jpg");
+        const data = await postImage(
+            "{% url 'camera_upload' %}",
+            blob,
+            "vision_guard_image.jpg"
+        );
+
         displayCameraResult(data);
-    } catch(error) {
+    } catch (error) {
         cameraStatus.textContent = "Analysis failed: " + error.message;
         uploadResult.textContent = error.message;
     }
@@ -860,63 +610,101 @@ async function uploadCameraImage(blob) {
 
 function formatObjects(objects) {
     if (!Array.isArray(objects) || !objects.length) return "";
-    return objects.map((object,index) => {
+
+    return objects.map((object, index) => {
         const name = object.label || object.name || "Unknown object";
         const position = object.position || "Position unavailable";
+
         const confidence = typeof object.confidence === "number"
-            ? (object.confidence * 100).toFixed(1) + "%" : "Unavailable";
-        let line = `${index+1}. ${name}\n   Position: ${position}\n   Confidence: ${confidence}`;
-        if (object.apparent_size) line += `\n   Size: ${object.apparent_size}`;
+            ? (object.confidence * 100).toFixed(1) + "%"
+            : "Unavailable";
+
+        let line = `${index + 1}. ${name}\n   Position: ${position}\n   Confidence: ${confidence}`;
+
+        if (object.apparent_size) {
+            line += `\n   Size: ${object.apparent_size}`;
+        }
+
         return line;
     }).join("\n\n");
 }
 
 function displayCameraResult(data) {
     if (data.analysis_status === "failed") {
-        uploadResult.textContent = data.message || "Image uploaded, but AI analysis failed. Please try again.";
+        uploadResult.textContent =
+            data.message || "Image uploaded, but AI analysis failed. Please try again.";
+
         cameraStatus.textContent = "AI analysis failed.";
         return;
     }
+
     let output = "";
-    if (data.description) output += "SCENE DESCRIPTION\n" + data.description + "\n\n";
+
+    if (data.description) {
+        output += "SCENE DESCRIPTION\n" + data.description + "\n\n";
+    }
+
     if (Array.isArray(data.objects) && data.objects.length) {
         output += "DETECTED OBJECTS\n\n" + formatObjects(data.objects);
     } else {
         output += "No recognizable objects detected.\nTry another clear photo with visible objects.";
     }
+
     output += `\n\nTotal objects detected: ${data.total_objects ?? 0}`;
+
     uploadResult.textContent = output;
     cameraStatus.textContent = "Analysis completed.";
+
     saveActivity("Camera image analyzed");
 }
 
-document.getElementById("speakStatus").addEventListener("click",() => speakText(uploadResult.innerText));
+document.getElementById("speakStatus").addEventListener("click", () => {
+    speakText(uploadResult.innerText);
+});
 
 /* STREET ASSISTANCE */
-document.getElementById("scanStreet").addEventListener("click",async () => {
+document.getElementById("scanStreet").addEventListener("click", async () => {
     const streetStatus = document.getElementById("streetStatus");
     const streetResults = document.getElementById("streetResults");
+
     if (!currentImageBlob) {
-        streetStatus.textContent = "Please capture a camera photo or choose a gallery image first.";
+        streetStatus.textContent =
+            "Please capture a camera photo or choose a gallery image first.";
         return;
     }
+
     streetStatus.textContent = "Analyzing surroundings...";
     streetResults.textContent = "";
+
     try {
-        const data = await postImage("{% url 'camera_upload' %}",currentImageBlob,"street_assistance.jpg");
-        if (data.analysis_status === "failed") throw new Error(data.message || "AI scene analysis failed.");
+        const data = await postImage(
+            "{% url 'camera_upload' %}",
+            currentImageBlob,
+            "street_assistance.jpg"
+        );
+
+        if (data.analysis_status === "failed") {
+            throw new Error(data.message || "AI scene analysis failed.");
+        }
+
         let output = data.description || "No scene description available.";
+
         if (Array.isArray(data.objects) && data.objects.length) {
             output += "\n\nDetected objects:\n" + formatObjects(data.objects);
         }
+
         streetResults.textContent = output;
         streetStatus.textContent = "Street assistance analysis completed.";
+
         saveActivity("Street assistance scan completed");
-    } catch(error) {
+    } catch (error) {
         streetStatus.textContent = error.message;
     }
 });
-document.getElementById("speakStreetResult").addEventListener("click",() => speakText(document.getElementById("streetResults").innerText));
+
+document.getElementById("speakStreetResult").addEventListener("click", () => {
+    speakText(document.getElementById("streetResults").innerText);
+});
 
 /* IMAGE UNDERSTANDING */
 const imageInput = document.getElementById("imageInput");
@@ -924,189 +712,410 @@ const imagePreview = document.getElementById("imagePreview");
 const imageStatus = document.getElementById("imageStatus");
 const imageResult = document.getElementById("imageResult");
 
-imageInput.addEventListener("change",() => {
+imageInput.addEventListener("change", () => {
     const file = imageInput.files[0];
     if (!file) return;
+
     imagePreview.src = URL.createObjectURL(file);
     imagePreview.style.display = "block";
     imageStatus.textContent = "Image selected.";
 });
-document.getElementById("imageAnalyzeButton").addEventListener("click",async () => {
+
+document.getElementById("imageAnalyzeButton").addEventListener("click", async () => {
     const file = imageInput.files[0];
+
     if (!file) {
         imageStatus.textContent = "Please select an image first.";
         return;
     }
+
     imageStatus.textContent = "Analyzing image...";
     imageResult.textContent = "";
+
     try {
-        const data = await postImage("{% url 'camera_upload' %}",file,file.name);
-        if (data.analysis_status === "failed") throw new Error(data.message || "AI image analysis failed.");
+        const data = await postImage(
+            "{% url 'camera_upload' %}",
+            file,
+            file.name
+        );
+
+        if (data.analysis_status === "failed") {
+            throw new Error(data.message || "AI image analysis failed.");
+        }
+
         let output = data.description || "";
+
         if (Array.isArray(data.objects) && data.objects.length) {
             output += "\n\nDetected Objects:\n" + formatObjects(data.objects);
         } else if (!output) {
             output = "No recognizable objects detected.";
         }
+
         imageResult.textContent = output;
         imageStatus.textContent = "Image analysis completed.";
+
         saveActivity("Image understanding completed");
-    } catch(error) {
+    } catch (error) {
         imageStatus.textContent = error.message;
     }
 });
 
-/* OCR */
+/* TEXT RECOGNITION / OCR */
 const ocrImageInput = document.getElementById("ocrImageInput");
 const ocrStatus = document.getElementById("ocrStatus");
 const ocrResult = document.getElementById("ocrResult");
 const ocrPreviewImage = document.getElementById("ocrPreviewImage");
 
-document.getElementById("ocrChooseButton").addEventListener("click",() => ocrImageInput.click());
-ocrImageInput.addEventListener("change",() => {
+document.getElementById("ocrChooseButton").addEventListener("click", () => {
+    ocrImageInput.click();
+});
+
+ocrImageInput.addEventListener("change", () => {
     const file = ocrImageInput.files[0];
     if (!file) return;
+
     ocrPreviewImage.src = URL.createObjectURL(file);
     ocrPreviewImage.style.display = "block";
     ocrStatus.textContent = "Image selected successfully.";
 });
-document.getElementById("ocrUploadButton").addEventListener("click",async () => {
+
+document.getElementById("ocrUploadButton").addEventListener("click", async () => {
     const file = ocrImageInput.files[0];
+
     if (!file) {
         ocrStatus.textContent = "Please choose an image first.";
         return;
     }
+
     ocrStatus.textContent = "Extracting text...";
     ocrResult.textContent = "";
+
     try {
-        const data = await postImage("{% url 'ocr_upload' %}",file,file.name);
+        const data = await postImage(
+            "{% url 'ocr_upload' %}",
+            file,
+            file.name
+        );
+
         if (data.status === "success" && data.has_text !== false) {
-            ocrResult.textContent = data.extracted_text || "No extracted text was returned.";
+            ocrResult.textContent =
+                data.extracted_text || "No extracted text was returned.";
+
             ocrStatus.textContent = "Text extraction completed.";
             saveActivity("Text recognition completed");
         } else {
-            ocrResult.textContent = data.message || data.error || "No readable text found.";
+            ocrResult.textContent =
+                data.message || data.error || "No readable text found.";
+
             ocrStatus.textContent = "No text was extracted.";
         }
-    } catch(error) {
+    } catch (error) {
         ocrStatus.textContent = error.message;
     }
 });
-document.getElementById("ocrSpeakButton").addEventListener("click",() => speakText(ocrResult.innerText));
 
-/* DOCUMENT READER - USES EXISTING OCR ENDPOINT */
+document.getElementById("ocrSpeakButton").addEventListener("click", () => {
+    speakText(ocrResult.innerText);
+});
+
+/* DOCUMENT READER */
 const documentInput = document.getElementById("documentInput");
-documentInput.addEventListener("change",() => {
+
+documentInput.addEventListener("change", () => {
     const file = documentInput.files[0];
     if (!file) return;
-    document.getElementById("documentPreview").src = URL.createObjectURL(file);
+
+    document.getElementById("documentPreview").src =
+        URL.createObjectURL(file);
+
     document.getElementById("documentPreview").style.display = "block";
-    document.getElementById("documentStatus").textContent = "Document image selected.";
+    document.getElementById("documentStatus").textContent =
+        "Document image selected.";
 });
-document.getElementById("documentReadButton").addEventListener("click",async () => {
+
+document.getElementById("documentReadButton").addEventListener("click", async () => {
     const file = documentInput.files[0];
     const status = document.getElementById("documentStatus");
     const result = document.getElementById("documentResult");
+
     if (!file) {
         status.textContent = "Please select a document image first.";
         return;
     }
+
     status.textContent = "Reading document...";
     result.textContent = "";
+
     try {
-        const data = await postImage("{% url 'ocr_upload' %}",file,file.name);
-        result.textContent = data.extracted_text || data.message || "No readable text found.";
-        status.textContent = data.has_text === false ? "No text detected." : "Document reading request completed.";
-        if (data.has_text !== false) saveActivity("Document reader used");
-    } catch(error) {
+        const data = await postImage(
+            "{% url 'ocr_upload' %}",
+            file,
+            file.name
+        );
+
+        result.textContent =
+            data.extracted_text || data.message || "No readable text found.";
+
+        status.textContent = data.has_text === false
+            ? "No text detected."
+            : "Document reading request completed.";
+
+        if (data.has_text !== false) {
+            saveActivity("Document reader used");
+        }
+    } catch (error) {
         status.textContent = error.message;
     }
 });
-document.getElementById("documentSpeakButton").addEventListener("click",() => speakText(document.getElementById("documentResult").innerText));
 
-/* QR SCANNER */
+document.getElementById("documentSpeakButton").addEventListener("click", () => {
+    speakText(document.getElementById("documentResult").innerText);
+});
+
+/* QR CODE SCANNER - jsQR */
 const qrInput = document.getElementById("qrInput");
-qrInput.addEventListener("change",() => {
+const qrPreview = document.getElementById("qrPreview");
+const qrStatus = document.getElementById("qrStatus");
+const qrResult = document.getElementById("qrResult");
+
+qrInput.addEventListener("change", () => {
     const file = qrInput.files[0];
     if (!file) return;
-    document.getElementById("qrPreview").src = URL.createObjectURL(file);
-    document.getElementById("qrPreview").style.display = "block";
-    document.getElementById("qrStatus").textContent = "QR image selected.";
+
+    if (!file.type.startsWith("image/")) {
+        qrStatus.textContent = "Please select a valid image.";
+        return;
+    }
+
+    qrPreview.src = URL.createObjectURL(file);
+    qrPreview.style.display = "block";
+    qrStatus.textContent = "QR image selected. Ready to scan.";
+    qrResult.textContent = "";
 });
-document.getElementById("qrScanButton").addEventListener("click",async () => {
+
+document.getElementById("qrScanButton").addEventListener("click", () => {
     const file = qrInput.files[0];
-    const status = document.getElementById("qrStatus");
-    const result = document.getElementById("qrResult");
+
     if (!file) {
-        status.textContent = "Please select a QR image first.";
+        qrStatus.textContent = "Please select a QR image first.";
         return;
     }
-    if (!("BarcodeDetector" in window)) {
-        status.textContent = "QR scanning is not supported by this browser. Try a supported Chromium-based browser.";
+
+    if (typeof jsQR !== "function") {
+        qrStatus.textContent =
+            "QR scanning library could not load. Check your internet connection and refresh the page.";
         return;
     }
-    try {
-        status.textContent = "Scanning QR code...";
-        const detector = new BarcodeDetector({formats:["qr_code"]});
-        const bitmap = await createImageBitmap(file);
-        const codes = await detector.detect(bitmap);
-        bitmap.close();
-        if (!codes.length) {
-            result.textContent = "No QR code was detected in this image.";
-            status.textContent = "Scan completed.";
-            return;
+
+    qrStatus.textContent = "Scanning QR code...";
+    qrResult.textContent = "";
+
+    const image = new Image();
+    const imageURL = URL.createObjectURL(file);
+
+    image.onload = () => {
+        try {
+            const canvas = document.createElement("canvas");
+            const context = canvas.getContext("2d", {
+                willReadFrequently: true
+            });
+
+            canvas.width = image.naturalWidth;
+            canvas.height = image.naturalHeight;
+
+            context.drawImage(image, 0, 0);
+
+            const imageData = context.getImageData(
+                0, 0, canvas.width, canvas.height
+            );
+
+            const code = jsQR(
+                imageData.data,
+                imageData.width,
+                imageData.height,
+                { inversionAttempts: "attemptBoth" }
+            );
+
+            if (!code) {
+                qrStatus.textContent = "Scan completed.";
+                qrResult.textContent =
+                    "No QR code detected. Please select a clearer QR image.";
+                return;
+            }
+
+            qrResult.textContent = "QR Code Content:\n" + code.data;
+            qrStatus.textContent = "QR code detected successfully.";
+
+            saveActivity("QR code scanned");
+        } catch (error) {
+            qrStatus.textContent = "Unable to scan image: " + error.message;
+        } finally {
+            URL.revokeObjectURL(imageURL);
         }
-        result.textContent = codes.map((code,index) => `QR ${index+1}: ${code.rawValue}`).join("\n\n");
-        status.textContent = "QR code detected.";
-        saveActivity("QR code scanned");
-    } catch(error) {
-        status.textContent = "Unable to scan this image: " + error.message;
-    }
+    };
+
+    image.onerror = () => {
+        URL.revokeObjectURL(imageURL);
+        qrStatus.textContent = "Unable to load the selected image.";
+    };
+
+    image.src = imageURL;
 });
 
 /* CURRENCY IMAGE PREVIEW */
-document.getElementById("currencyInput").addEventListener("change",event => {
+document.getElementById("currencyInput").addEventListener("change", event => {
     const file = event.target.files[0];
     if (!file) return;
-    document.getElementById("currencyPreview").src = URL.createObjectURL(file);
+
+    document.getElementById("currencyPreview").src =
+        URL.createObjectURL(file);
+
     document.getElementById("currencyPreview").style.display = "block";
-    document.getElementById("currencyStatus").textContent = "Currency image selected. Recognition model is not connected yet.";
+
+    document.getElementById("currencyStatus").textContent =
+        "Currency image selected. Automatic denomination recognition is not connected yet.";
 });
 
-/* VOICE COMMANDS */
+/* VOICE COMMAND ASSISTANT */
 let commandRecognition = null;
+
 const commandStatus = document.getElementById("commandStatus");
 const commandResult = document.getElementById("commandResult");
 
-document.getElementById("startCommandButton").addEventListener("click",() => {
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+function handleVoiceCommand(transcript) {
+    const command = transcript.toLowerCase().trim();
+
+    commandResult.textContent = "Recognized command: " + transcript;
+
+    const commands = [
+        {
+            words: ["open camera", "start camera", "camera assistance"],
+            target: "camera-panel",
+            message: "Opening Camera Assistance."
+        },
+        {
+            words: ["open image", "image understanding", "open image understanding"],
+            target: "image",
+            message: "Opening Image Understanding."
+        },
+        {
+            words: ["open text", "text recognition", "open ocr"],
+            target: "ocr-panel",
+            message: "Opening Text Recognition."
+        },
+        {
+            words: ["open street", "street assistance"],
+            target: "streetAssistance",
+            message: "Opening Street Assistance."
+        },
+        {
+            words: ["open voice", "voice assistance"],
+            target: "voice",
+            message: "Opening Voice Assistance."
+        },
+        {
+            words: ["open document", "document reader", "read document"],
+            target: "document-panel",
+            message: "Opening Document Reader."
+        },
+        {
+            words: ["open qr", "qr scanner", "scan qr", "qr code scanner"],
+            target: "qr-panel",
+            message: "Opening QR Code Scanner."
+        },
+        {
+            words: ["open currency", "currency recognition"],
+            target: "currency-panel",
+            message: "Opening Currency Recognition."
+        },
+        {
+            words: ["open color", "color detection"],
+            target: "color-panel",
+            message: "Opening Color Detection."
+        },
+        {
+            words: ["open history", "activity history"],
+            target: "history-panel",
+            message: "Opening Activity History."
+        },
+        {
+            words: ["open language", "language support", "change language"],
+            target: "language-panel",
+            message: "Opening Language Support."
+        },
+        {
+            words: ["explore features", "open more features"],
+            target: "coming-features",
+            message: "Opening Explore Features."
+        }
+    ];
+
+    const matched = commands.find(item =>
+        item.words.some(word => command.includes(word))
+    );
+
+    if (matched) {
+        openWorkspace(matched.target);
+        commandStatus.textContent = matched.message;
+        speakText(matched.message);
+        saveActivity("Voice command: " + transcript);
+    } else {
+        commandStatus.textContent =
+            "Command not recognized. Try: open camera, open QR scanner, open document reader, open color detection or open language support.";
+    }
+}
+
+document.getElementById("startCommandButton").addEventListener("click", () => {
+    const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
     if (!SpeechRecognition) {
-        commandStatus.textContent = "Speech recognition is not supported in this browser.";
+        commandStatus.textContent =
+            "Speech recognition is not supported in this browser. Try Google Chrome.";
         return;
     }
+
     try {
-        if (commandRecognition) commandRecognition.stop();
+        if (commandRecognition) {
+            commandRecognition.stop();
+        }
+
         commandRecognition = new SpeechRecognition();
         commandRecognition.lang = getSelectedVoiceLanguage();
         commandRecognition.interimResults = false;
-        commandRecognition.onstart = () => commandStatus.textContent = "Listening...";
+        commandRecognition.maxAlternatives = 1;
+
+        commandRecognition.onstart = () => {
+            commandStatus.textContent = "Listening... Speak a dashboard command.";
+        };
+
         commandRecognition.onresult = event => {
             const transcript = event.results[0][0].transcript;
-            commandResult.textContent = "Recognized command: " + transcript;
-            commandStatus.textContent = "Voice input received.";
-            saveActivity("Voice command recognized");
+            handleVoiceCommand(transcript);
         };
-        commandRecognition.onerror = event => commandStatus.textContent = "Voice input error: " + event.error;
+
+        commandRecognition.onerror = event => {
+            commandStatus.textContent = "Voice input error: " + event.error;
+        };
+
         commandRecognition.onend = () => {
-            if (commandStatus.textContent === "Listening...") commandStatus.textContent = "Listening stopped.";
+            if (commandStatus.textContent.startsWith("Listening")) {
+                commandStatus.textContent = "Listening stopped.";
+            }
         };
+
         commandRecognition.start();
-    } catch(error) {
-        commandStatus.textContent = "Unable to start voice recognition: " + error.message;
+    } catch (error) {
+        commandStatus.textContent =
+            "Unable to start voice recognition: " + error.message;
     }
 });
-document.getElementById("stopCommandButton").addEventListener("click",() => {
-    if (commandRecognition) commandRecognition.stop();
+
+document.getElementById("stopCommandButton").addEventListener("click", () => {
+    if (commandRecognition) {
+        commandRecognition.stop();
+    }
+
     commandStatus.textContent = "Voice listening stopped.";
 });
 
@@ -1114,37 +1123,124 @@ document.getElementById("stopCommandButton").addEventListener("click",() => {
 const colorInput = document.getElementById("colorImageInput");
 const colorImage = document.getElementById("colorImagePreview");
 const colorCanvas = document.getElementById("colorCanvas");
-const colorContext = colorCanvas.getContext("2d",{willReadFrequently:true});
+const colorContext = colorCanvas.getContext("2d", {
+    willReadFrequently: true
+});
 
-colorInput.addEventListener("change",() => {
+const colorNames = [
+    { name: "Black", r: 0, g: 0, b: 0 },
+    { name: "White", r: 255, g: 255, b: 255 },
+    { name: "Red", r: 255, g: 0, b: 0 },
+    { name: "Green", r: 0, g: 128, b: 0 },
+    { name: "Blue", r: 0, g: 0, b: 255 },
+    { name: "Yellow", r: 255, g: 255, b: 0 },
+    { name: "Orange", r: 255, g: 165, b: 0 },
+    { name: "Purple", r: 128, g: 0, b: 128 },
+    { name: "Pink", r: 255, g: 192, b: 203 },
+    { name: "Brown", r: 165, g: 42, b: 42 },
+    { name: "Gray", r: 128, g: 128, b: 128 },
+    { name: "Cyan", r: 0, g: 255, b: 255 },
+    { name: "Magenta", r: 255, g: 0, b: 255 }
+];
+
+function getClosestColorName(r, g, b) {
+    let closest = colorNames[0];
+    let smallestDistance = Infinity;
+
+    colorNames.forEach(color => {
+        const distance =
+            Math.pow(r - color.r, 2) +
+            Math.pow(g - color.g, 2) +
+            Math.pow(b - color.b, 2);
+
+        if (distance < smallestDistance) {
+            smallestDistance = distance;
+            closest = color;
+        }
+    });
+
+    return closest.name;
+}
+
+colorInput.addEventListener("change", () => {
     const file = colorInput.files[0];
     if (!file) return;
+
     colorImage.onload = () => {
         colorCanvas.width = colorImage.naturalWidth;
         colorCanvas.height = colorImage.naturalHeight;
-        colorContext.drawImage(colorImage,0,0);
-        document.getElementById("colorResult").textContent = "Image ready. Click on the image to inspect a color.";
+
+        colorContext.drawImage(colorImage, 0, 0);
+
+        document.getElementById("colorResult").textContent =
+            "Image ready. Click on the image to inspect a color.";
     };
+
     colorImage.src = URL.createObjectURL(file);
     colorImage.style.display = "block";
 });
-colorImage.addEventListener("click",event => {
+
+colorImage.addEventListener("click", event => {
     if (!colorImage.naturalWidth) return;
+
     const rect = colorImage.getBoundingClientRect();
-    const x = Math.max(0,Math.min(colorCanvas.width-1,Math.floor((event.clientX-rect.left)*colorCanvas.width/rect.width)));
-    const y = Math.max(0,Math.min(colorCanvas.height-1,Math.floor((event.clientY-rect.top)*colorCanvas.height/rect.height)));
-    const pixel = colorContext.getImageData(x,y,1,1).data;
-    const hex = "#" + [pixel[0],pixel[1],pixel[2]].map(value => value.toString(16).padStart(2,"0")).join("").toUpperCase();
+
+    const x = Math.max(
+        0,
+        Math.min(
+            colorCanvas.width - 1,
+            Math.floor(
+                (event.clientX - rect.left) *
+                colorCanvas.width / rect.width
+            )
+        )
+    );
+
+    const y = Math.max(
+        0,
+        Math.min(
+            colorCanvas.height - 1,
+            Math.floor(
+                (event.clientY - rect.top) *
+                colorCanvas.height / rect.height
+            )
+        )
+    );
+
+    const pixel = colorContext.getImageData(x, y, 1, 1).data;
+
+    const r = pixel[0];
+    const g = pixel[1];
+    const b = pixel[2];
+
+    const hex = "#" + [r, g, b]
+        .map(value => value.toString(16).padStart(2, "0"))
+        .join("")
+        .toUpperCase();
+
+    const colorName = getClosestColorName(r, g, b);
+
     document.getElementById("colorSwatch").style.background = hex;
-    document.getElementById("colorResult").textContent = `Selected color: ${hex}\nRGB: ${pixel[0]}, ${pixel[1]}, ${pixel[2]}`;
+
+    document.getElementById("colorResult").textContent =
+        "Detected color: " + colorName +
+        "\nHEX: " + hex +
+        "\nRGB: " + r + ", " + g + ", " + b;
+
     saveActivity("Color sampled from image");
 });
 
 /* CLEANUP */
-window.addEventListener("beforeunload",() => {
+window.addEventListener("beforeunload", () => {
     stopCameraStream();
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    if (commandRecognition) commandRecognition.stop();
+
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+
+    if (commandRecognition) {
+        commandRecognition.stop();
+    }
 });
 </script>
 

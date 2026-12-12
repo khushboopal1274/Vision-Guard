@@ -174,3 +174,21 @@ class EmergencyContact(models.Model):
 
     def __str__(self):
         return f"{self.name} - {self.phone_number}"
+class EmailOTP(models.Model):
+    PURPOSE_CHOICES = [
+        ("signup", "Signup"),
+        ("password_reset", "Password Reset"),
+    ]
+
+    email = models.EmailField(db_index=True)
+    purpose = models.CharField(max_length=20, choices=PURPOSE_CHOICES)
+    code_hash = models.CharField(max_length=128)
+    expires_at = models.DateTimeField()
+    attempts = models.PositiveSmallIntegerField(default=0)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.email} - {self.purpose}"

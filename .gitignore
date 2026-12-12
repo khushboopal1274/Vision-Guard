@@ -2,3 +2,8 @@
 __pycache__/
 *.pyc
 .env
+db.sqlite3
+media/
+ocr_test.png
+test,png.jpg
+test.jpg.jpg

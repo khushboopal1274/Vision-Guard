@@ -20,9 +20,7 @@
     --border: #dce5ed;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -54,8 +52,6 @@ body {
     from { opacity: 0; transform: translateY(18px); }
     to { opacity: 1; transform: translateY(0); }
 }
-
-/* BRAND PANEL */
 
 .brand-panel {
     padding: 48px 42px;
@@ -90,8 +86,7 @@ body {
     bottom: -90px;
 }
 
-.brand-content,
-.brand-footer {
+.brand-content, .brand-footer {
     position: relative;
     z-index: 1;
 }
@@ -162,8 +157,6 @@ body {
     margin-top: 45px;
 }
 
-/* LOGIN PANEL */
-
 .login-panel {
     padding: 52px 58px;
     display: flex;
@@ -211,9 +204,7 @@ label {
     margin: 18px 0 8px;
 }
 
-.input-wrap {
-    position: relative;
-}
+.input-wrap { position: relative; }
 
 input[type="email"],
 input[type="password"],
@@ -237,13 +228,9 @@ input:focus {
     box-shadow: 0 0 0 3px rgba(21,158,154,.10);
 }
 
-input::placeholder {
-    color: #a2afbb;
-}
+input::placeholder { color: #a2afbb; }
 
-.password-wrap input {
-    padding-right: 70px;
-}
+.password-wrap input { padding-right: 70px; }
 
 .toggle-password {
     position: absolute;
@@ -272,11 +259,7 @@ input::placeholder {
     text-decoration: none;
 }
 
-.forgot-link:hover {
-    text-decoration: underline;
-}
-
-/* CAPTCHA */
+.forgot-link:hover { text-decoration: underline; }
 
 .captcha-box {
     margin-top: 20px;
@@ -299,8 +282,6 @@ input::placeholder {
     font-weight: 800;
     margin-bottom: 10px;
 }
-
-/* BUTTON */
 
 .submit-btn {
     width: 100%;
@@ -336,9 +317,7 @@ a {
     font-weight: 700;
 }
 
-a:hover {
-    text-decoration: underline;
-}
+a:hover { text-decoration: underline; }
 
 .back {
     display: block;
@@ -347,8 +326,6 @@ a:hover {
     color: #74869a;
     font-size: 11px;
 }
-
-/* MESSAGES */
 
 .toast {
     padding: 11px 13px;
@@ -374,8 +351,6 @@ a:hover {
     background: #edf7ff;
     border: 1px solid #cce8ff;
 }
-
-/* FORGOT PASSWORD PANEL */
 
 .forgot-panel {
     display: none;
@@ -417,43 +392,22 @@ a:hover {
     cursor: pointer;
 }
 
-.forgot-note {
-    display: none;
-    margin-top: 10px;
-    padding: 10px;
-    border-radius: 8px;
-    background: #fff5df;
-    color: #805b16;
-    font-size: 11px;
-    line-height: 1.6;
-}
-
-.forgot-note.active {
-    display: block;
-}
-
 @media(max-width:760px) {
-    body {
-        padding: 18px 12px;
-    }
+    body { padding: 18px 12px; }
 
     .main-card {
         max-width: 470px;
         grid-template-columns: 1fr;
     }
 
-    .brand-panel {
-        padding: 28px;
-    }
+    .brand-panel { padding: 28px; }
 
     .brand-heading {
         margin-top: 28px;
         font-size: 27px;
     }
 
-    .brand-description {
-        margin-bottom: 0;
-    }
+    .brand-description { margin-bottom: 0; }
 
     .brand-features {
         grid-template-columns: 1fr 1fr;
@@ -461,27 +415,15 @@ a:hover {
         margin-top: 22px;
     }
 
-    .brand-footer {
-        margin-top: 25px;
-    }
+    .brand-footer { margin-top: 25px; }
 
-    .login-panel {
-        padding: 35px 28px;
-    }
+    .login-panel { padding: 35px 28px; }
 }
 
 @media(max-width:390px) {
-    .login-panel {
-        padding: 30px 20px;
-    }
-
-    .brand-panel {
-        padding: 25px 22px;
-    }
-
-    h1 {
-        font-size: 25px;
-    }
+    .login-panel { padding: 30px 20px; }
+    .brand-panel { padding: 25px 22px; }
+    h1 { font-size: 25px; }
 }
 </style>
 </head>
@@ -490,13 +432,9 @@ a:hover {
 
 <div class="main-card">
 
-    <!-- LEFT BRAND SECTION -->
     <section class="brand-panel">
-
         <div class="brand-content">
-
             <div class="brand-logo">VG</div>
-
             <div class="brand-name">VISION GUARD</div>
 
             <div class="brand-heading">
@@ -509,39 +447,30 @@ a:hover {
             </p>
 
             <div class="brand-features">
-
                 <div class="brand-feature">
                     <span class="feature-icon">◉</span>
                     <span>Smart Image Understanding</span>
                 </div>
-
                 <div class="brand-feature">
                     <span class="feature-icon">▣</span>
                     <span>Camera Assistance</span>
                 </div>
-
                 <div class="brand-feature">
                     <span class="feature-icon">Aa</span>
                     <span>Text Recognition</span>
                 </div>
-
                 <div class="brand-feature">
                     <span class="feature-icon">♫</span>
                     <span>Voice Assistance</span>
                 </div>
-
             </div>
-
         </div>
 
         <div class="brand-footer">
             © 2026 Vision Guard. All rights reserved.
         </div>
-
     </section>
 
-
-    <!-- RIGHT LOGIN SECTION -->
     <section class="login-panel">
 
         <div class="form-top">
@@ -555,7 +484,7 @@ a:hover {
         </p>
 
         {% for message in messages %}
-            <div class="toast {{ message.tags|default:'info' }}">
+            <div class="toast {% if 'success' in message.tags %}success{% elif 'error' in message.tags %}error{% else %}info{% endif %}">
                 {% if 'success' in message.tags %}
                     ✓ {{ message }}
                 {% elif 'error' in message.tags %}
@@ -566,11 +495,10 @@ a:hover {
             </div>
         {% endfor %}
 
-        <form method="POST">
+        <form method="POST" action="{% url 'login' %}">
             {% csrf_token %}
 
             <label for="email">Email Address</label>
-
             <input
                 type="email"
                 name="email"
@@ -584,7 +512,6 @@ a:hover {
             <label for="password">Password</label>
 
             <div class="input-wrap password-wrap">
-
                 <input
                     type="password"
                     name="password"
@@ -599,22 +526,14 @@ a:hover {
                     class="toggle-password"
                     onclick="togglePassword()"
                 >SHOW</button>
-
             </div>
 
             {% if show_captcha %}
             <div class="captcha-box">
-
-                <div class="captcha-title">
-                    SECURITY VERIFICATION
-                </div>
-
-                <div class="captcha-question">
-                    {{ captcha_question }}
-                </div>
+                <div class="captcha-title">SECURITY VERIFICATION</div>
+                <div class="captcha-question">{{ captcha_question }}</div>
 
                 <label for="captcha_answer">Enter your answer</label>
-
                 <input
                     type="number"
                     id="captcha_answer"
@@ -622,7 +541,6 @@ a:hover {
                     placeholder="Solve the question"
                     required
                 >
-
             </div>
             {% endif %}
 
@@ -637,38 +555,37 @@ a:hover {
             <button type="submit" class="submit-btn">
                 Sign In &nbsp; →
             </button>
-
         </form>
 
-
-        <!-- FRONTEND FORGOT PASSWORD PANEL -->
+        <!-- CONNECTED FORGOT PASSWORD FORM -->
         <div class="forgot-panel" id="forgot-password">
 
             <h3>Reset Your Password</h3>
 
             <p>
-                Enter your registered email address to begin the password recovery process.
+                Enter your registered email address. We will send you a secure password reset link.
             </p>
 
-            <label for="resetEmail">Registered Email</label>
+            <form method="POST" action="{% url 'forgot_password' %}">
+                {% csrf_token %}
 
-            <input
-                type="email"
-                id="resetEmail"
-                placeholder="Enter your email address"
-            >
+                <label for="resetEmail">Registered Email</label>
 
-            <button type="button" onclick="showResetNotice()">
-                Continue
-            </button>
+                <input
+                    type="email"
+                    name="email"
+                    id="resetEmail"
+                    placeholder="Enter your registered email address"
+                    autocomplete="email"
+                    required
+                >
 
-            <div class="forgot-note" id="forgotNote">
-                The password reset email service is not connected yet.
-                This screen is the frontend preview.
-            </div>
+                <button type="submit">
+                    Send Password Reset Link
+                </button>
+            </form>
 
         </div>
-
 
         <div class="bottom">
             Don't have an account?
@@ -680,9 +597,7 @@ a:hover {
         </a>
 
     </section>
-
 </div>
-
 
 <script>
 function togglePassword() {
@@ -705,21 +620,18 @@ function toggleForgot(event) {
     panel.classList.toggle("active");
 
     if (panel.classList.contains("active")) {
-        const email = document.getElementById("email").value;
-        document.getElementById("resetEmail").value = email;
-        panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        const loginEmail = document.getElementById("email").value;
+        const resetEmail = document.getElementById("resetEmail");
+
+        if (loginEmail && !resetEmail.value) {
+            resetEmail.value = loginEmail;
+        }
+
+        panel.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
     }
-}
-
-function showResetNotice() {
-    const email = document.getElementById("resetEmail");
-
-    if (!email.value || !email.checkValidity()) {
-        email.reportValidity();
-        return;
-    }
-
-    document.getElementById("forgotNote").classList.add("active");
 }
 
 setTimeout(function() {
@@ -731,7 +643,7 @@ setTimeout(function() {
             toast.remove();
         }, 500);
     });
-}, 4000);
+}, 6000);
 </script>
 
 </body>

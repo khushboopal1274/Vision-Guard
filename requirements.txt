@@ -1,4 +1,8 @@
-streamlit
-opencv-python
-pillow
-pyttsx3
+
+Django>=6.0,<7.0
+djangorestframework>=3.16,<4.0
+Pillow>=10.0
+pytesseract>=0.3.10
+ultralytics>=8.3,<9.0
+
+gunicorn>=23.0,<24.0
