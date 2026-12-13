@@ -192,3 +192,72 @@ class EmailOTP(models.Model):
 
     def __str__(self):
         return f"{self.email} - {self.purpose}"
+    
+class CurrencyScan(models.Model):
+    STATUS_CHOICES = [
+        ("pending", "Pending"),
+        ("completed", "Completed"),
+        ("failed", "Failed"),
+    ]
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="currency_scans"
+    )
+
+    image = models.ImageField(
+        upload_to="vision_guard/currency/"
+    )
+
+    currency_code = models.CharField(
+        max_length=10,
+        blank=True
+    )
+
+    currency_name = models.CharField(
+        max_length=100,
+        blank=True
+    )
+
+    country = models.CharField(
+        max_length=100,
+        blank=True
+    )
+
+    denomination = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        null=True,
+        blank=True
+    )
+
+    exchange_rate = models.DecimalField(
+        max_digits=15,
+        decimal_places=6,
+        null=True,
+        blank=True
+    )
+
+    converted_inr = models.DecimalField(
+        max_digits=15,
+        decimal_places=2,
+        null=True,
+        blank=True
+    )
+
+    confidence = models.FloatField(
+        null=True,
+        blank=True
+    )
+
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default="pending"
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.currency_code} - {self.denomination}"

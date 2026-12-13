@@ -1,51 +1,69 @@
-
 import os
 from pathlib import Path
+from dotenv import load_dotenv
+import dj_database_url
+
+# =====================================================
+# BASE DIRECTORY
+# =====================================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Load environment variables
+load_dotenv(BASE_DIR / ".env")
+
+
+# =====================================================
+# ENVIRONMENT HELPERS
+# =====================================================
+
+def env_bool(name, default=False):
+    value = os.getenv(name, str(default)).strip().lower()
+
+    if value in ("true", "1", "yes", "on"):
+        return True
+
+    if value in ("false", "0", "no", "off"):
+        return False
+
+    raise ValueError(f"Invalid boolean value for {name}")
+
+
+def env_list(name, default=""):
+    return [
+        item.strip()
+        for item in os.getenv(name, default).split(",")
+        if item.strip()
+    ]
 
 
 # =====================================================
 # SECURITY
 # =====================================================
 
-def env_bool(name, default=False):
-    return os.getenv(name, str(default)).strip().lower() in (
-        "true", "1", "yes", "on"
-    )
-
-
 DEBUG = env_bool("DJANGO_DEBUG", True)
 
-SECRET_KEY = os.getenv(
-    "DJANGO_SECRET_KEY",
-    "development-only-key-change-before-launch"
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "").strip()
+
+if not SECRET_KEY:
+    if not DEBUG:
+        raise ValueError(
+            "DJANGO_SECRET_KEY must be configured in production."
+        )
+
+    SECRET_KEY = "temporary-development-key-only-do-not-deploy"
+
+if not DEBUG and SECRET_KEY == "temporary-development-key-only-do-not-deploy":
+    raise ValueError("A strong production SECRET_KEY is required.")
+
+ALLOWED_HOSTS = env_list(
+    "DJANGO_ALLOWED_HOSTS",
+    "127.0.0.1,localhost"
 )
 
-if not DEBUG and (
-    not SECRET_KEY
-    or SECRET_KEY == "development-only-key-change-before-launch"
-):
-    raise ValueError(
-        "Set a strong DJANGO_SECRET_KEY in production."
-    )
-
-ALLOWED_HOSTS = [
-    host.strip()
-    for host in os.getenv(
-        "DJANGO_ALLOWED_HOSTS",
-        "127.0.0.1,localhost"
-    ).split(",")
-    if host.strip()
-]
-
-CSRF_TRUSTED_ORIGINS = [
-    origin.strip()
-    for origin in os.getenv(
-        "DJANGO_CSRF_TRUSTED_ORIGINS", ""
-    ).split(",")
-    if origin.strip()
-]
+CSRF_TRUSTED_ORIGINS = env_list(
+    "DJANGO_CSRF_TRUSTED_ORIGINS"
+)
 
 
 # =====================================================
@@ -71,12 +89,14 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    
 ]
 
 
@@ -115,13 +135,11 @@ TEMPLATES = [
 # =====================================================
 
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
-        "OPTIONS": {
-            "timeout": 20,
-        },
-    }
+    "default": dj_database_url.config(
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        conn_max_age=600,
+        conn_health_checks=True,
+    )
 }
 
 
@@ -141,7 +159,9 @@ AUTH_PASSWORD_VALIDATORS = [
             "django.contrib.auth.password_validation."
             "MinimumLengthValidator"
         ),
-        "OPTIONS": {"min_length": 8},
+        "OPTIONS": {
+            "min_length": 8
+        },
     },
     {
         "NAME": (
@@ -182,6 +202,14 @@ STATICFILES_DIRS = [
 ]
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
+STORAGES = {
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    },
+}
 
 
 # =====================================================
@@ -238,18 +266,13 @@ SESSION_SAVE_EVERY_REQUEST = False
 # HTTPS / PROXY SECURITY
 # =====================================================
 
-# Trust the HTTPS protocol forwarded by the hosting proxy.
-# Use only when the hosting provider controls this header.
 SECURE_PROXY_SSL_HEADER = (
     "HTTP_X_FORWARDED_PROTO",
     "https"
 )
 
-# Redirect HTTP to HTTPS in production.
 SECURE_SSL_REDIRECT = not DEBUG
 
-# Start with a short HSTS period.
-# Increase only after HTTPS is verified on the final domain.
 SECURE_HSTS_SECONDS = 3600 if not DEBUG else 0
 
 SECURE_HSTS_INCLUDE_SUBDOMAINS = False

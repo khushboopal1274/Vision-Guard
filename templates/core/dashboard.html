@@ -140,17 +140,46 @@ button:disabled{opacity:.55;cursor:not-allowed}
     <div class="status-pill"><span class="status-dot"></span> Vision-Guard Workspace</div>
 </header>
 
-<section class="welcome">
-    <div class="welcome-content">
-        <div class="welcome-tag">WELCOME TO VISION-GUARD</div>
-        <h2>Technology that helps you<br>see the world differently.</h2>
-        <p>Explore smart assistance tools designed to support everyday activities through image understanding, camera assistance, text recognition and voice output.</p>
+
+<section class="workspace" id="currency-panel">
+    <h3>International Currency AI</h3>
+    <p class="workspace-desc">
+        Upload a clear image of an international banknote to identify its currency and estimate its value in Indian Rupees.
+    </p>
+
+    <div class="upload-area">
+        <div style="font-size:30px">💱</div>
+        <p>Select a clear image of a currency note.</p>
+
+        <input
+    class="tool-input"
+    type="file"
+    id="currencyInput"
+    accept=".jpg,.jpeg,.jfif,.png,image/jpeg,image/png"
+>
+
+        <img
+            id="currencyPreview"
+            class="preview-image"
+            alt="Selected currency image preview"
+        >
     </div>
-    <div class="welcome-mark">VG</div>
+
+    <div class="button-row">
+        <button class="primary-btn" id="analyzeCurrencyButton" type="button">
+            Analyze Currency
+        </button>
+    </div>
+
+    <div class="status-text" id="currencyStatus" aria-live="polite"></div>
+
+    <div class="result-box" id="currencyResult" aria-live="polite"></div>
+
+    <div class="tool-note">
+        Currency and denomination are estimated using OCR. Always verify the banknote before relying on the result. Exchange rates may change.
+    </div>
 </section>
 
-<div class="section-heading"><div><h3>Quick Access</h3><p>Select a tool to get started.</p></div><span class="section-tag">ASSISTIVE TOOLS</span></div>
-<section class="feature-grid">
     <article class="feature-card"><div class="feature-icon">◈</div><h4>Image Understanding</h4><p>Upload an image and explore visual analysis results.</p><a href="#image" class="card-link" data-target="image">Open tool →</a></article>
     <article class="feature-card"><div class="feature-icon">◎</div><h4>Camera Assistance</h4><p>Use your camera to capture a scene for visual assistance.</p><a href="#camera-panel" class="card-link" data-target="camera-panel">Open camera →</a></article>
     <article class="feature-card"><div class="feature-icon">⌖</div><h4>Street Assistance</h4><p>Capture your surroundings and review scene analysis.</p><a href="#streetAssistance" class="card-link" data-target="streetAssistance">Explore →</a></article>
@@ -962,19 +991,128 @@ document.getElementById("qrScanButton").addEventListener("click", () => {
     image.src = imageURL;
 });
 
-/* CURRENCY IMAGE PREVIEW */
-document.getElementById("currencyInput").addEventListener("change", event => {
+
+/* INTERNATIONAL CURRENCY AI */
+
+const currencyInput = document.getElementById("currencyInput");
+const currencyPreview = document.getElementById("currencyPreview");
+const currencyStatus = document.getElementById("currencyStatus");
+const currencyResult = document.getElementById("currencyResult");
+const analyzeCurrencyButton = document.getElementById("analyzeCurrencyButton");
+
+let selectedCurrencyFile = null;
+let currencyPreviewUrl = null;
+
+currencyInput.addEventListener("change", event => {
     const file = event.target.files[0];
-    if (!file) return;
 
-    document.getElementById("currencyPreview").src =
-        URL.createObjectURL(file);
+    selectedCurrencyFile = file || null;
+    currencyResult.innerHTML = "";
 
-    document.getElementById("currencyPreview").style.display = "block";
+    if (currencyPreviewUrl) {
+        URL.revokeObjectURL(currencyPreviewUrl);
+        currencyPreviewUrl = null;
+    }
 
-    document.getElementById("currencyStatus").textContent =
-        "Currency image selected. Automatic denomination recognition is not connected yet.";
+    if (!file) {
+        currencyPreview.style.display = "none";
+        currencyStatus.textContent = "";
+        return;
+    }
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        selectedCurrencyFile = null;
+        currencyInput.value = "";
+        currencyPreview.style.display = "none";
+        currencyStatus.textContent = "Please select a JPG, PNG or WEBP image.";
+        return;
+    }
+
+    currencyPreviewUrl = URL.createObjectURL(file);
+    currencyPreview.src = currencyPreviewUrl;
+    currencyPreview.style.display = "block";
+    currencyStatus.textContent = "Image selected. Click Analyze Currency.";
 });
+
+analyzeCurrencyButton.addEventListener("click", async () => {
+    if (!selectedCurrencyFile) {
+        currencyStatus.textContent = "Please select a currency image first.";
+        return;
+    }
+
+    analyzeCurrencyButton.disabled = true;
+    currencyResult.innerHTML = "";
+    currencyStatus.textContent = "Analyzing currency image. Please wait...";
+
+    try {
+        const data = await postImage(
+            "/api/currency/upload/",
+            selectedCurrencyFile,
+            selectedCurrencyFile.name
+        );
+
+        if (data.status !== "success") {
+            throw new Error(data.message || "Currency analysis failed.");
+        }
+
+        const recognition = data.recognition || {};
+        const conversion = data.conversion || null;
+
+        const addRow = (label, value) => {
+            const row = document.createElement("p");
+            const strong = document.createElement("strong");
+            strong.textContent = label + ": ";
+            row.appendChild(strong);
+            row.appendChild(document.createTextNode(
+                value === null || value === undefined || value === ""
+                    ? "Not identified"
+                    : String(value)
+            ));
+            currencyResult.appendChild(row);
+        };
+
+        const heading = document.createElement("h4");
+        heading.textContent = "Currency Analysis Result";
+        currencyResult.appendChild(heading);
+
+        addRow("Currency", recognition.currency_name);
+        addRow("Currency Code", recognition.currency_code);
+        addRow("Country / Region", recognition.country);
+        addRow("Possible Denomination", recognition.denomination);
+
+        if (conversion) {
+            addRow(
+                "Exchange Rate",
+                "1 " + conversion.from_currency + " = " +
+                conversion.exchange_rate + " " + conversion.to_currency
+            );
+
+            addRow(
+                "Estimated Value in INR",
+                "₹" + conversion.converted_amount
+            );
+
+            addRow("Rate Date", conversion.rate_date);
+        } else {
+            addRow("INR Conversion", "Not available");
+        }
+
+        addRow("OCR Text", data.ocr_text || "No readable text found");
+
+        const warning = document.createElement("p");
+        warning.textContent =
+            "Important: Verify the currency and denomination manually. OCR-based recognition is an estimate.";
+        currencyResult.appendChild(warning);
+
+        currencyStatus.textContent = data.message || "Analysis completed.";
+
+    } catch (error) {
+        currencyStatus.textContent = error.message;
+    } finally {
+        analyzeCurrencyButton.disabled = false;
+    }
+});
+
 
 /* VOICE COMMAND ASSISTANT */
 let commandRecognition = null;

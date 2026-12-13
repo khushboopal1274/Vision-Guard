@@ -7,6 +7,8 @@ import string
 
 from datetime import timedelta
 
+from .models import CurrencyScan
+from .currency_recognition import analyze_currency_image
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
@@ -39,14 +41,27 @@ from .models import (
 
 from .ai_service import analyze_image
 from .ocr_service import extract_text_from_image
-
+from .currency_recognition import analyze_currency_image
 
 logger = logging.getLogger(__name__)
 
+
 MAX_IMAGE_SIZE = 5 * 1024 * 1024
 
-ALLOWED_EXTENSIONS = [".jpg", ".jpeg", ".png"]
-ALLOWED_CONTENT_TYPES = ["image/jpeg", "image/png"]
+ALLOWED_EXTENSIONS = [
+    ".jpg",
+    ".jpeg",
+    ".jfif",
+    ".png",
+]
+
+ALLOWED_CONTENT_TYPES = [
+    "image/jpeg",
+    "image/pjpeg",
+    "image/png",
+    "application/octet-stream",
+]
+
 
 MOBILE_TOKEN_SALT = "vision_guard_mobile"
 
@@ -153,6 +168,7 @@ def send_email_otp(email, purpose):
 # IMAGE VALIDATION
 # =====================================================
 
+
 def validate_uploaded_image(image):
     if not image:
         return "No image received."
@@ -166,7 +182,7 @@ def validate_uploaded_image(image):
     extension = os.path.splitext(image.name)[1].lower()
 
     if extension not in ALLOWED_EXTENSIONS:
-        return "Only JPG and PNG images are allowed."
+        return "Only JPG, JPEG, JFIF and PNG images are allowed."
 
     if image.content_type not in ALLOWED_CONTENT_TYPES:
         return "Invalid image content type."
@@ -178,9 +194,9 @@ def validate_uploaded_image(image):
     is_png = header.startswith(b"\x89PNG\r\n\x1a\n")
 
     if not (is_jpeg or is_png):
-        return "The uploaded file is not a valid JPG or PNG image."
+        return "Invalid image. Please upload a genuine JPG, JPEG, JFIF or PNG file."
 
-    if is_jpeg and extension not in [".jpg", ".jpeg"]:
+    if is_jpeg and extension not in [".jpg", ".jpeg", ".jfif"]:
         return "Image extension does not match its file type."
 
     if is_png and extension != ".png":
@@ -1043,4 +1059,118 @@ def ocr_upload(request):
                 "Please check the image and OCR installation."
             ),
             500
+        )
+
+
+# =====================================================
+# INTERNATIONAL CURRENCY AI
+# =====================================================
+
+
+@login_required
+@require_POST
+@csrf_protect
+def currency_upload(request):
+
+    image = request.FILES.get("image")
+
+    validation_error = validate_uploaded_image(image)
+
+    if validation_error:
+        return json_error(validation_error, 400)
+
+    scan = None
+
+    try:
+        scan = CurrencyScan.objects.create(
+            user=request.user,
+            image=image,
+            status="pending",
+        )
+
+        result = analyze_currency_image(scan.image.path) or {}
+
+        currency_code = result.get("currency_code") or ""
+        currency_name = result.get("currency_name") or ""
+        country = result.get("country") or ""
+        denomination = result.get("denomination")
+        conversion = result.get("conversion") or None
+
+        scan.currency_code = currency_code
+        scan.currency_name = currency_name
+        scan.country = country
+
+        if denomination is not None:
+            scan.denomination = denomination
+
+        if conversion:
+            scan.exchange_rate = conversion.get("exchange_rate")
+            scan.converted_inr = conversion.get("converted_amount")
+
+        scan.confidence = result.get("confidence")
+        scan.status = "completed"
+        scan.save()
+
+        record_user_activity(
+            request.user,
+            "International Currency AI",
+            (
+                f"Currency: {currency_code or 'Unidentified'}; "
+                f"Denomination: {denomination if denomination is not None else 'Unknown'}"
+            ),
+        )
+
+        return JsonResponse({
+            "status": "success",
+            "message": result.get(
+                "message",
+                "Currency analysis completed. Please verify the banknote."
+            ),
+            "scan_id": scan.id,
+
+            "recognition": {
+                "success": bool(result.get("success")),
+                "currency_code": currency_code,
+                "currency_name": currency_name,
+                "country": country,
+                "currency_symbol": result.get("currency_symbol", ""),
+                "denomination": (
+                    str(denomination)
+                    if denomination is not None else None
+                ),
+                "confidence": result.get("confidence"),
+            },
+
+            "conversion": conversion,
+
+            "exchange_rate": (
+                conversion.get("exchange_rate")
+                if conversion else None
+            ),
+
+            "converted_amount_inr": (
+                conversion.get("converted_amount")
+                if conversion else None
+            ),
+
+            "rate_date": (
+                conversion.get("rate_date")
+                if conversion else None
+            ),
+
+            "ocr_text": result.get("ocr_text", ""),
+            "verification_required": True,
+            "recognition_method": "OCR-based currency estimation",
+        })
+
+    except Exception:
+        logger.exception("Currency image upload failed.")
+
+        if scan:
+            scan.status = "failed"
+            scan.save(update_fields=["status"])
+
+        return json_error(
+            "Currency analysis failed. Please check the image, OCR and exchange-rate service.",
+            500,
         )

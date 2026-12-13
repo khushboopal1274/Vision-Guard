@@ -7,3 +7,14 @@ media/
 ocr_test.png
 test,png.jpg
 test.jpg.jpg
+
+# Deployment and local test data
+db_before_account_reset.sqlite3
+tessdata/
+test_images/
+currency_test.png
+japan_processed.png
+japan_text_crop.png
+
+# Collected static files
+staticfiles/
