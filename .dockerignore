@@ -1,0 +1,12 @@
+
+.venv/
+__pycache__/
+*.pyc
+.env
+.git/
+db.sqlite3
+media/
+staticfiles/
+tessdata/
+test_images/
+
