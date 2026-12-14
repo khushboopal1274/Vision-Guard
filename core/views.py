@@ -20,6 +20,7 @@ from django.contrib.auth.tokens import default_token_generator
 from django.core import signing
 from django.core.exceptions import ValidationError
 from django.core.mail import send_mail
+import resend
 from django.db import transaction
 from django.http import JsonResponse
 from django.shortcuts import render, redirect
@@ -103,6 +104,26 @@ def generate_otp():
 # EMAIL OTP
 # =====================================================
 
+def send_resend_email(to_email, subject, email_message):
+    api_key = getattr(settings, "RESEND_API_KEY", "").strip()
+    from_email = getattr(settings, "RESEND_FROM_EMAIL", "").strip()
+
+    if not api_key:
+        raise ValueError("RESEND_API_KEY is not configured.")
+
+    if not from_email:
+        raise ValueError("RESEND_FROM_EMAIL is not configured.")
+
+    resend.api_key = api_key
+
+    return resend.Emails.send({
+        "from": from_email,
+        "to": [to_email],
+        "subject": subject,
+        "text": email_message,
+    })
+
+
 def send_email_otp(email, purpose):
     email = email.strip().lower()
 
@@ -148,17 +169,11 @@ def send_email_otp(email, purpose):
     )
 
     try:
-        send_mail(
-            subject,
-            email_message,
-            settings.DEFAULT_FROM_EMAIL,
-            [email],
-            fail_silently=False
-        )
+        send_resend_email(email, subject, email_message)
 
     except Exception:
         record.delete()
-        logger.exception("Unable to send OTP email.")
+        logger.exception("Unable to send OTP email through Resend.")
         raise
 
     return record
@@ -589,7 +604,6 @@ def forgot_password_view(request):
             is_active=True
         ).first()
 
-        # Same response for existing and non-existing accounts.
         messages.success(
             request,
             "If an account exists for this email, a password reset link will be sent."
@@ -609,33 +623,31 @@ def forgot_password_view(request):
 
             reset_url = request.build_absolute_uri(reset_path)
 
+            email_message = (
+                "We received a password reset request.\n\n"
+                "Open this link to create a new password:\n"
+                f"{reset_url}\n\n"
+                "If you did not request this, ignore this email."
+            )
+
             try:
-                send_mail(
+                send_resend_email(
+                    user.email,
                     "Reset your Vision Guard password",
-                    (
-                        "We received a password reset request.\n\n"
-                        f"Open this link to create a new password:\n"
-                        f"{reset_url}\n\n"
-                        "If you did not request this, ignore this email."
-                    ),
-                    settings.DEFAULT_FROM_EMAIL,
-                    [user.email],
-                    fail_silently=False
+                    email_message
                 )
 
             except Exception:
-                logger.exception("Password reset email failed.")
+                logger.exception("Password reset email failed through Resend.")
 
                 messages.error(
                     request,
-                    "Email service is unavailable. Please check email configuration."
+                    "Email service is unavailable. Please try again later."
                 )
 
         return redirect("forgot_password")
 
     return render(request, "core/forgot_password.html")
-
-
 # =====================================================
 # RESET PASSWORD
 # =====================================================

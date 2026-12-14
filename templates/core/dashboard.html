@@ -165,11 +165,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
         >
     </div>
 
-    <div class="button-row">
-        <button class="primary-btn" id="analyzeCurrencyButton" type="button">
-            Analyze Currency
-        </button>
-    </div>
+    
 
     <div class="status-text" id="currencyStatus" aria-live="polite"></div>
 
@@ -190,7 +186,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 
 <section class="workspace" id="image">
     <h3>Image Understanding</h3><p class="workspace-desc">Choose an image to send it for visual analysis.</p>
-    <div class="upload-area"><div style="font-size:30px">▧</div><p>Select an image from your device.</p><input type="file" id="imageInput" accept="image/jpeg,image/png"><div><img id="imagePreview" class="preview-image" alt="Selected image preview"></div><div class="button-row" style="justify-content:center"><button class="primary-btn" id="imageAnalyzeButton" type="button">Analyze Image</button></div></div>
+    <div class="upload-area"><div style="font-size:30px">▧</div><p>Select an image from your device.</p><input type="file" id="imageInput" accept="image/jpeg,image/png"><div><img id="imagePreview" class="preview-image" alt="Selected image preview"></div></div>
     <div class="status-text" id="imageStatus" aria-live="polite"></div><div class="result-box" id="imageResult" aria-live="polite"></div>
 </section>
 
@@ -236,7 +232,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <section class="workspace" id="ocr-panel">
     <h3>Text Recognition</h3><p class="workspace-desc">Upload an image containing text to request text extraction.</p>
     <div class="upload-area"><div style="font-size:30px">▤</div><p>Choose a clear image containing readable text.</p><button class="primary-btn" id="ocrChooseButton" type="button">Choose Image</button><input type="file" id="ocrImageInput" accept="image/jpeg,image/png" hidden><div><img id="ocrPreviewImage" class="preview-image" alt="OCR image preview"></div></div>
-    <div class="button-row"><button class="primary-btn" id="ocrUploadButton" type="button">Extract Text</button><button class="secondary-btn" id="ocrSpeakButton" type="button">Read Extracted Text</button></div>
+    
     <div class="status-text" id="ocrStatus" aria-live="polite"></div><div class="result-box" id="ocrResult" aria-live="polite"></div>
 </section>
 
@@ -262,23 +258,23 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <section class="workspace" id="document-panel">
     <h3>Document Reader</h3><p class="workspace-desc">Select an image of a printed document. It will be sent to the existing Text Recognition service.</p>
     <div class="upload-area"><div style="font-size:30px">📄</div><p>Choose a JPG or PNG document image.</p><input class="tool-input" type="file" id="documentInput" accept="image/jpeg,image/png"><img id="documentPreview" class="preview-image" alt="Document preview"></div>
-    <div class="button-row"><button class="primary-btn" id="documentReadButton" type="button">Read Document</button><button class="secondary-btn" id="documentSpeakButton" type="button">Read Aloud</button></div>
+    
     <div class="status-text" id="documentStatus" aria-live="polite"></div><div class="result-box" id="documentResult" aria-live="polite"></div>
 </section>
 
 <section class="workspace" id="qr-panel">
     <h3>QR Code Scanner</h3><p class="workspace-desc">Select a QR code image and scan it using the integrated image decoder.</p>
     <div class="upload-area"><div style="font-size:30px">▦</div><p>Choose a clear QR code image.</p><input class="tool-input" type="file" id="qrInput" accept="image/*"><img id="qrPreview" class="preview-image" alt="QR code preview"></div>
-    <div class="button-row"><button class="primary-btn" id="qrScanButton" type="button">Scan QR Code</button></div>
+    
     <div class="status-text" id="qrStatus" aria-live="polite"></div><div class="result-box" id="qrResult" aria-live="polite"></div>
     <div class="tool-note">Only the QR code image is processed in this browser. Do not open unknown or suspicious links.</div>
 </section>
 
-<section class="workspace" id="currency-panel">
+<section class="workspace" id="indian-currency-preview-panel">
     <h3>Indian Currency Recognition</h3><p class="workspace-desc">Choose an image of an Indian banknote.</p>
-    <div class="upload-area"><div style="font-size:30px">₹</div><p>Select a clear image of an Indian currency note.</p><input class="tool-input" type="file" id="currencyInput" accept="image/jpeg,image/png"><img id="currencyPreview" class="preview-image" alt="Currency image preview"></div>
-    <div class="status-text" id="currencyStatus" aria-live="polite"></div>
-    <div class="tool-note">Automatic denomination recognition is not yet connected to a trained currency recognition model. This page previews the selected image; it does not guess the denomination.</div>
+    <div class="upload-area"><div style="font-size:30px">₹</div><p>Select a clear image of an Indian currency note.</p><input class="tool-input" type="file" id="indianCurrencyInput" accept="image/jpeg,image/png"><img id="indianCurrencyPreview" class="preview-image" alt="Currency image preview"></div>
+    <div class="status-text" id="indianCurrencyStatus" aria-live="polite"></div>
+    <div class="tool-note">This is a preview-only section. Use International Currency AI for OCR-based currency estimation and INR conversion.</div>
 </section>
 
 <section class="workspace" id="commands-panel">
@@ -289,10 +285,10 @@ button:disabled{opacity:.55;cursor:not-allowed}
 </section>
 
 <section class="workspace" id="color-panel">
-    <h3>Color Detection</h3><p class="workspace-desc">Choose an image, then click on it to inspect the color at that point.</p>
+    <h3>Color Detection</h3><p class="workspace-desc">Choose an image to automatically analyze its representative color.</p>
     <div class="upload-area"><p>Select an image to inspect its colors.</p><input class="tool-input" type="file" id="colorImageInput" accept="image/*"><img id="colorImagePreview" class="preview-image" alt="Color detection image preview"></div>
     <canvas id="colorCanvas" hidden></canvas><div class="color-preview" id="colorSwatch"></div>
-    <div class="result-box" id="colorResult" aria-live="polite">Choose an image and click on it to inspect a color.</div>
+    <div class="result-box" id="colorResult" aria-live="polite">Select an image to automatically detect and hear its representative color.</div>
 </section>
 
 <section class="workspace" id="history-panel">
@@ -343,6 +339,7 @@ function openWorkspace(id) {
     });
 
     sidebar.classList.remove("open");
+    vgOnWorkspaceOpened(id);
 }
 
 document.querySelectorAll("[data-target]").forEach(link => {
@@ -516,6 +513,11 @@ const galleryInput = document.getElementById("galleryInput");
 let cameraStream = null;
 let currentImageBlob = null;
 let currentPreviewUrl = null;
+let autoScanActive = false;
+let scanTimer = null;
+let scanInProgress = false;
+let lastAnnouncement = "";
+let lastAnnouncementTime = 0;
 
 function showCameraImage(url) {
     cameraVideo.style.display = "none";
@@ -525,6 +527,14 @@ function showCameraImage(url) {
 }
 
 function stopCameraStream() {
+    autoScanActive = false;
+    scanInProgress = false;
+
+    if (scanTimer) {
+        clearTimeout(scanTimer);
+        scanTimer = null;
+    }
+
     if (cameraStream) {
         cameraStream.getTracks().forEach(track => track.stop());
         cameraStream = null;
@@ -544,15 +554,143 @@ function setPreview(blob) {
     showCameraImage(currentPreviewUrl);
 }
 
-document.getElementById("startCamera").addEventListener("click", async () => {
+function announceAutomaticResult(data) {
+    if (!data || data.analysis_status === "failed") return;
+
+    const objects = Array.isArray(data.objects) ? data.objects : [];
+
+    if (!objects.length) return;
+
+    const names = [...new Set(
+        objects.map(item => {
+            const name = item.label || item.name || "";
+            const position = item.position || "";
+            return position ? name + " on your " + position : name;
+        }).filter(Boolean)
+    )];
+
+    const announcement = names.join(", ");
+    const now = Date.now();
+
+    if (!announcement) return;
+
+    if (
+        announcement === lastAnnouncement &&
+        now - lastAnnouncementTime < 15000
+    ) {
+        return;
+    }
+
+    lastAnnouncement = announcement;
+    lastAnnouncementTime = now;
+
+    if ("speechSynthesis" in window) {
+        const utterance = new SpeechSynthesisUtterance(
+            "I can see: " + announcement
+        );
+        utterance.lang = getSelectedVoiceLanguage();
+        utterance.rate = 0.9;
+        window.speechSynthesis.speak(utterance);
+    }
+}
+
+async function captureAndScanAutomatically() {
+    if (!autoScanActive || scanInProgress) return;
+
+    if (
+        !cameraStream ||
+        !cameraVideo.videoWidth ||
+        document.hidden
+    ) {
+        scheduleNextScan();
+        return;
+    }
+
+    scanInProgress = true;
+
+    try {
+        cameraCanvas.width = cameraVideo.videoWidth;
+        cameraCanvas.height = cameraVideo.videoHeight;
+
+        cameraCanvas.getContext("2d").drawImage(
+            cameraVideo, 0, 0
+        );
+
+        const blob = await new Promise(resolve => {
+            cameraCanvas.toBlob(resolve, "image/jpeg", 0.75);
+        });
+
+        if (!blob || !autoScanActive) return;
+
+        const data = await postImage(
+            "{% url 'camera_upload' %}",
+            blob,
+            "vision_guard_live.jpg"
+        );
+
+        if (data.analysis_status !== "failed") {
+            displayCameraResult(data);
+
+            if (document.getElementById("streetAssistance").classList.contains("active")) {
+                const streetObjects = Array.isArray(data.objects) ? data.objects : [];
+                const streetNames = [...new Set(
+                    streetObjects.map(item => {
+                        const name = item.label || item.name || "";
+                        const position = item.position || "";
+                        return name ? (position ? name + " on your " + position : name) : "";
+                    }).filter(Boolean)
+                )];
+
+                document.getElementById("streetResults").textContent =
+                    streetNames.length
+                        ? "I can see: " + streetNames.join(", ")
+                        : "No objects were identified in this frame.";
+
+                document.getElementById("streetStatus").textContent =
+                    "Live surroundings analysis active.";
+            }
+
+            announceAutomaticResult(data);
+            cameraStatus.textContent =
+                "Automatic assistance active. Scanning surroundings...";
+        }
+    } catch (error) {
+        cameraStatus.textContent =
+            "Automatic scan error: " + error.message;
+    } finally {
+        scanInProgress = false;
+
+        if (autoScanActive) {
+            scheduleNextScan();
+        }
+    }
+}
+
+function scheduleNextScan() {
+    if (!autoScanActive) return;
+
+    if (scanTimer) clearTimeout(scanTimer);
+
+    scanTimer = setTimeout(
+        captureAndScanAutomatically,
+        3000
+    );
+}
+
+async function vgStartCameraForWorkspace() {
+    if (cameraStream) {
+        autoScanActive = true;
+        cameraStatus.textContent = "Hands-free assistance active. Scanning automatically.";
+        if (!scanTimer && !scanInProgress) scheduleNextScan();
+        return;
+    }
+
     try {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
             throw new Error("Camera requires localhost or a secure HTTPS connection.");
         }
 
         cameraStatus.textContent = "Requesting camera permission...";
-        stopCameraStream();
-
         cameraStream = await navigator.mediaDevices.getUserMedia({
             video: { facingMode: { ideal: "environment" } },
             audio: false
@@ -562,15 +700,30 @@ document.getElementById("startCamera").addEventListener("click", async () => {
         cameraVideo.style.display = "block";
         capturedImage.style.display = "none";
         cameraPlaceholder.style.display = "none";
-
         await cameraVideo.play();
 
-        cameraStatus.textContent = "Camera is ready. Capture a photo when ready.";
+        autoScanActive = true;
+        lastAnnouncement = "";
+        lastAnnouncementTime = 0;
+        cameraStatus.textContent = "Hands-free assistance started. Scanning automatically.";
+
+        if ("speechSynthesis" in window) {
+            const welcome = new SpeechSynthesisUtterance(
+                "Vision Guard assistance started. Scanning your surroundings."
+            );
+            welcome.lang = getSelectedVoiceLanguage();
+            welcome.rate = 0.9;
+            window.speechSynthesis.speak(welcome);
+        }
+
+        scheduleNextScan();
     } catch (error) {
+        stopCameraStream();
         cameraStatus.textContent = error.message || "Unable to start camera.";
     }
-});
+}
 
+document.getElementById("startCamera").addEventListener("click", vgStartCameraForWorkspace);
 document.getElementById("capturePhoto").addEventListener("click", () => {
     if (!cameraStream || !cameraVideo.videoWidth) {
         cameraStatus.textContent = "Please start the camera first.";
@@ -616,7 +769,28 @@ document.getElementById("stopCamera").addEventListener("click", () => {
     cameraPlaceholder.style.display = "block";
     capturedImage.style.display = "none";
 
-    cameraStatus.textContent = "Camera stopped.";
+    cameraStatus.textContent = "Camera and automatic assistance stopped.";
+
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+});
+
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden && autoScanActive) {
+        if (scanTimer) clearTimeout(scanTimer);
+        scanTimer = null;
+    } else if (!document.hidden && autoScanActive) {
+        scheduleNextScan();
+    }
+});
+
+window.addEventListener("beforeunload", () => {
+    stopCameraStream();
+
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
 });
 
 async function uploadCameraImage(blob) {
@@ -636,7 +810,6 @@ async function uploadCameraImage(blob) {
         uploadResult.textContent = error.message;
     }
 }
-
 function formatObjects(objects) {
     if (!Array.isArray(objects) || !objects.length) return "";
 
@@ -723,6 +896,7 @@ document.getElementById("scanStreet").addEventListener("click", async () => {
         }
 
         streetResults.textContent = output;
+        speakText(output);
         streetStatus.textContent = "Street assistance analysis completed.";
 
         saveActivity("Street assistance scan completed");
@@ -741,23 +915,13 @@ const imagePreview = document.getElementById("imagePreview");
 const imageStatus = document.getElementById("imageStatus");
 const imageResult = document.getElementById("imageResult");
 
-imageInput.addEventListener("change", () => {
+let imageAnalysisRunning = false;
+
+async function analyzeSelectedImage() {
     const file = imageInput.files[0];
-    if (!file) return;
+    if (!file || imageAnalysisRunning) return;
 
-    imagePreview.src = URL.createObjectURL(file);
-    imagePreview.style.display = "block";
-    imageStatus.textContent = "Image selected.";
-});
-
-document.getElementById("imageAnalyzeButton").addEventListener("click", async () => {
-    const file = imageInput.files[0];
-
-    if (!file) {
-        imageStatus.textContent = "Please select an image first.";
-        return;
-    }
-
+    imageAnalysisRunning = true;
     imageStatus.textContent = "Analyzing image...";
     imageResult.textContent = "";
 
@@ -782,13 +946,26 @@ document.getElementById("imageAnalyzeButton").addEventListener("click", async ()
 
         imageResult.textContent = output;
         imageStatus.textContent = "Image analysis completed.";
-
+        speakText(output);
         saveActivity("Image understanding completed");
+
     } catch (error) {
         imageStatus.textContent = error.message;
+        speakText("Image analysis failed. " + error.message);
+    } finally {
+        imageAnalysisRunning = false;
     }
-});
+}
 
+imageInput.addEventListener("change", () => {
+    const file = imageInput.files[0];
+    if (!file) return;
+
+    imagePreview.src = URL.createObjectURL(file);
+    imagePreview.style.display = "block";
+    imageStatus.textContent = "Image selected. Starting automatic analysis...";
+    analyzeSelectedImage();
+});
 /* TEXT RECOGNITION / OCR */
 const ocrImageInput = document.getElementById("ocrImageInput");
 const ocrStatus = document.getElementById("ocrStatus");
@@ -799,24 +976,14 @@ document.getElementById("ocrChooseButton").addEventListener("click", () => {
     ocrImageInput.click();
 });
 
-ocrImageInput.addEventListener("change", () => {
+let ocrRunning = false;
+
+async function runOcrAutomatically() {
     const file = ocrImageInput.files[0];
-    if (!file) return;
+    if (!file || ocrRunning) return;
 
-    ocrPreviewImage.src = URL.createObjectURL(file);
-    ocrPreviewImage.style.display = "block";
-    ocrStatus.textContent = "Image selected successfully.";
-});
-
-document.getElementById("ocrUploadButton").addEventListener("click", async () => {
-    const file = ocrImageInput.files[0];
-
-    if (!file) {
-        ocrStatus.textContent = "Please choose an image first.";
-        return;
-    }
-
-    ocrStatus.textContent = "Extracting text...";
+    ocrRunning = true;
+    ocrStatus.textContent = "Extracting text automatically...";
     ocrResult.textContent = "";
 
     try {
@@ -829,51 +996,51 @@ document.getElementById("ocrUploadButton").addEventListener("click", async () =>
         if (data.status === "success" && data.has_text !== false) {
             ocrResult.textContent =
                 data.extracted_text || "No extracted text was returned.";
-
             ocrStatus.textContent = "Text extraction completed.";
+            speakText(ocrResult.innerText);
             saveActivity("Text recognition completed");
         } else {
             ocrResult.textContent =
                 data.message || data.error || "No readable text found.";
-
             ocrStatus.textContent = "No text was extracted.";
+            speakText(ocrResult.innerText);
         }
     } catch (error) {
         ocrStatus.textContent = error.message;
+        speakText("Text recognition failed. " + error.message);
+    } finally {
+        ocrRunning = false;
     }
+}
+
+document.getElementById("ocrChooseButton").addEventListener("click", () => {
+    ocrImageInput.click();
 });
 
-document.getElementById("ocrSpeakButton").addEventListener("click", () => {
-    speakText(ocrResult.innerText);
-});
-
-/* DOCUMENT READER */
-const documentInput = document.getElementById("documentInput");
-
-documentInput.addEventListener("change", () => {
-    const file = documentInput.files[0];
+ocrImageInput.addEventListener("change", () => {
+    const file = ocrImageInput.files[0];
     if (!file) return;
 
-    document.getElementById("documentPreview").src =
-        URL.createObjectURL(file);
-
-    document.getElementById("documentPreview").style.display = "block";
-    document.getElementById("documentStatus").textContent =
-        "Document image selected.";
+    ocrPreviewImage.src = URL.createObjectURL(file);
+    ocrPreviewImage.style.display = "block";
+    ocrStatus.textContent = "Image selected. Starting text recognition...";
+    runOcrAutomatically();
 });
+/* DOCUMENT READER */
+const documentInput = document.getElementById("documentInput");
+const documentStatus = document.getElementById("documentStatus");
+const documentResult = document.getElementById("documentResult");
+const documentPreview = document.getElementById("documentPreview");
 
-document.getElementById("documentReadButton").addEventListener("click", async () => {
+let documentReadingRunning = false;
+
+async function readDocumentAutomatically() {
     const file = documentInput.files[0];
-    const status = document.getElementById("documentStatus");
-    const result = document.getElementById("documentResult");
+    if (!file || documentReadingRunning) return;
 
-    if (!file) {
-        status.textContent = "Please select a document image first.";
-        return;
-    }
-
-    status.textContent = "Reading document...";
-    result.textContent = "";
+    documentReadingRunning = true;
+    documentStatus.textContent = "Reading document automatically...";
+    documentResult.textContent = "";
 
     try {
         const data = await postImage(
@@ -882,61 +1049,62 @@ document.getElementById("documentReadButton").addEventListener("click", async ()
             file.name
         );
 
-        result.textContent =
+        documentResult.textContent =
             data.extracted_text || data.message || "No readable text found.";
 
-        status.textContent = data.has_text === false
+        documentStatus.textContent = data.has_text === false
             ? "No text detected."
-            : "Document reading request completed.";
+            : "Document reading completed.";
+
+        speakText(documentResult.innerText);
 
         if (data.has_text !== false) {
             saveActivity("Document reader used");
         }
     } catch (error) {
-        status.textContent = error.message;
+        documentStatus.textContent = error.message;
+        speakText("Document reading failed. " + error.message);
+    } finally {
+        documentReadingRunning = false;
     }
-});
+}
 
-document.getElementById("documentSpeakButton").addEventListener("click", () => {
-    speakText(document.getElementById("documentResult").innerText);
-});
+documentInput.addEventListener("change", () => {
+    const file = documentInput.files[0];
+    if (!file) return;
 
+    documentPreview.src = URL.createObjectURL(file);
+    documentPreview.style.display = "block";
+    documentStatus.textContent = "Document selected. Starting automatic reading...";
+    readDocumentAutomatically();
+});
 /* QR CODE SCANNER - jsQR */
 const qrInput = document.getElementById("qrInput");
 const qrPreview = document.getElementById("qrPreview");
 const qrStatus = document.getElementById("qrStatus");
 const qrResult = document.getElementById("qrResult");
 
-qrInput.addEventListener("change", () => {
+let qrScanRunning = false;
+
+function scanSelectedQrAutomatically() {
     const file = qrInput.files[0];
-    if (!file) return;
+
+    if (!file || qrScanRunning) return;
 
     if (!file.type.startsWith("image/")) {
         qrStatus.textContent = "Please select a valid image.";
         return;
     }
 
-    qrPreview.src = URL.createObjectURL(file);
-    qrPreview.style.display = "block";
-    qrStatus.textContent = "QR image selected. Ready to scan.";
-    qrResult.textContent = "";
-});
-
-document.getElementById("qrScanButton").addEventListener("click", () => {
-    const file = qrInput.files[0];
-
-    if (!file) {
-        qrStatus.textContent = "Please select a QR image first.";
-        return;
-    }
-
     if (typeof jsQR !== "function") {
         qrStatus.textContent =
             "QR scanning library could not load. Check your internet connection and refresh the page.";
+        speakText(qrStatus.textContent);
         return;
     }
 
-    qrStatus.textContent = "Scanning QR code...";
+    qrScanRunning = true;
+    qrStatus.textContent = "Scanning QR code automatically...";
     qrResult.textContent = "";
 
     const image = new Image();
@@ -951,7 +1119,6 @@ document.getElementById("qrScanButton").addEventListener("click", () => {
 
             canvas.width = image.naturalWidth;
             canvas.height = image.naturalHeight;
-
             context.drawImage(image, 0, 0);
 
             const imageData = context.getImageData(
@@ -969,28 +1136,45 @@ document.getElementById("qrScanButton").addEventListener("click", () => {
                 qrStatus.textContent = "Scan completed.";
                 qrResult.textContent =
                     "No QR code detected. Please select a clearer QR image.";
+                speakText(qrResult.innerText);
                 return;
             }
 
             qrResult.textContent = "QR Code Content:\n" + code.data;
             qrStatus.textContent = "QR code detected successfully.";
-
+            speakText(qrResult.innerText);
             saveActivity("QR code scanned");
+
         } catch (error) {
             qrStatus.textContent = "Unable to scan image: " + error.message;
+            speakText(qrStatus.textContent);
         } finally {
             URL.revokeObjectURL(imageURL);
+            qrScanRunning = false;
         }
     };
 
     image.onerror = () => {
         URL.revokeObjectURL(imageURL);
         qrStatus.textContent = "Unable to load the selected image.";
+        speakText(qrStatus.textContent);
+        qrScanRunning = false;
     };
 
     image.src = imageURL;
-});
+}
 
+qrInput.addEventListener("change", () => {
+    const file = qrInput.files[0];
+    if (!file) return;
+
+    qrPreview.src = URL.createObjectURL(file);
+    qrPreview.style.display = "block";
+    qrStatus.textContent = "QR image selected. Starting automatic scan...";
+    qrResult.textContent = "";
+
+    scanSelectedQrAutomatically();
+});
 
 /* INTERNATIONAL CURRENCY AI */
 
@@ -998,51 +1182,17 @@ const currencyInput = document.getElementById("currencyInput");
 const currencyPreview = document.getElementById("currencyPreview");
 const currencyStatus = document.getElementById("currencyStatus");
 const currencyResult = document.getElementById("currencyResult");
-const analyzeCurrencyButton = document.getElementById("analyzeCurrencyButton");
 
 let selectedCurrencyFile = null;
 let currencyPreviewUrl = null;
+let currencyAnalysisRunning = false;
 
-currencyInput.addEventListener("change", event => {
-    const file = event.target.files[0];
+async function analyzeCurrencyAutomatically() {
+    if (!selectedCurrencyFile || currencyAnalysisRunning) return;
 
-    selectedCurrencyFile = file || null;
+    currencyAnalysisRunning = true;
     currencyResult.innerHTML = "";
-
-    if (currencyPreviewUrl) {
-        URL.revokeObjectURL(currencyPreviewUrl);
-        currencyPreviewUrl = null;
-    }
-
-    if (!file) {
-        currencyPreview.style.display = "none";
-        currencyStatus.textContent = "";
-        return;
-    }
-
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-        selectedCurrencyFile = null;
-        currencyInput.value = "";
-        currencyPreview.style.display = "none";
-        currencyStatus.textContent = "Please select a JPG, PNG or WEBP image.";
-        return;
-    }
-
-    currencyPreviewUrl = URL.createObjectURL(file);
-    currencyPreview.src = currencyPreviewUrl;
-    currencyPreview.style.display = "block";
-    currencyStatus.textContent = "Image selected. Click Analyze Currency.";
-});
-
-analyzeCurrencyButton.addEventListener("click", async () => {
-    if (!selectedCurrencyFile) {
-        currencyStatus.textContent = "Please select a currency image first.";
-        return;
-    }
-
-    analyzeCurrencyButton.disabled = true;
-    currencyResult.innerHTML = "";
-    currencyStatus.textContent = "Analyzing currency image. Please wait...";
+    currencyStatus.textContent = "Analyzing currency automatically. Please wait...";
 
     try {
         const data = await postImage(
@@ -1061,6 +1211,7 @@ analyzeCurrencyButton.addEventListener("click", async () => {
         const addRow = (label, value) => {
             const row = document.createElement("p");
             const strong = document.createElement("strong");
+
             strong.textContent = label + ": ";
             row.appendChild(strong);
             row.appendChild(document.createTextNode(
@@ -1068,6 +1219,7 @@ analyzeCurrencyButton.addEventListener("click", async () => {
                     ? "Not identified"
                     : String(value)
             ));
+
             currencyResult.appendChild(row);
         };
 
@@ -1105,14 +1257,52 @@ analyzeCurrencyButton.addEventListener("click", async () => {
         currencyResult.appendChild(warning);
 
         currencyStatus.textContent = data.message || "Analysis completed.";
+        speakText(currencyResult.innerText);
+        saveActivity("Currency recognition completed");
 
     } catch (error) {
         currencyStatus.textContent = error.message;
+        speakText("Currency analysis failed. " + error.message);
     } finally {
-        analyzeCurrencyButton.disabled = false;
+        currencyAnalysisRunning = false;
     }
-});
+}
 
+currencyInput.addEventListener("change", event => {
+    const file = event.target.files[0];
+
+    selectedCurrencyFile = file || null;
+    currencyResult.innerHTML = "";
+
+    if (currencyPreviewUrl) {
+        URL.revokeObjectURL(currencyPreviewUrl);
+        currencyPreviewUrl = null;
+    }
+
+    if (!file) {
+        currencyPreview.style.display = "none";
+        currencyStatus.textContent = "";
+        return;
+    }
+
+    const validTypes = ["image/jpeg", "image/png", "image/webp"];
+
+    if (!validTypes.includes(file.type)) {
+        selectedCurrencyFile = null;
+        currencyInput.value = "";
+        currencyPreview.style.display = "none";
+        currencyStatus.textContent = "Please select a JPG, PNG or WEBP image.";
+        speakText(currencyStatus.textContent);
+        return;
+    }
+
+    currencyPreviewUrl = URL.createObjectURL(file);
+    currencyPreview.src = currencyPreviewUrl;
+    currencyPreview.style.display = "block";
+    currencyStatus.textContent = "Image selected. Starting automatic currency analysis...";
+
+    analyzeCurrencyAutomatically();
+});
 
 /* VOICE COMMAND ASSISTANT */
 let commandRecognition = null;
@@ -1300,56 +1490,50 @@ function getClosestColorName(r, g, b) {
     return closest.name;
 }
 
-colorInput.addEventListener("change", () => {
-    const file = colorInput.files[0];
-    if (!file) return;
+function analyzeColorAutomatically() {
+    if (!colorImage.naturalWidth || !colorImage.naturalHeight) {
+        return;
+    }
 
-    colorImage.onload = () => {
-        colorCanvas.width = colorImage.naturalWidth;
-        colorCanvas.height = colorImage.naturalHeight;
+    const imageData = colorContext.getImageData(
+        0, 0, colorCanvas.width, colorCanvas.height
+    ).data;
 
-        colorContext.drawImage(colorImage, 0, 0);
+    let totalR = 0;
+    let totalG = 0;
+    let totalB = 0;
+    let pixelCount = 0;
 
+    const step = Math.max(
+        1,
+        Math.floor(Math.sqrt(
+            (colorCanvas.width * colorCanvas.height) / 50000
+        ))
+    );
+
+    for (let y = 0; y < colorCanvas.height; y += step) {
+        for (let x = 0; x < colorCanvas.width; x += step) {
+            const index = (y * colorCanvas.width + x) * 4;
+            const alpha = imageData[index + 3];
+
+            if (alpha < 128) continue;
+
+            totalR += imageData[index];
+            totalG += imageData[index + 1];
+            totalB += imageData[index + 2];
+            pixelCount++;
+        }
+    }
+
+    if (!pixelCount) {
         document.getElementById("colorResult").textContent =
-            "Image ready. Click on the image to inspect a color.";
-    };
+            "No visible image colors could be detected.";
+        return;
+    }
 
-    colorImage.src = URL.createObjectURL(file);
-    colorImage.style.display = "block";
-});
-
-colorImage.addEventListener("click", event => {
-    if (!colorImage.naturalWidth) return;
-
-    const rect = colorImage.getBoundingClientRect();
-
-    const x = Math.max(
-        0,
-        Math.min(
-            colorCanvas.width - 1,
-            Math.floor(
-                (event.clientX - rect.left) *
-                colorCanvas.width / rect.width
-            )
-        )
-    );
-
-    const y = Math.max(
-        0,
-        Math.min(
-            colorCanvas.height - 1,
-            Math.floor(
-                (event.clientY - rect.top) *
-                colorCanvas.height / rect.height
-            )
-        )
-    );
-
-    const pixel = colorContext.getImageData(x, y, 1, 1).data;
-
-    const r = pixel[0];
-    const g = pixel[1];
-    const b = pixel[2];
+    const r = Math.round(totalR / pixelCount);
+    const g = Math.round(totalG / pixelCount);
+    const b = Math.round(totalB / pixelCount);
 
     const hex = "#" + [r, g, b]
         .map(value => value.toString(16).padStart(2, "0"))
@@ -1361,13 +1545,448 @@ colorImage.addEventListener("click", event => {
     document.getElementById("colorSwatch").style.background = hex;
 
     document.getElementById("colorResult").textContent =
-        "Detected color: " + colorName +
+        "Representative average color: " + colorName +
         "\nHEX: " + hex +
         "\nRGB: " + r + ", " + g + ", " + b;
 
-    saveActivity("Color sampled from image");
+    speakText(document.getElementById("colorResult").innerText);
+    saveActivity("Automatic color analysis completed");
+}
+
+colorInput.addEventListener("change", () => {
+    const file = colorInput.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        document.getElementById("colorResult").textContent =
+            "Please select a valid image.";
+        return;
+    }
+
+    colorImage.onload = () => {
+        colorCanvas.width = colorImage.naturalWidth;
+        colorCanvas.height = colorImage.naturalHeight;
+
+        colorContext.drawImage(colorImage, 0, 0);
+
+        try {
+            analyzeColorAutomatically();
+        } catch (error) {
+            document.getElementById("colorResult").textContent =
+                "Color analysis failed: " + error.message;
+        }
+    };
+
+    colorImage.onerror = () => {
+        document.getElementById("colorResult").textContent =
+            "Unable to load this image.";
+    };
+
+    colorImage.src = URL.createObjectURL(file);
+    colorImage.style.display = "block";
+
+    document.getElementById("colorResult").textContent =
+        "Analyzing image colors automatically...";
+});/* VISION GUARD HANDS-FREE EXTENSION */
+
+let vgHandsFreeRecognition = null;
+let vgHandsFreeStopped = false;
+let vgHandsFreeTaskRunning = false;
+let vgHandsFreeCurrencyRunning = false;
+
+async function vgHandsFreeFrame() {
+    if (!cameraStream || !cameraVideo.videoWidth) {
+        throw new Error("Camera is not ready. Allow camera permission first.");
+    }
+
+    cameraCanvas.width = cameraVideo.videoWidth;
+    cameraCanvas.height = cameraVideo.videoHeight;
+
+    cameraCanvas.getContext("2d").drawImage(
+        cameraVideo, 0, 0
+    );
+
+    return new Promise((resolve, reject) => {
+        cameraCanvas.toBlob(blob => {
+            if (blob) resolve(blob);
+            else reject(new Error("Could not capture camera frame."));
+        }, "image/jpeg", 0.85);
+    });
+}
+
+async function vgHandsFreeReadDocument() {
+    if (vgHandsFreeTaskRunning) return;
+    vgHandsFreeTaskRunning = true;
+
+    try {
+        openWorkspace("document-panel");
+        documentStatus.textContent = "Reading document from camera...";
+
+        const frame = await vgHandsFreeFrame();
+        const data = await postImage(
+            "{% url 'ocr_upload' %}",
+            frame,
+            "camera_document.jpg"
+        );
+
+        const result = data.extracted_text || "No readable text detected.";
+        documentResult.textContent = result;
+        documentStatus.textContent = "Document scan completed.";
+        speakText(result);
+        saveActivity("Hands-free camera document reading");
+
+    } catch (error) {
+        documentStatus.textContent = error.message;
+        speakText(error.message);
+    } finally {
+        vgHandsFreeTaskRunning = false;
+    }
+}
+
+async function vgHandsFreeScanQR() {
+    try {
+        openWorkspace("qr-panel");
+
+        if (typeof jsQR !== "function") {
+            throw new Error("QR scanner library is unavailable.");
+        }
+
+        const frame = await vgHandsFreeFrame();
+        const url = URL.createObjectURL(frame);
+        const image = new Image();
+
+        try {
+            await new Promise((resolve, reject) => {
+                image.onload = resolve;
+                image.onerror = reject;
+                image.src = url;
+            });
+
+            const canvas = document.createElement("canvas");
+            canvas.width = image.naturalWidth;
+            canvas.height = image.naturalHeight;
+
+            const context = canvas.getContext("2d", {
+                willReadFrequently: true
+            });
+
+            context.drawImage(image, 0, 0);
+
+            const pixels = context.getImageData(
+                0, 0, canvas.width, canvas.height
+            );
+
+            const code = jsQR(
+                pixels.data,
+                pixels.width,
+                pixels.height,
+                { inversionAttempts: "attemptBoth" }
+            );
+
+            if (!code) {
+                qrStatus.textContent = "No QR code detected.";
+                qrResult.textContent = "No QR code found in this camera frame.";
+                speakText(qrResult.textContent);
+                return;
+            }
+
+            qrStatus.textContent = "QR code detected.";
+            qrResult.textContent = "QR Code Content: " + code.data;
+            speakText("QR code detected. " + code.data);
+            saveActivity("Hands-free camera QR scan");
+
+        } finally {
+            URL.revokeObjectURL(url);
+        }
+
+    } catch (error) {
+        qrStatus.textContent = error.message;
+        speakText(error.message);
+    }
+}
+
+async function vgHandsFreeScanCurrency() {
+    if (vgHandsFreeCurrencyRunning) return;
+    vgHandsFreeCurrencyRunning = true;
+
+    try {
+        openWorkspace("currency-panel");
+        currencyStatus.textContent = "Recognizing currency from camera...";
+
+        const frame = await vgHandsFreeFrame();
+        const data = await postImage(
+            "/api/currency/upload/",
+            frame,
+            "camera_currency.jpg"
+        );
+
+        const recognition = data.recognition || {};
+
+        if (data.status !== "success") {
+            throw new Error(data.message || "Currency recognition failed.");
+        }
+
+        const denomination = recognition.denomination || "unknown denomination";
+        const currency = recognition.currency_name || "unknown currency";
+
+        currencyResult.textContent =
+            "Currency: " + currency +
+            "\nDenomination: " + denomination +
+            "\nCountry: " + (recognition.country || "Not identified") +
+            "\nPlease verify the banknote manually.";
+
+        currencyStatus.textContent = data.message || "Currency scan completed.";
+
+        speakText(
+            recognition.success
+                ? "Possible " + denomination + " " + currency +
+                  ". Please verify the banknote."
+                : "Currency could not be identified confidently."
+        );
+
+        saveActivity("Hands-free camera currency scan");
+
+    } catch (error) {
+        currencyStatus.textContent = error.message;
+        speakText(error.message);
+    } finally {
+        vgHandsFreeCurrencyRunning = false;
+    }
+}
+
+async function vgHandsFreeDetectColor() {
+    try {
+        openWorkspace("color-panel");
+
+        const frame = await vgHandsFreeFrame();
+        const url = URL.createObjectURL(frame);
+        const image = new Image();
+
+        try {
+            await new Promise((resolve, reject) => {
+                image.onload = resolve;
+                image.onerror = reject;
+                image.src = url;
+            });
+
+            const canvas = document.createElement("canvas");
+            canvas.width = 80;
+            canvas.height = 80;
+
+            const context = canvas.getContext("2d", {
+                willReadFrequently: true
+            });
+
+            context.drawImage(
+                image,
+                image.naturalWidth * 0.35,
+                image.naturalHeight * 0.35,
+                image.naturalWidth * 0.3,
+                image.naturalHeight * 0.3,
+                0, 0, 80, 80
+            );
+
+            const pixels = context.getImageData(0, 0, 80, 80).data;
+            let r = 0, g = 0, b = 0, count = 0;
+
+            for (let i = 0; i < pixels.length; i += 4) {
+                if (pixels[i + 3] < 128) continue;
+                r += pixels[i];
+                g += pixels[i + 1];
+                b += pixels[i + 2];
+                count++;
+            }
+
+            if (!count) throw new Error("No visible color detected.");
+
+            r = Math.round(r / count);
+            g = Math.round(g / count);
+            b = Math.round(b / count);
+
+            const name = getClosestColorName(r, g, b);
+
+            document.getElementById("colorResult").textContent =
+                "Approximate center color: " + name +
+                "\nRGB: " + r + ", " + g + ", " + b;
+
+            document.getElementById("colorSwatch").style.background =
+                "rgb(" + r + "," + g + "," + b + ")";
+
+            speakText("The approximate center color is " + name);
+
+        } finally {
+            URL.revokeObjectURL(url);
+        }
+
+    } catch (error) {
+        speakText(error.message);
+    }
+}
+
+/* Extend existing voice commands without removing navigation commands. */
+const vgOriginalVoiceCommandHandler = handleVoiceCommand;
+
+handleVoiceCommand = function(transcript) {
+    const command = transcript.toLowerCase().trim();
+
+    if (
+        command.includes("read document") ||
+        command.includes("read this document") ||
+        command.includes("read text from camera")
+    ) {
+        vgHandsFreeReadDocument();
+        return;
+    }
+
+    if (
+        command.includes("scan qr") ||
+        command.includes("read qr") ||
+        command.includes("scan qr code")
+    ) {
+        vgHandsFreeScanQR();
+        return;
+    }
+
+    if (
+        command.includes("scan currency") ||
+        command.includes("recognize currency") ||
+        command.includes("identify currency")
+    ) {
+        vgHandsFreeScanCurrency();
+        return;
+    }
+
+    if (
+        command.includes("what color") ||
+        command.includes("which color") ||
+        command.includes("what colour") ||
+        command.includes("which colour")
+    ) {
+        vgHandsFreeDetectColor();
+        return;
+    }
+
+    if (
+        command.includes("what is in front") ||
+        command.includes("describe surroundings") ||
+        command.includes("describe what you see")
+    ) {
+        openWorkspace("camera-panel");
+
+        if (autoScanActive) {
+            captureAndScanAutomatically();
+        } else {
+            speakText("Camera is not active.");
+        }
+        return;
+    }
+
+    if (
+        command.includes("scan street") ||
+        command.includes("street scan") ||
+        command.includes("describe street")
+    ) {
+        openWorkspace("streetAssistance");
+
+        if (autoScanActive) {
+            captureAndScanAutomatically();
+        } else {
+            speakText("Camera is not active.");
+        }
+        return;
+    }
+
+    vgOriginalVoiceCommandHandler(transcript);
+};
+
+/* Continuous voice-command listening. */
+function vgStartHandsFreeVoice() {
+    const Recognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    if (!Recognition || vgHandsFreeRecognition || vgHandsFreeStopped) return;
+
+    try {
+        const recognition = new Recognition();
+        vgHandsFreeRecognition = recognition;
+        recognition.lang = getSelectedVoiceLanguage();
+        recognition.continuous = true;
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+
+        recognition.onresult = event => {
+            const result = event.results[event.results.length - 1];
+            if (result && result.isFinal) {
+                handleVoiceCommand(result[0].transcript);
+            }
+        };
+
+        recognition.onerror = event => {
+            commandStatus.textContent = "Voice recognition: " + event.error;
+        };
+
+        recognition.onend = () => {
+            if (
+                vgHandsFreeRecognition === recognition &&
+                !vgHandsFreeStopped &&
+                !document.hidden
+            ) {
+                setTimeout(() => {
+                    if (
+                        vgHandsFreeRecognition === recognition &&
+                        !vgHandsFreeStopped
+                    ) {
+                        try {
+                            recognition.start();
+                        } catch (error) {}
+                    }
+                }, 1500);
+            }
+        };
+
+        recognition.start();
+
+    } catch (error) {
+        commandStatus.textContent =
+            "Voice listening could not start. Microphone permission may be required.";
+    }
+}
+
+document.getElementById("stopCommandButton").addEventListener("click", () => {
+    vgHandsFreeStopped = true;
+
+    if (vgHandsFreeRecognition) {
+        const recognition = vgHandsFreeRecognition;
+        vgHandsFreeRecognition = null;
+        recognition.onend = null;
+
+        try {
+            recognition.stop();
+        } catch (error) {}
+    }
 });
 
+function vgOnWorkspaceOpened(id) {
+    if (id === "camera-panel" || id === "streetAssistance") {
+        if (id === "streetAssistance") {
+            document.getElementById("streetStatus").textContent =
+                "Starting live surroundings assistance...";
+        }
+        vgStartCameraForWorkspace();
+        return;
+    }
+
+    if (id === "voice") {
+        const welcome = document.getElementById("featureSpeak");
+        if (welcome) speakText(welcome.innerText);
+        return;
+    }
+
+    if (id === "commands-panel") {
+        vgHandsFreeStopped = false;
+        vgStartHandsFreeVoice();
+    }
+}
 /* CLEANUP */
 window.addEventListener("beforeunload", () => {
     stopCameraStream();
