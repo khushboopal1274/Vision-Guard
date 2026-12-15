@@ -6,8 +6,6 @@ urlpatterns = [
     # Website pages
     path("", views.welcome, name="welcome"),
     path("signup/", views.signup_view, name="signup"),
-    path("verify-otp/", views.verify_otp, name="verify_otp"),
-    path("resend-otp/", views.resend_otp, name="resend_otp"),
     path("login/", views.login_view, name="login"),
     path("dashboard/", views.dashboard, name="dashboard"),
     path("logout/", views.logout_view, name="logout"),
@@ -29,6 +27,11 @@ urlpatterns = [
         "api/camera/upload/",
         views.camera_upload,
         name="camera_upload",
+    ),
+    path(
+        "api/camera/live-analyze/",
+        views.camera_live_analyze,
+        name="camera_live_analyze",
     ),
     path(
         "api/ocr/upload/",

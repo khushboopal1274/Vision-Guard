@@ -3,9 +3,8 @@ import os
 import json
 import logging
 import secrets
-import string
+import tempfile
 
-from datetime import timedelta
 
 from .models import CurrencyScan
 from .currency_recognition import analyze_currency_image
@@ -15,7 +14,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
-from django.contrib.auth.hashers import make_password, check_password
+from django.contrib.auth.hashers import check_password
 from django.contrib.auth.tokens import default_token_generator
 from django.core import signing
 from django.core.exceptions import ValidationError
@@ -66,9 +65,6 @@ ALLOWED_CONTENT_TYPES = [
 
 MOBILE_TOKEN_SALT = "vision_guard_mobile"
 
-OTP_EXPIRY_MINUTES = 5
-OTP_MAX_ATTEMPTS = 5
-OTP_RESEND_SECONDS = 60
 
 
 # =====================================================
@@ -93,13 +89,6 @@ def record_user_activity(user, action, details=""):
         logger.exception("Could not save user activity.")
 
 
-def generate_otp():
-    return "".join(
-        secrets.choice(string.digits)
-        for _ in range(6)
-    )
-
-
 # =====================================================
 # EMAIL OTP
 # =====================================================
@@ -112,61 +101,6 @@ def send_resend_email(to_email, subject, email_message):
         [to_email],
         fail_silently=False,
     )
-
-
-def send_email_otp(email, purpose):
-    email = email.strip().lower()
-
-    previous = EmailOTP.objects.filter(
-        email=email,
-        purpose=purpose
-    ).order_by("-created_at").first()
-
-    if previous:
-        elapsed = timezone.now() - previous.created_at
-
-        if elapsed < timedelta(seconds=OTP_RESEND_SECONDS):
-            raise ValueError(
-                "Please wait 60 seconds before requesting another OTP."
-            )
-
-    otp = generate_otp()
-
-    EmailOTP.objects.filter(
-        email=email,
-        purpose=purpose
-    ).delete()
-
-    record = EmailOTP.objects.create(
-        email=email,
-        purpose=purpose,
-        code_hash=make_password(otp),
-        expires_at=timezone.now() + timedelta(
-            minutes=OTP_EXPIRY_MINUTES
-        )
-    )
-
-    subject = (
-        "Verify your Vision Guard account"
-        if purpose == "signup"
-        else "Vision Guard password reset OTP"
-    )
-
-    email_message = (
-        f"Your Vision Guard verification code is: {otp}\n\n"
-        f"This code expires in {OTP_EXPIRY_MINUTES} minutes.\n"
-        "Do not share this code with anyone."
-    )
-
-    try:
-        send_resend_email(email, subject, email_message)
-
-    except Exception:
-        record.delete()
-        logger.exception("Unable to send OTP email through Resend.")
-        raise
-
-    return record
 
 
 # =====================================================
@@ -253,19 +187,24 @@ def signup_view(request):
         try:
             validate_password(password)
 
-            request.session["pending_signup"] = {
-                "email": email,
-                "password_hash": make_password(password),
-            }
+            with transaction.atomic():
+                user = User.objects.create_user(
+                    username=email,
+                    email=email,
+                    password=password
+                )
 
-            send_email_otp(email, "signup")
+                UserActivity.objects.create(
+                    user=user,
+                    action="Account Created",
+                    details="Account created successfully."
+                )
 
             messages.success(
                 request,
-                "A verification code has been sent to your email."
+                "Your account has been created. Please log in."
             )
-
-            return redirect("verify_otp")
+            return redirect("login")
 
         except ValidationError as error:
             for item in error.messages:
@@ -275,175 +214,13 @@ def signup_view(request):
             logger.exception("Signup process failed.")
             messages.error(
                 request,
-                "Unable to send verification email. Please try again later."
+                "Unable to create your account. Please try again."
             )
 
     return render(request, "core/signup.html")
 
 
-# =====================================================
-# VERIFY SIGNUP OTP
-# =====================================================
-
-def verify_otp(request):
-    pending = request.session.get("pending_signup")
-
-    if not pending:
-        messages.error(
-            request,
-            "Please start the signup process first."
-        )
-        return redirect("signup")
-
-    email = pending.get("email", "")
-
-    if request.method == "POST":
-        otp = request.POST.get("otp", "").strip()
-
-        if len(otp) != 6 or not otp.isdigit():
-            messages.error(request, "Enter a valid six-digit OTP.")
-            return render(
-                request,
-                "core/verify_otp.html",
-                {"email": email}
-            )
-
-        record = EmailOTP.objects.filter(
-            email=email,
-            purpose="signup"
-        ).order_by("-created_at").first()
-
-        if not record:
-            messages.error(
-                request,
-                "OTP not found. Please request a new one."
-            )
-            return render(
-                request,
-                "core/verify_otp.html",
-                {"email": email}
-            )
-
-        if timezone.now() > record.expires_at:
-            record.delete()
-            messages.error(
-                request,
-                "OTP expired. Please request a new one."
-            )
-            return render(
-                request,
-                "core/verify_otp.html",
-                {"email": email}
-            )
-
-        if record.attempts >= OTP_MAX_ATTEMPTS:
-            record.delete()
-            messages.error(
-                request,
-                "Too many attempts. Please request a new OTP."
-            )
-            return render(
-                request,
-                "core/verify_otp.html",
-                {"email": email}
-            )
-
-        if not check_password(otp, record.code_hash):
-            record.attempts += 1
-            record.save(update_fields=["attempts"])
-
-            messages.error(request, "Incorrect OTP. Please try again.")
-
-            return render(
-                request,
-                "core/verify_otp.html",
-                {"email": email}
-            )
-
-        if User.objects.filter(username__iexact=email).exists():
-            record.delete()
-            request.session.pop("pending_signup", None)
-
-            messages.error(
-                request,
-                "This email is already registered."
-            )
-            return redirect("signup")
-
-        try:
-            with transaction.atomic():
-                user = User.objects.create(
-                    username=email,
-                    email=email,
-                    password=pending["password_hash"]
-                )
-
-                record.delete()
-
-                UserActivity.objects.create(
-                    user=user,
-                    action="Account Created",
-                    details="Email OTP verification completed."
-                )
-
-        except Exception:
-            logger.exception("User account creation failed.")
-            messages.error(
-                request,
-                "Unable to create your account. Please try again."
-            )
-            return redirect("signup")
-
-        request.session.pop("pending_signup", None)
-
-        messages.success(
-            request,
-            "Email verified. Your account has been created. Please log in."
-        )
-
-        return redirect("login")
-
-    return render(
-        request,
-        "core/verify_otp.html",
-        {"email": email}
-    )
-
-
-# =====================================================
-# RESEND SIGNUP OTP
-# =====================================================
-
-@require_POST
-def resend_otp(request):
-    pending = request.session.get("pending_signup")
-
-    if not pending:
-        messages.error(request, "Please start signup again.")
-        return redirect("signup")
-
-    try:
-        send_email_otp(pending["email"], "signup")
-
-        messages.success(
-            request,
-            "A new OTP has been sent to your email."
-        )
-
-    except ValueError as error:
-        messages.error(request, str(error))
-
-    except Exception:
-        logger.exception("OTP resend failed.")
-        messages.error(
-            request,
-            "Unable to resend OTP. Please try again later."
-        )
-
-    return redirect("verify_otp")
-
-
-# =====================================================
+# =====================================================# =====================================================
 # LOGIN
 # =====================================================
 
@@ -830,6 +607,59 @@ def camera_upload(request):
 
 
 # =====================================================
+
+@login_required
+@require_POST
+@csrf_protect
+def camera_live_analyze(request):
+    image = request.FILES.get("image")
+    validation_error = validate_uploaded_image(image)
+
+    if validation_error:
+        return json_error(validation_error, 400)
+
+    extension = os.path.splitext(image.name)[1].lower()
+    temporary_path = None
+
+    try:
+        with tempfile.NamedTemporaryFile(
+            suffix=extension,
+            delete=False
+        ) as temporary_file:
+            for chunk in image.chunks():
+                temporary_file.write(chunk)
+            temporary_path = temporary_file.name
+
+        result = analyze_image(temporary_path)
+        detected_objects = result.get("objects", [])
+
+        return JsonResponse({
+            "status": "success",
+            "message": "Live frame analyzed successfully.",
+            "description": result.get("description", ""),
+            "objects": detected_objects,
+            "total_objects": result.get(
+                "total_objects",
+                len(detected_objects)
+            )
+        })
+
+    except Exception:
+        logger.exception("Live camera frame analysis failed.")
+        return json_error(
+            "Live camera analysis failed. Check the YOLO model and server.",
+            500
+        )
+
+    finally:
+        if temporary_path and os.path.exists(temporary_path):
+            try:
+                os.remove(temporary_path)
+            except OSError:
+                logger.exception(
+                    "Could not remove temporary camera frame."
+                )
+
 # MOBILE TOKEN
 # =====================================================
 
