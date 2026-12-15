@@ -105,23 +105,13 @@ def generate_otp():
 # =====================================================
 
 def send_resend_email(to_email, subject, email_message):
-    api_key = getattr(settings, "RESEND_API_KEY", "").strip()
-    from_email = getattr(settings, "RESEND_FROM_EMAIL", "").strip()
-
-    if not api_key:
-        raise ValueError("RESEND_API_KEY is not configured.")
-
-    if not from_email:
-        raise ValueError("RESEND_FROM_EMAIL is not configured.")
-
-    resend.api_key = api_key
-
-    return resend.Emails.send({
-        "from": from_email,
-        "to": [to_email],
-        "subject": subject,
-        "text": email_message,
-    })
+    return send_mail(
+        subject,
+        email_message,
+        settings.DEFAULT_FROM_EMAIL,
+        [to_email],
+        fail_silently=False,
+    )
 
 
 def send_email_otp(email, purpose):
