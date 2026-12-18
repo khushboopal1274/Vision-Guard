@@ -523,7 +523,8 @@ const galleryInput = document.getElementById("galleryInput");
 let cameraStream = null;
 let currentImageBlob = null;
 let currentPreviewUrl = null;
-
+
+
 let liveCameraTimer = null;
 let liveCameraBusy = false;
 let lastLiveSceneSignature = "";
@@ -534,7 +535,8 @@ function showCameraImage(url) {
     capturedImage.src = url;
 }
 
-function stopCameraStream() {
+function stopCameraStream() {
+
     stopLiveCameraAnalysis();
     if (cameraStream) {
         cameraStream.getTracks().forEach(track => track.stop());
@@ -607,17 +609,9 @@ async function analyzeLiveCameraFrame() {
             .sort()
             .join("|") || "no-objects";
 
-        if (
-            signature !== lastLiveSceneSignature &&
-            !window.speechSynthesis.speaking
-        ) {
-            const result = buildBilingualImageResult(data);
-            const utterance = new SpeechSynthesisUtterance(result.hindi);
-
-            utterance.lang = "hi-IN";
-            utterance.rate = 0.9;
-
-            window.speechSynthesis.speak(utterance);
+        // Live camera detects scenes silently.
+        // Spoken descriptions happen only after an intentional user request.
+        if (signature !== lastLiveSceneSignature) {
             lastLiveSceneSignature = signature;
         }
 
@@ -663,7 +657,8 @@ document.getElementById("startCamera").addEventListener("click", async () => {
         cameraPlaceholder.style.display = "none";
 
         await cameraVideo.play();
-
+
+
 
         startLiveCameraAnalysis();
         cameraStatus.textContent = "Camera is ready. Capture a photo when ready.";
@@ -828,24 +823,17 @@ function buildBilingualImageResult(data) {
 }
 
 function speakImageBilingual(hindiText, englishText) {
-    if (!("speechSynthesis" in window)) {
-        return;
-    }
+    const selected = getSelectedVoiceLanguage();
+    const useHindi = selected === "hi-IN";
+    const text = useHindi ? hindiText : englishText;
+
+    if (!("speechSynthesis" in window) || !text || !text.trim()) return;
 
     window.speechSynthesis.cancel();
-
-    if (!hindiText && !englishText) return;
-
-    const hindiVoice = new SpeechSynthesisUtterance(hindiText || "");
-    hindiVoice.lang = "hi-IN";
-    hindiVoice.rate = 0.9;
-
-    const englishVoice = new SpeechSynthesisUtterance(englishText || "");
-    englishVoice.lang = "en-IN";
-    englishVoice.rate = 0.9;
-
-    if (hindiText) window.speechSynthesis.speak(hindiVoice);
-    if (englishText) window.speechSynthesis.speak(englishVoice);
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = useHindi ? "hi-IN" : "en-IN";
+    utterance.rate = 0.9;
+    window.speechSynthesis.speak(utterance);
 }
 function formatObjects(objects) {
     if (!Array.isArray(objects) || !objects.length) return "";
@@ -879,7 +867,7 @@ function displayCameraResult(data) {
     const result = buildBilingualImageResult(data);
 
     uploadResult.textContent =
-        result.hindi + "\n\n--------------------\n\n" + result.english;
+        getSelectedVoiceLanguage() === "hi-IN" ? result.hindi : result.english;
 
     uploadResult.dataset.hindi = result.hindi;
     uploadResult.dataset.english = result.english;
@@ -981,7 +969,7 @@ imageInput.addEventListener("change", async () => {
         const result = buildBilingualImageResult(data);
 
         imageResult.textContent =
-            result.hindi + "\n\n--------------------\n\n" + result.english;
+            getSelectedVoiceLanguage() === "hi-IN" ? result.hindi : result.english;
 
         imageStatus.textContent = "Image analysis completed.";
 
@@ -1666,6 +1654,609 @@ window.addEventListener("beforeunload", () => {
         commandRecognition.stop();
     }
 });
+
+/* VG VOICE FIRST STARTUP PATCH */
+document.addEventListener("DOMContentLoaded", function () {
+    setTimeout(function () {
+        const cameraButton = document.getElementById("startCamera");
+
+        if (cameraButton && !cameraButton.disabled) {
+            cameraButton.click();
+        }
+
+        if (typeof enableVoiceCommandListening === "function") {
+            enableVoiceCommandListening();
+        }
+    }, 1000);
+});
+
+
+
+/* VG VOICE ACCESSIBILITY UPDATE 2 */
+(function () {
+    const originalVoiceHandler = handleVoiceCommand;
+
+    const routes = [
+        {
+            target: "image",
+            phrases: [
+                "open image understanding", "image understanding",
+                "open image analysis", "analyze image",
+                "open image", "open photo analysis",
+                "???? ????????????? ????", "????? ???????? ????",
+                "??????? ?????? ????"
+            ],
+            messages: {
+                "en-IN": "Opening Image Understanding.",
+                "hi-IN": "???? ????????????? ??? ??? ????",
+                "mr-IN": "??????? ?????? ???? ???."
+            }
+        },
+        {
+            target: "camera-panel",
+            phrases: [
+                "open camera assistant", "open camera assistance",
+                "camera assistant", "camera assistance",
+                "start camera", "open camera",
+                "????? ????", "????? ????????? ????",
+                "?????? ????", "?????? ?????? ????"
+            ],
+            messages: {
+                "en-IN": "Opening Camera Assistance.",
+                "hi-IN": "????? ????????? ??? ??? ????",
+                "mr-IN": "?????? ?????? ???? ???."
+            }
+        },
+        {
+            target: "streetAssistance",
+            phrases: [
+                "open street assistance", "street assistance",
+                "open street help", "??????? ????????? ????",
+                "????? ?????? ????"
+            ],
+            messages: {
+                "en-IN": "Opening Street Assistance.",
+                "hi-IN": "??????? ????????? ??? ??? ????",
+                "mr-IN": "????? ?????? ???? ???."
+            }
+        },
+        {
+            target: "ocr-panel",
+            phrases: [
+                "open text recognition", "text recognition",
+                "open ocr", "read text", "??????? ????????? ????",
+                "????? ??? ????"
+            ],
+            messages: {
+                "en-IN": "Opening Text Recognition.",
+                "hi-IN": "??????? ????????? ??? ??? ????",
+                "mr-IN": "????? ??? ???? ???."
+            }
+        },
+        {
+            target: "document-panel",
+            phrases: [
+                "open document reader", "open document",
+                "document reader", "read document",
+                "?????????? ???? ????", "??????? ???? ????"
+            ],
+            messages: {
+                "en-IN": "Opening Document Reader. Select a document and I will read it automatically.",
+                "hi-IN": "?????????? ???? ??? ??? ???? ?????????? ????? ?? ??? ????? ???? ???????",
+                "mr-IN": "??????? ???? ???? ???. ??????? ???????????? ?? ????? ????? ????."
+            }
+        },
+        {
+            target: "coming-features",
+            phrases: [
+                "explore features", "explore feature", "open explore features", "open explore feature", "open the explore feature", "open the explore features",
+                "open more features", "show more features",
+                "????????? ?????? ????", "???? ?????????? ????"
+            ],
+            messages: {
+                "en-IN": "Opening Explore Features.",
+                "hi-IN": "????????? ?????? ??? ??? ????",
+                "mr-IN": "???? ?????????? ???? ???."
+            }
+        },
+        {
+            target: "qr-panel",
+            phrases: ["open qr scanner", "open qr code scanner", "scan qr"],
+            messages: {
+                "en-IN": "Opening QR Scanner.",
+                "hi-IN": "???? ?? ?????? ??? ??? ????",
+                "mr-IN": "???? ?? ?????? ???? ???."
+            }
+        },
+        {
+            target: "currency-panel",
+            phrases: ["open currency recognition", "open currency"],
+            messages: {
+                "en-IN": "Opening Currency Recognition.",
+                "hi-IN": "?????? ????????? ??? ??? ????",
+                "mr-IN": "??? ??? ???? ???."
+            }
+        },
+        {
+            target: "commands-panel",
+            phrases: ["open voice command", "open voice commands", "voice command", "voice commands", "open the voice command", "open the voice commands", "open voice command assistant"],
+            messages: {
+                "en-IN": "Opening Voice Command Assistant.",
+                "hi-IN": "???? ????? ????????? ??? ??? ????",
+                "mr-IN": "?????? ????? ??????? ???? ???."
+            }
+        },
+        {
+            target: "color-panel",
+            phrases: ["open color detection", "open color"],
+            messages: {
+                "en-IN": "Opening Color Detection.",
+                "hi-IN": "??? ???????? ??? ??? ????",
+                "mr-IN": "??? ??? ???? ???."
+            }
+        },
+        {
+            target: "history-panel",
+            phrases: ["open activity history", "open history"],
+            messages: {
+                "en-IN": "Opening Activity History.",
+                "hi-IN": "????????? ???????? ??? ??? ????",
+                "mr-IN": "?????????? ?????? ???? ???."
+            }
+        },
+        {
+            target: "language-panel",
+            phrases: ["open language support", "open language"],
+            messages: {
+                "en-IN": "Opening Language Support.",
+                "hi-IN": "???????? ?????? ??? ??? ????",
+                "mr-IN": "???? ?????? ???? ???."
+            }
+        }
+    ];
+
+    handleVoiceCommand = function (transcript) {
+        const original = String(transcript || "").toLowerCase();
+
+        const command = original
+            .replace(/[^a-z0-9\s]/g, " ")
+            .replace(/\b(the|a|an|please|open)\b/g, " ")
+            .replace(/\bfeatures\b/g, "feature")
+            .replace(/\s+/g, " ")
+            .trim();
+
+        const lang = getSelectedVoiceLanguage();
+
+        commandResult.textContent = "Recognized command: " + transcript;
+
+        // Camera stop commands
+        if (
+            /\bstop camera\b/.test(command) ||
+            /\bcamera stop\b/.test(command) ||
+            /\bturn off camera\b/.test(command)
+        ) {
+            openWorkspace("camera-panel");
+            stopCameraStream();
+            cameraVideo.style.display = "none";
+            cameraPlaceholder.style.display = "block";
+            capturedImage.style.display = "none";
+            cameraStatus.textContent = "Camera stopped.";
+
+            const messages = {
+                "en-IN": "Camera stopped.",
+                "hi-IN": "Camera band kar diya gaya hai.",
+                "mr-IN": "Camera band kela aahe."
+            };
+
+            commandStatus.textContent = messages[lang] || messages["en-IN"];
+            speakText(commandStatus.textContent, lang);
+            saveActivity("Voice command: " + transcript);
+            return;
+        }
+
+        // Camera start commands
+        if (
+            /\bstart camera\b/.test(command) ||
+            /\bcamera start\b/.test(command) ||
+            /\bturn on camera\b/.test(command)
+        ) {
+            openWorkspace("camera-panel");
+
+            if (!cameraStream) {
+                document.getElementById("startCamera").click();
+            }
+
+            const messages = {
+                "en-IN": "Starting Camera Assistance.",
+                "hi-IN": "Camera shuru kar raha hoon.",
+                "mr-IN": "Camera suru karat aahe."
+            };
+
+            commandStatus.textContent = messages[lang] || messages["en-IN"];
+            speakText(commandStatus.textContent, lang);
+            saveActivity("Voice command: " + transcript);
+            return;
+        }
+
+        // Language switching
+        const languageCommands = [
+            { words: ["switch to english", "speak english", "english language"], value: "en-IN" },
+            { words: ["switch to hindi", "speak hindi", "hindi language"], value: "hi-IN" },
+            { words: ["switch to marathi", "speak marathi", "marathi language"], value: "mr-IN" }
+        ];
+
+        const languageMatch = languageCommands.find(item =>
+            item.words.some(word => original.includes(word))
+        );
+
+        if (languageMatch) {
+            const selector = document.getElementById("languageSelect");
+            selector.value = languageMatch.value;
+            selector.dispatchEvent(new Event("change"));
+
+            const messages = {
+                "en-IN": "Language changed to English.",
+                "hi-IN": "Language changed to Hindi.",
+                "mr-IN": "Language changed to Marathi."
+            };
+
+            commandStatus.textContent = messages[languageMatch.value];
+            speakText(messages[languageMatch.value], languageMatch.value);
+            return;
+        }
+
+        // Feature names work with or without the word "open".
+        const routes = [
+            { target: "image", names: ["image understanding", "image analysis", "image"] },
+            { target: "camera-panel", names: ["camera assistance", "camera assistant", "camera"] },
+            { target: "streetAssistance", names: ["street assistance", "street help"] },
+            { target: "ocr-panel", names: ["text recognition", "ocr", "read text"] },
+            { target: "voice", names: ["voice assistance"] },
+            { target: "document-panel", names: ["document reader", "read document", "document"] },
+            { target: "coming-features", names: ["explore feature", "explore more feature", "more feature"] },
+            { target: "qr-panel", names: ["qr code scanner", "qr scanner", "scan qr"] },
+            { target: "currency-panel", names: ["currency recognition", "international currency", "indian currency", "currency"] },
+            { target: "commands-panel", names: ["voice command assistant", "voice command"] },
+            { target: "color-panel", names: ["color detection", "color"] },
+            { target: "history-panel", names: ["activity history", "history"] },
+            { target: "language-panel", names: ["language support"] }
+        ];
+
+        // Match the most specific feature name first.
+        const matched = routes.find(route =>
+            route.names.some(name => command.includes(name))
+        );
+
+        if (!matched) {
+            commandStatus.textContent = "Command not recognized. Say a feature name, such as Text Recognition or Street Assistance.";
+            commandResult.textContent = "Heard: " + transcript;
+            return;
+        }
+
+        openWorkspace(matched.target);
+
+        if (matched.target === "camera-panel" && !cameraStream) {
+            document.getElementById("startCamera").click();
+        }
+
+        const messages = {
+            "image": "Opening Image Understanding.",
+            "camera-panel": "Opening Camera Assistance.",
+            "streetAssistance": "Opening Street Assistance.",
+            "ocr-panel": "Opening Text Recognition.",
+            "voice": "Opening Voice Assistance.",
+            "document-panel": "Opening Document Reader.",
+            "coming-features": "Opening Explore Features.",
+            "qr-panel": "Opening QR Code Scanner.",
+            "currency-panel": "Opening Currency Recognition.",
+            "commands-panel": "Opening Voice Command Assistant.",
+            "color-panel": "Opening Color Detection.",
+            "history-panel": "Opening Activity History.",
+            "language-panel": "Opening Language Support."
+        };
+
+        const message = messages[matched.target] || "Opening feature.";
+        commandStatus.textContent = message;
+        speakText(message, lang);
+        saveActivity("Voice command: " + transcript);
+    };
+    /* Automatically submit OCR when an image is selected. */
+    const ocrInput = document.getElementById("ocrImageInput");
+    const ocrButton = document.getElementById("ocrUploadButton");
+
+    if (ocrInput && ocrButton) {
+        ocrInput.addEventListener("change", function () {
+            if (ocrInput.files && ocrInput.files.length) {
+                setTimeout(() => ocrButton.click(), 300);
+            }
+        });
+    }
+
+    /* Automatically submit a document when selected. */
+    const docInput = document.getElementById("documentInput");
+    const docButton = document.getElementById("documentReadButton");
+
+    if (docInput && docButton) {
+        docInput.addEventListener("change", function () {
+            if (docInput.files && docInput.files.length) {
+                setTimeout(() => docButton.click(), 300);
+            }
+        });
+    }
+
+    /* Speak newly extracted text automatically, without a Read Aloud click. */
+    function watchExtractedText(elementId, statusId) {
+        const element = document.getElementById(elementId);
+        const status = document.getElementById(statusId);
+        if (!element) return;
+
+        let lastSpoken = "";
+
+        const observer = new MutationObserver(() => {
+            const text = element.innerText.trim();
+
+            if (!text || text === lastSpoken) return;
+            if (status && /extracting|reading document/i.test(status.innerText)) return;
+
+            lastSpoken = text;
+            speakText(text, getSelectedVoiceLanguage());
+        });
+
+        observer.observe(element, {
+            childList: true,
+            characterData: true,
+            subtree: true
+        });
+
+        if (status) {
+            observer.observe(status, {
+                childList: true,
+                characterData: true,
+                subtree: true
+            });
+        }
+    }
+
+    watchExtractedText("ocrResult", "ocrStatus");
+    watchExtractedText("documentResult", "documentStatus");
+
+    /* Correct language labels after the existing language change handler. */
+    const languageSelect = document.getElementById("languageSelect");
+    const languageResult = document.getElementById("languageResult");
+
+    if (languageSelect && languageResult) {
+        languageSelect.addEventListener("change", function () {
+            const labels = {
+                "en-IN": "English",
+                "hi-IN": "Hindi",
+                "mr-IN": "Marathi"
+            };
+
+            languageResult.textContent =
+                "Selected language: " + (labels[languageSelect.value] || "English");
+        });
+    }
+})();
+
+
+
+/* VG VOICE COMMAND FINAL PATCH */
+(function () {
+    let voiceCommandsPaused = false;
+
+    const lang = () => getSelectedVoiceLanguage();
+
+    const messages = {
+        "en-IN": {
+            cameraOpen: "Opening camera.",
+            cameraStop: "Camera stopped.",
+            capture: "Capturing photo.",
+            micOn: "Voice commands are active.",
+            micOff: "Voice commands paused. Say Open Mic to resume.",
+            historyClear: "History cleared.",
+            historyRefresh: "History refreshed.",
+            notFound: "Command not recognized."
+        },
+        "hi-IN": {
+            cameraOpen: "\u0915\u0948\u092e\u0930\u093e \u0916\u094b\u0932 \u0930\u0939\u093e \u0939\u0942\u0901\u0964",
+            cameraStop: "\u0915\u0948\u092e\u0930\u093e \u092c\u0902\u0926 \u0915\u0930 \u0926\u093f\u092f\u093e \u0939\u0948\u0964",
+            capture: "\u092b\u094b\u091f\u094b \u0916\u0940\u0902\u091a \u0930\u0939\u093e \u0939\u0942\u0901\u0964",
+            micOn: "\u0935\u0949\u0907\u0938 \u0915\u092e\u093e\u0902\u0921 \u091a\u093e\u0932\u0942 \u0939\u0948\u0902\u0964",
+            micOff: "\u0935\u0949\u0907\u0938 \u0915\u092e\u093e\u0902\u0921 \u092a\u0949\u091c\u093c \u0939\u0948\u0902\u0964 \u092e\u093e\u0907\u0915 \u0916\u094b\u0932\u094b \u0915\u0939\u0915\u0930 \u092b\u093f\u0930 \u0938\u0947 \u091a\u093e\u0932\u0942 \u0915\u0930\u0947\u0902\u0964",
+            historyClear: "\u0939\u093f\u0938\u094d\u091f\u094d\u0930\u0940 \u0915\u094d\u0932\u093f\u092f\u0930 \u0915\u0930 \u0926\u0940 \u0917\u0908 \u0939\u0948\u0964",
+            historyRefresh: "\u0939\u093f\u0938\u094d\u091f\u094d\u0930\u0940 \u0930\u093f\u092b\u094d\u0930\u0947\u0936 \u0939\u094b \u0917\u0908 \u0939\u0948\u0964",
+            notFound: "\u0915\u092e\u093e\u0902\u0921 \u0938\u092e\u091d \u0928\u0939\u0940\u0902 \u0906\u092f\u093e\u0964"
+        },
+        "mr-IN": {
+            cameraOpen: "Camera suru karat aahe.",
+            cameraStop: "Camera band kela aahe.",
+            capture: "Photo capture karat aahe.",
+            micOn: "Voice commands are active.",
+            micOff: "Voice commands paused. Say Open Mic to resume.",
+            historyClear: "History cleared.",
+            historyRefresh: "History refreshed.",
+            notFound: "Command not recognized."
+        }
+    };
+
+    function say(key) {
+        const selected = lang();
+        const text = (messages[selected] || messages["en-IN"])[key];
+        commandStatus.textContent = text;
+        speakText(text, selected);
+    }
+
+    function includesAny(text, phrases) {
+        return phrases.some(phrase => text.includes(phrase));
+    }
+
+    handleVoiceCommand = function (transcript) {
+        const original = String(transcript || "").toLowerCase().trim();
+        const command = original
+            .replace(/[.,!?]/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+
+        commandResult.textContent = "Recognized command: " + transcript;
+
+        // Wake command works even while voice commands are paused.
+        if (includesAny(command, [
+            "open mic", "mic on", "start mic",
+            "\u092e\u093e\u0907\u0915 \u0916\u094b\u0932\u094b",
+            "\u092e\u093e\u0907\u0915 \u091a\u093e\u0932\u0942 \u0915\u0930\u094b"
+        ])) {
+            voiceCommandsPaused = false;
+            say("micOn");
+            return;
+        }
+
+        if (includesAny(command, [
+            "stop voice", "stop voice commands", "pause voice",
+            "\u0935\u0949\u0907\u0938 \u092c\u0902\u0926 \u0915\u0930\u094b",
+            "\u092e\u093e\u0907\u0915 \u092c\u0902\u0926 \u0915\u0930\u094b"
+        ])) {
+            voiceCommandsPaused = true;
+            say("micOff");
+            return;
+        }
+
+        if (voiceCommandsPaused) return;
+
+        // Stop camera
+        if (includesAny(command, [
+            "stop camera", "camera stop", "turn off camera",
+            "\u0915\u0948\u092e\u0930\u093e \u092c\u0902\u0926 \u0915\u0930\u094b"
+        ])) {
+            openWorkspace("camera-panel");
+            document.getElementById("stopCamera").click();
+            say("cameraStop");
+            saveActivity("Voice command: " + transcript);
+            return;
+        }
+
+        // Capture photo
+        if (includesAny(command, [
+            "capture photo", "capture the photo", "take photo",
+            "capture camera", "take a picture",
+            "\u092b\u094b\u091f\u094b \u0916\u0940\u0902\u091a\u094b",
+            "\u092b\u094b\u091f\u094b \u0915\u0948\u092a\u094d\u091a\u0930 \u0915\u0930\u094b"
+        ])) {
+            openWorkspace("camera-panel");
+            document.getElementById("capturePhoto").click();
+            say("capture");
+            saveActivity("Voice command: " + transcript);
+            return;
+        }
+
+        // Start camera
+        if (includesAny(command, [
+            "open camera", "open the camera", "start camera",
+            "turn on camera", "camera kholo",
+            "\u0915\u0948\u092e\u0930\u093e \u0916\u094b\u0932\u094b"
+        ])) {
+            openWorkspace("camera-panel");
+            if (!cameraStream) {
+                document.getElementById("startCamera").click();
+            }
+            say("cameraOpen");
+            saveActivity("Voice command: " + transcript);
+            return;
+        }
+
+        // History refresh
+        if (includesAny(command, [
+            "refresh history", "refresh the history",
+            "\u0939\u093f\u0938\u094d\u091f\u094d\u0930\u0940 \u0930\u093f\u092b\u094d\u0930\u0947\u0936 \u0915\u0930\u094b"
+        ])) {
+            renderHistory();
+            say("historyRefresh");
+            return;
+        }
+
+        // History clear with confirmation
+        if (includesAny(command, [
+            "clear history", "clear the history",
+            "\u0939\u093f\u0938\u094d\u091f\u094d\u0930\u0940 \u0915\u094d\u0932\u093f\u092f\u0930 \u0915\u0930\u094b"
+        ])) {
+            if (window.confirm("Are you sure you want to clear local activity history?")) {
+                localStorage.removeItem("vg_activity_history");
+                renderHistory();
+                say("historyClear");
+            }
+            return;
+        }
+
+        // Language switching
+        const languageCommands = [
+            { words: ["switch to english", "speak english"], value: "en-IN" },
+            { words: ["switch to hindi", "speak hindi"], value: "hi-IN" },
+            { words: ["switch to marathi", "speak marathi"], value: "mr-IN" }
+        ];
+
+        const languageMatch = languageCommands.find(item =>
+            item.words.some(word => command.includes(word))
+        );
+
+        if (languageMatch) {
+            const selector = document.getElementById("languageSelect");
+            selector.value = languageMatch.value;
+            selector.dispatchEvent(new Event("change"));
+            speakText(
+                languageMatch.value === "hi-IN"
+                    ? "\u092d\u093e\u0937\u093e \u0939\u093f\u0902\u0926\u0940 \u092e\u0947\u0902 \u092c\u0926\u0932 \u0917\u0908 \u0939\u0948\u0964"
+                    : languageMatch.value === "mr-IN"
+                    ? "Language changed to Marathi."
+                    : "Language changed to English.",
+                languageMatch.value
+            );
+            return;
+        }
+
+        // Flexible direct navigation for dashboard features
+        const navigationCommand = command
+            .replace(/^(?:(?:please|can you)\\s+)*(?:open|go to|show|launch|start|navigate to|take me to)\\s+/i, "")
+            .replace(/^(?:the|a|an)\\s+/i, "")
+            .trim();
+
+        const routes = [
+            { target: "image", names: ["image understanding", "image analysis"] },
+            { target: "camera-panel", names: ["camera assistance", "camera assistant"] },
+            { target: "streetAssistance", names: ["street assistance", "street assistant", "street help"] },
+            { target: "ocr-panel", names: ["text recognition", "text recognition tool", "ocr"] },
+            { target: "document-panel", names: ["document reader", "read document", "documents"] },
+            { target: "coming-features", names: ["explore features", "explore feature", "more features"] },
+            { target: "qr-panel", names: ["qr code scanner", "qr scanner", "scan qr", "qr code"] },
+            { target: "currency-panel", names: ["currency recognition", "indian currency", "currency detection", "currency"] },
+            { target: "commands-panel", names: ["voice command assistant", "voice commands", "voice command"] },
+            { target: "color-panel", names: ["color detection", "colour detection", "color detector", "colour detector", "camera detection"] },
+            { target: "history-panel", names: ["activity history", "history"] },
+            { target: "language-panel", names: ["language support", "language settings", "change language"] }
+        ];
+
+        const matched = routes.find(route =>
+            route.names.some(name =>
+                navigationCommand === name ||
+                navigationCommand.includes(name)
+            )
+        );
+
+        if (matched) {
+            openWorkspace(matched.target);
+            if (matched.target === "camera-panel" && !cameraStream) {
+                document.getElementById("startCamera").click();
+            }
+            const message = "Opening " +
+                matched.target.replace("-panel", "").replace("-", " ") + ".";
+            commandStatus.textContent = message;
+            speakText(message, lang());
+            saveActivity("Voice command: " + transcript);
+            return;
+        }
+
+        commandStatus.textContent =
+            (messages[lang()] || messages["en-IN"]).notFound;
+    };
+})();
 </script>
 
 </body>
